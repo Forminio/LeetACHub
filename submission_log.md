@@ -5,3 +5,4 @@
 | 2026-11-12 21:42:55 | two-sum | python3 | 今日已提交，跳过 | - |
 | 2026-11-12 21:48:54 | two-sum | python3 | Accepted | 759854763 |
 | 2026-11-12 21:52:24 | two-sum | java | Accepted | 759855365 |
+| 2026-11-12 21:55:48 | two-sum | java | Accepted | 759855891 |
