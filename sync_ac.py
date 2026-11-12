@@ -20,7 +20,7 @@ RETRY_TIMES = 3
 RETRY_DELAY = 1.0
 
 PAGE_SIZE = 20            # 提交记录每页条数
-MAX_PAGES = 300            # 最多翻 300 页（约 6000 条提交）
+MAX_PAGES = 300           # 最多翻 300 页（约 6000 条提交），翻到底自动停
 PROBLEM_PAGE_SIZE = 100   # 题库每页条数
 MAX_PROBLEM_PAGES = 60    # 全量题库最多 60 页
 MAX_NEW_PER_RUN = 60      # 单次最多写入多少道题，与平台配额对齐
@@ -31,6 +31,7 @@ RATE_LIMIT_RETRIES = 1    # 被限流后最多重试几次
 SYNCED_FILE = "synced_ids.json"
 SOLUTIONS_DIR = "solutions"
 README_FILE = "README.md"
+INDEX_FILE = "docs/problems-index.md"
 TOPICS_START = "<!-- LEETCODE_TOPICS_START -->"
 TOPICS_END = "<!-- LEETCODE_TOPICS_END -->"
 
@@ -429,47 +430,103 @@ def write_problem_readme(directory: Path, rec: dict, solution_name: str) -> None
     (directory / "README.md").write_text(content, encoding="utf-8")
 
 # ---------------- 索引 / README ----------------
-def build_index(items: dict) -> str:
+def sorted_items(items: dict) -> list[dict]:
+    """按题号升序；LCR / LCP / 面试题这类非数字编号排在最后。"""
     rows = [
         item
         for item in items.values()
         if isinstance(item, dict) and item.get("slug") and item.get("dir")
     ]
-    rows.sort(key=lambda x: (safe_int(x.get("frontend_id")), x.get("slug") or ""))
+
+    def sort_key(item: dict):
+        fid = str(item.get("frontend_id") or "")
+        if fid.isdigit():
+            return (0, int(fid), "")
+        return (1, 0, fid)
+
+    rows.sort(key=sort_key)
+    return rows
+
+def build_overview(items: dict) -> str:
+    """README 顶部那张概览表：只放统计数字和入口链接。"""
+    rows = sorted_items(items)
+    counts = {"Easy": 0, "Medium": 0, "Hard": 0}
+    for item in rows:
+        key = item.get("difficulty") or ""
+        if key in counts:
+            counts[key] += 1
+    other = len(rows) - sum(counts.values())
+    updated = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
     lines = [
-        f"共 {len(rows)} 道题目。",
+        "| 项目 | 数量 / 位置 |",
+        "| --- | --- |",
+        f"| LeetCode 已同步题目数 | {len(rows)} |",
+        f"| 简单 | {counts['Easy']} |",
+        f"| 中等 | {counts['Medium']} |",
+        f"| 困难 | {counts['Hard']} |",
+    ]
+    if other:
+        lines.append(f"| 未标注难度 | {other} |")
+    lines.extend(
+        [
+            f"| 数据文件 | [{SYNCED_FILE}]({SYNCED_FILE}) |",
+            f"| 按题号索引 | [{INDEX_FILE}]({INDEX_FILE}) |",
+            f"| 代码目录 | [{SOLUTIONS_DIR}/]({SOLUTIONS_DIR}/) |",
+            f"| 最近更新 | {updated} |",
+        ]
+    )
+    return "\n".join(lines)
+
+def build_problem_index(items: dict) -> str:
+    rows = sorted_items(items)
+    lines = [
+        "# 按题号索引",
         "",
-        "| 编号 | 题目 | 难度 | 标签 | 代码 |",
+        f"共 {len(rows)} 道题目，点击题目名进入对应目录。",
+        "",
+        "| 编号 | 题目 | 难度 | 标签 | 语言 |",
         "| --- | --- | --- | --- | --- |",
     ]
     for item in rows:
         diff = DIFFICULTY_CN.get(item.get("difficulty") or "", item.get("difficulty") or "-")
         tags = "、".join(item.get("tags") or []) or "-"
         title = item.get("title") or item["slug"]
-        directory = item["dir"]
+        link = f"../{SOLUTIONS_DIR}/{item['dir']}/"
         lines.append(
-            f"| {item.get('frontend_id') or '-'} | "
-            f"[{title}]({SOLUTIONS_DIR}/{directory}/) | {diff} | {tags} | "
-            f"[{item.get('lang') or 'code'}]({SOLUTIONS_DIR}/{directory}/) |"
+            f"| {item.get('frontend_id') or '-'} | [{title}]({link}) | {diff} | {tags} | "
+            f"{item.get('lang') or '-'} |"
         )
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n"
 
-def locate_readme() -> Path:
-    for path in Path(".").iterdir():
-        if path.is_file() and path.name.lower() == "readme.md":
-            return path
-    return Path(README_FILE)
+def write_problem_index(items: dict) -> None:
+    path = Path(INDEX_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(build_problem_index(items), encoding="utf-8")
+
+def target_readme() -> Path:
+    """统一使用大写 README.md；仓库里若还是小写 readme.md 就改名。"""
+    upper = Path(README_FILE)
+    if upper.exists():
+        return upper
+    lower = Path("readme.md")
+    if lower.exists():
+        lower.replace(upper)
+        log("已把 readme.md 重命名为 README.md")
+    return upper
 
 def update_root_readme(index_md: str) -> None:
-    path = locate_readme()
-    block = f"{TOPICS_START}\n{index_md}\n{TOPICS_END}"
-    text = path.read_text(encoding="utf-8") if path.exists() else "# LeetCode Daily\n"
+    path = target_readme()
+    block = f"{TOPICS_START}\n## 当前索引\n\n{index_md}\n{TOPICS_END}"
+    if path.exists():
+        text = path.read_text(encoding="utf-8")
+    else:
+        text = "# LeetCode Daily\n\n每日自动同步 leetcode.cn 上已 AC 的题目代码。\n\n"
     if TOPICS_START in text and TOPICS_END in text:
         head = text.split(TOPICS_START, 1)[0]
         tail = text.split(TOPICS_END, 1)[1]
         new_text = head + block + tail
     else:
-        new_text = text.rstrip() + "\n\n## 已同步题目\n\n" + block + "\n"
+        new_text = text.rstrip() + "\n\n" + block + "\n"
     path.write_text(new_text, encoding="utf-8")
 
 # ---------------- 主流程 ----------------
@@ -517,6 +574,8 @@ def main() -> int:
 
     if not todo:
         log("没有需要同步的新 AC 记录")
+        update_root_readme(build_overview(synced))
+        write_problem_index(synced)
         return 0
 
     if len(todo) > MAX_NEW_PER_RUN:
@@ -559,7 +618,8 @@ def main() -> int:
         time.sleep(DETAIL_DELAY)
 
     save_synced(synced)
-    update_root_readme(build_index(synced))
+    update_root_readme(build_overview(synced))
+    write_problem_index(synced)
     log(f"本次共同步 {written} 道题目，仓库累计 {len(synced)} 道")
     return 0
 
