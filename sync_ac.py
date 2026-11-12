@@ -98,9 +98,11 @@ query problemsetQuestionList($categorySlug: String, $skip: Int, $limit: Int, $fi
       frontendQuestionId
       titleSlug
       title
+      titleCn
       difficulty
       topicTags {
         name
+        nameTranslated
       }
     }
   }
@@ -241,7 +243,8 @@ def fetch_recent_submissions(headers: dict) -> list[dict]:
 def fetch_question_map(headers: dict, status: str | None) -> dict:
     """构建 标题 -> 题目信息 的映射。
 
-    key 同时包含归一化后的中文标题和 slug，因为提交列表只给中文标题。
+    key 同时包含归一化后的中文标题、英文标题和 slug：
+    提交列表只给中文标题，而题库的 title 是英文，titleCn 才是能对上的字段。
     """
     mapping: dict[str, dict] = {}
     filters = {"status": status} if status else None
@@ -259,14 +262,23 @@ def fetch_question_map(headers: dict, status: str | None) -> dict:
         if not questions:
             break
         for q in questions:
+            title_cn = q.get("titleCn") or ""
             info = {
                 "slug": q.get("titleSlug") or "",
-                "title": q.get("title") or "",
+                "title": title_cn or q.get("title") or "",
                 "frontend_id": str(q.get("frontendQuestionId") or ""),
-                "difficulty": q.get("difficulty") or "",
-                "tags": [t.get("name") for t in (q.get("topicTags") or []) if t.get("name")],
+                "difficulty": (q.get("difficulty") or "").strip().capitalize(),
+                "tags": [
+                    t.get("nameTranslated") or t.get("name")
+                    for t in (q.get("topicTags") or [])
+                    if t.get("nameTranslated") or t.get("name")
+                ],
             }
-            for key in (normalize_title(info["title"]), normalize_title(info["slug"])):
+            for key in (
+                normalize_title(title_cn),
+                normalize_title(q.get("title") or ""),
+                normalize_title(info["slug"]),
+            ):
                 if key:
                     mapping.setdefault(key, info)
         if len(questions) < PROBLEM_PAGE_SIZE:
@@ -454,6 +466,13 @@ def main() -> int:
 
     question_map = fetch_question_map(headers, "AC")
     log(f"已 AC 题目映射加载完成，共 {len(question_map)} 个键")
+    cn_count = len(
+        {i["slug"] for i in question_map.values() if re.search(r"[\u4e00-\u9fff]", i.get("title") or "")}
+    )
+    log(f"其中带中文标题的题目: {cn_count} 道")
+    if cn_count == 0:
+        log("[ERROR] 题库返回的 titleCn 为空，请检查 PROBLEMSET_QUERY 是否包含 titleCn")
+
     records, unmatched = normalize_records(submissions, question_map)
 
     if not records and unmatched:
