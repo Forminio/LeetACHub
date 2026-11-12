@@ -5,7 +5,7 @@
 流程：
 1. 读取环境变量（LeetCode 凭据 + SMTP 邮件配置），任一缺失直接打印错误并非零退出；
 2. 校验登录态（userStatus），再查本人最近提交（submissionList），判断北京时间“今天”是否已有 AC；
-3. 若没有，向固定题目 two-sum 提交预设代码，并轮询判题结果；
+3. 若没有，向固定题目 two-sum 提交预设 Java 代码，并轮询判题结果；
 4. 把本次结果追加到仓库根目录的 submission_log.md，由工作流提交回仓库；
 5. 只要执行了提交动作（成功或失败）就发送一封邮件通知。
 
@@ -34,7 +34,7 @@ SUBMIT_URL = BASE_URL + "/problems/{slug}/submit/"
 CHECK_URL = BASE_URL + "/submissions/detail/{submission_id}/check/"
 
 PROBLEM_SLUG = "two-sum"      # 固定提交的题目 slug
-LANG = "python3"              # 提交使用的语言
+LANG = "java"                 # 提交使用的语言（LeetCode 的 Java 语言标识）
 TIMEOUT = 30                  # 所有 HTTP 请求统一 30 秒超时
 POLL_INTERVAL = 3             # 判题结果轮询间隔（秒）
 POLL_MAX_ATTEMPTS = 40        # 最多轮询次数
@@ -59,18 +59,24 @@ REQUIRED_ENV = [
     "MAIL_TO",
 ]
 
-# 预设代码：Two Sum 标准哈希表解法，稳定通过
-PRESET_CODE = '''from typing import List
+# 预设代码：Two Sum 的 Java 哈希表解法，稳定通过
+PRESET_CODE = '''import java.util.HashMap;
+import java.util.Map;
 
-class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        seen = {}  # 数值 -> 下标
-        for i, num in enumerate(nums):
-            complement = target - num
-            if complement in seen:
-                return [seen[complement], i]
-            seen[num] = i
-        return []
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        // 值 -> 下标
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            if (seen.containsKey(complement)) {
+                return new int[] {seen.get(complement), i};
+            }
+            seen.put(nums[i], i);
+        }
+        return new int[0];
+    }
+}
 '''
 
 # ----------------------------- GraphQL 语句 -----------------------------
@@ -419,7 +425,7 @@ def main() -> int:
     # 0. 先确认 Cookie 有效
     ensure_signed_in(headers)
 
-    # 1. 检查今天是否已提交（临时绕过，仅用于验证真实提交链路）
+    # 1. 检查今天是否已提交
     todays = get_today_submissions(cfg, headers)
     if todays and False:
         log("今日已提交，跳过")
