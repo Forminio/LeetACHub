@@ -23,10 +23,10 @@ PAGE_SIZE = 20            # 提交记录每页条数
 MAX_PAGES = 300            # 最多翻 300 页（约 6000 条提交）
 PROBLEM_PAGE_SIZE = 100   # 题库每页条数
 MAX_PROBLEM_PAGES = 60    # 全量题库最多 60 页
-MAX_NEW_PER_RUN = 150     # 单次最多写入多少道题，跑不完下次继续
+MAX_NEW_PER_RUN = 60      # 单次最多写入多少道题，与平台配额对齐
 DETAIL_DELAY = 1.5        # 两次取代码之间的间隔（秒）
-RATE_LIMIT_WAIT = 45      # 被限流后等待多久（秒）
-RATE_LIMIT_RETRIES = 3    # 被限流后最多重试几次
+RATE_LIMIT_WAIT = 60      # 被限流后等待多久（秒）
+RATE_LIMIT_RETRIES = 1    # 被限流后最多重试几次
 
 SYNCED_FILE = "synced_ids.json"
 SOLUTIONS_DIR = "solutions"
