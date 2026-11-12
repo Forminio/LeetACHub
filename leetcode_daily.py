@@ -423,7 +423,7 @@ def main() -> int:
 
     # 1. 检查今天是否已提交
     todays = get_today_submissions(cfg, headers)
-    if todays and False:
+    if todays:
         log("今日已提交，跳过")
         write_log("今日已提交，跳过")
         return 0
