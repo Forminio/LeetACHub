@@ -1,11 +1,5 @@
-"""同步 LeetCode 中文站的 AC 提交记录。
-
-流程：
-1. 分页拉取 submissionList，筛出 Accepted 的提交；
-2. 用 problemsetQuestionList(status=AC) 建立 标题 -> 题目元信息 映射，补全 titleSlug；
-3. 按题目分组，只保留 submission_id 最大的一条（最新一次 AC）；
-4. 用 submissionDetail(submissionId: ID!) 拉取代码，写入 solutions/ 并重建 README 标签索引。
-"""
+#!/usr/bin/env python3
+"""把 leetcode.cn 上已 AC 的题目代码同步到本仓库（每道题只保留最新一次 AC）。"""
 
 from __future__ import annotations
 
@@ -14,67 +8,66 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 
+# ---------------- 配置 ----------------
 GRAPHQL_URL = "https://leetcode.cn/graphql/"
-
 TIMEOUT = 30
-PAGE_SIZE = 20
-MAX_PAGES = 10
-MAX_PROBLEM_PAGES = 30
-PROBLEM_PAGE_SIZE = 100
-MAX_NEW_PER_RUN = 50
 RETRY_TIMES = 3
 RETRY_DELAY = 1.0
+
+PAGE_SIZE = 20            # 提交记录每页条数
+MAX_PAGES = 30            # 最多翻 30 页（约 600 条提交）
+PROBLEM_PAGE_SIZE = 100   # 题库每页条数
+MAX_PROBLEM_PAGES = 60    # 全量题库最多 60 页
+MAX_NEW_PER_RUN = 150     # 单次最多写入多少道题，跑不完下次继续
 
 SYNCED_FILE = "synced_ids.json"
 SOLUTIONS_DIR = "solutions"
 README_FILE = "README.md"
-
 TOPICS_START = "<!-- LEETCODE_TOPICS_START -->"
 TOPICS_END = "<!-- LEETCODE_TOPICS_END -->"
 
 ACCEPTED_STATUS = {"Accepted", "通过"}
-
-DIFFICULTY_ORDER = {"Easy": 0, "Medium": 1, "Hard": 2}
 DIFFICULTY_CN = {"Easy": "简单", "Medium": "中等", "Hard": "困难"}
 
 LANG_EXT = {
-    "python3": ".py",
-    "python": ".py",
-    "java": ".java",
-    "cpp": ".cpp",
-    "c": ".c",
-    "csharp": ".cs",
-    "golang": ".go",
-    "javascript": ".js",
-    "typescript": ".ts",
-    "rust": ".rs",
-    "kotlin": ".kt",
-    "swift": ".swift",
-    "scala": ".scala",
-    "ruby": ".rb",
-    "php": ".php",
-    "mysql": ".sql",
-    "mssql": ".sql",
-    "oraclesql": ".sql",
-    "bash": ".sh",
-    "dart": ".dart",
-    "elixir": ".ex",
-    "racket": ".rkt",
-    "erlang": ".erl",
+    "java": "java",
+    "python3": "py",
+    "python": "py",
+    "pythondata": "py",
+    "cpp": "cpp",
+    "c": "c",
+    "csharp": "cs",
+    "golang": "go",
+    "javascript": "js",
+    "typescript": "ts",
+    "rust": "rs",
+    "kotlin": "kt",
+    "swift": "swift",
+    "php": "php",
+    "ruby": "rb",
+    "scala": "scala",
+    "dart": "dart",
+    "elixir": "ex",
+    "erlang": "erl",
+    "racket": "rkt",
+    "mysql": "sql",
+    "mssql": "sql",
+    "oraclesql": "sql",
+    "bash": "sh",
 }
 
-README_HEADER = (
-    "# LeetCode 题解\n\n"
-    "本仓库由 GitHub Actions 自动同步 LeetCode 中文站的 AC 提交记录，"
-    "并自动生成按标签分类的索引。\n\n"
-    "同一道题多次提交时，只保留最新一次 AC 的代码。\n"
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 )
+CST = timezone(timedelta(hours=8))
 
+# ---------------- GraphQL ----------------
 USER_STATUS_QUERY = """
 query userStatus {
   userStatus {
@@ -84,7 +77,6 @@ query userStatus {
 }
 """
 
-# SubmissionDumpNode 没有 titleSlug，slug 靠题目列表映射
 SUBMISSION_LIST_QUERY = """
 query submissionList($offset: Int!, $limit: Int!) {
   submissionList(offset: $offset, limit: $limit) {
@@ -99,15 +91,9 @@ query submissionList($offset: Int!, $limit: Int!) {
 }
 """
 
-# QuestionListNode 没有 totalNum，靠 questions 为空判断结束
 PROBLEMSET_QUERY = """
 query problemsetQuestionList($categorySlug: String, $skip: Int, $limit: Int, $filters: QuestionListFilterInput) {
-  problemsetQuestionList(
-    categorySlug: $categorySlug
-    skip: $skip
-    limit: $limit
-    filters: $filters
-  ) {
+  problemsetQuestionList(categorySlug: $categorySlug, skip: $skip, limit: $limit, filters: $filters) {
     questions {
       frontendQuestionId
       titleSlug
@@ -121,22 +107,6 @@ query problemsetQuestionList($categorySlug: String, $skip: Int, $limit: Int, $fi
 }
 """
 
-QUESTION_META_QUERY = """
-query questionMeta($titleSlug: String!) {
-  question(titleSlug: $titleSlug) {
-    questionId
-    questionFrontendId
-    titleSlug
-    title
-    difficulty
-    topicTags {
-      name
-    }
-  }
-}
-"""
-
-# 中文站：submissionDetail 的参数是 ID!，不是 Int!
 DETAIL_QUERIES = {
     "submissionDetail": """
 query submissionDetail($submissionId: ID!) {
@@ -154,16 +124,13 @@ query submissionDetails($submissionId: ID!) {
 """,
 }
 DETAIL_ORDER = ["submissionDetail", "submissionDetails"]
+_failed_detail_fields: set[str] = set()
 
-_detail_field = None
-_failed_detail_fields = set()
+def log(msg: str) -> None:
+    print(f"[{datetime.now(CST).strftime('%Y-%m-%d %H:%M:%S')} CST] {msg}", flush=True)
 
-def log(message: str) -> None:
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    print(f"[{now}] {message}", flush=True)
-
-def fail(message: str) -> None:
-    log(f"[ERROR] {message}")
+def fail(msg: str) -> None:
+    log(f"[ERROR] {msg}")
     sys.exit(1)
 
 def safe_int(value) -> int:
@@ -172,457 +139,386 @@ def safe_int(value) -> int:
     except (TypeError, ValueError):
         return 0
 
-def normalize_title(text: str) -> str:
-    """去掉题号前缀和空白，统一用于标题匹配。"""
-    title = (text or "").strip()
-    title = re.sub(r"^\d+\s*[.、]\s*", "", title)
-    title = re.sub(r"\s+", "", title)
-    return title.lower()
+def normalize_title(title: str) -> str:
+    """把标题/slug 归一化成同一个 key：去题号前缀、去空白与连字符、转小写。"""
+    text = (title or "").strip().lower()
+    text = re.sub(r"^\d+\s*[.、]\s*", "", text)
+    text = re.sub(r"[\s\-_]+", "", text)
+    return text
 
 def load_config() -> dict:
-    cfg = {
-        "SESSION": os.environ.get("LEETCODE_SESSION", "").strip(),
-        "CSRF": os.environ.get("LEETCODE_CSRFTOKEN", "").strip(),
-        "USERNAME": os.environ.get("LEETCODE_USERNAME", "").strip(),
-    }
-    missing = [key for key, value in cfg.items() if not value and key != "USERNAME"]
-    if missing:
-        fail(f"缺少必要的环境变量/Secrets: {', '.join('LEETCODE_' + k for k in missing)}")
-    return cfg
+    session = (os.environ.get("LEETCODE_SESSION") or "").strip()
+    csrf = (os.environ.get("LEETCODE_CSRFTOKEN") or "").strip()
+    username = (os.environ.get("LEETCODE_USERNAME") or "").strip()
+    if not session or not csrf:
+        fail("缺少环境变量 LEETCODE_SESSION 或 LEETCODE_CSRFTOKEN")
+    return {"session": session, "csrf": csrf, "username": username}
 
 def build_headers(cfg: dict) -> dict:
+    referer = (
+        f"https://leetcode.cn/u/{cfg['username']}/"
+        if cfg.get("username")
+        else "https://leetcode.cn/"
+    )
     return {
-        "Cookie": f"LEETCODE_SESSION={cfg['SESSION']}; csrftoken={cfg['CSRF']}",
-        "x-csrftoken": cfg["CSRF"],
         "Content-Type": "application/json",
-        "Accept-Language": "zh-CN,zh;q=0.9",
-        "Referer": "https://leetcode.cn/",
+        "User-Agent": UA,
         "Origin": "https://leetcode.cn",
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-        ),
+        "Referer": referer,
+        "Accept-Language": "zh-CN,zh;q=0.9",
+        "x-csrftoken": cfg["csrf"],
+        "Cookie": f"LEETCODE_SESSION={cfg['session']}; csrftoken={cfg['csrf']}",
     }
 
-def graphql(operation: str, query: str, variables: dict, headers: dict, strict: bool = False):
-    """执行 GraphQL 请求。strict=True 时失败直接退出，否则返回 None 交给调用方降级。"""
-    payload = {"operationName": operation, "query": query, "variables": variables}
+def graphql(query: str, variables: dict, headers: dict) -> dict | None:
+    payload = {"query": query, "variables": variables}
     last_error = ""
-
     for attempt in range(1, RETRY_TIMES + 1):
         try:
             resp = requests.post(GRAPHQL_URL, json=payload, headers=headers, timeout=TIMEOUT)
-            if resp.status_code != 200:
-                snippet = (resp.text or "").replace("\n", " ")[:400]
-                raise RuntimeError(f"HTTP {resp.status_code}: {snippet}")
-            data = resp.json()
-        except Exception as exc:
+        except requests.RequestException as exc:
             last_error = str(exc)
-            log(f"[WARN] {operation} 第 {attempt} 次请求失败: {last_error}")
-            # 400 表示查询字段/类型非法，重试没有意义
-            if last_error.startswith("HTTP 400"):
-                break
-            if attempt < RETRY_TIMES:
-                time.sleep(RETRY_DELAY)
+            time.sleep(RETRY_DELAY * attempt)
             continue
 
-        if data.get("errors"):
-            detail = "; ".join(str(err.get("message")) for err in data["errors"])
-            if not strict:
-                log(f"[WARN] {operation} 返回错误，走降级逻辑: {detail}")
+        if resp.status_code != 200:
+            log(f"[WARN] GraphQL 返回 {resp.status_code}: {resp.text[:400]}")
+            if resp.status_code == 400:
                 return None
-            fail(f"{operation} 返回错误: {detail}")
+            time.sleep(RETRY_DELAY * attempt)
+            continue
 
-        return data.get("data") or {}
+        try:
+            body = resp.json()
+        except ValueError:
+            last_error = "响应不是合法 JSON"
+            time.sleep(RETRY_DELAY * attempt)
+            continue
 
-    if strict:
-        fail(f"{operation} 失败: {last_error}")
-    log(f"[WARN] {operation} 失败，跳过: {last_error}")
+        if body.get("errors"):
+            detail = json.dumps(body["errors"], ensure_ascii=False)
+            log(f"[WARN] GraphQL 错误: {detail[:400]}")
+            return None
+
+        return body.get("data") or {}
+
+    log(f"[WARN] 请求失败: {last_error or '未知错误'}")
     return None
 
-def ensure_signed_in(headers: dict) -> None:
-    data = graphql("userStatus", USER_STATUS_QUERY, {}, headers, strict=True)
+def ensure_signed_in(headers: dict) -> str:
+    data = graphql(USER_STATUS_QUERY, {}, headers)
     status = (data or {}).get("userStatus") or {}
     if not status.get("isSignedIn"):
-        fail("Cookie 已失效，请更新 LEETCODE_SESSION / LEETCODE_CSRFTOKEN")
-    log(f"登录状态正常，账号: {status.get('username') or '未知'}")
+        fail("Cookie 失效或未登录，请重新获取 LEETCODE_SESSION / LEETCODE_CSRFTOKEN")
+    username = status.get("username") or ""
+    log(f"登录状态正常，账号: {username or '未知'}")
+    return username
 
-def fetch_recent_submissions(headers: dict) -> list:
-    records = []
-
-    for page in range(MAX_PAGES):
-        variables = {"offset": page * PAGE_SIZE, "limit": PAGE_SIZE}
-        data = graphql("submissionList", SUBMISSION_LIST_QUERY, variables, headers)
-
-        if data is None:
-            if page == 0:
-                fail("submissionList 查询失败，无法获取任何提交记录")
-            log(f"[WARN] 第 {page + 1} 页拉取失败，使用已获取的数据继续")
+def fetch_recent_submissions(headers: dict) -> list[dict]:
+    items: list[dict] = []
+    offset = 0
+    for page in range(1, MAX_PAGES + 1):
+        data = graphql(SUBMISSION_LIST_QUERY, {"offset": offset, "limit": PAGE_SIZE}, headers)
+        if not data:
             break
-
         block = data.get("submissionList") or {}
-        submissions = block.get("submissions") or []
-        if not submissions:
-            log(f"第 {page + 1} 页没有更多提交，停止翻页")
+        subs = block.get("submissions") or []
+        log(f"第 {page} 页获取 {len(subs)} 条提交")
+        for sub in subs:
+            items.append(
+                {
+                    "id": str(sub.get("id") or ""),
+                    "title": sub.get("title") or "",
+                    "status": sub.get("statusDisplay") or "",
+                    "lang": (sub.get("lang") or "").lower(),
+                }
+            )
+        if not subs or not block.get("hasNext"):
             break
+        offset += PAGE_SIZE
+    return items
 
-        records.extend(submissions)
-        log(f"第 {page + 1} 页获取 {len(submissions)} 条提交")
+def fetch_question_map(headers: dict, status: str | None) -> dict:
+    """构建 标题 -> 题目信息 的映射。
 
-        if not block.get("hasNext"):
-            break
-
-        time.sleep(0.3)
-
-    return records
-
-def fetch_ac_question_map(headers: dict) -> dict:
-    """用登录态拉取已 AC 题目列表，建立 归一化标题 -> 题目元信息 映射。"""
-    mapping = {}
-    skip = 0
-
+    key 同时包含归一化后的中文标题和 slug，因为提交列表只给中文标题。
+    """
+    mapping: dict[str, dict] = {}
+    filters = {"status": status} if status else None
     for page in range(MAX_PROBLEM_PAGES):
         variables = {
             "categorySlug": "",
-            "skip": skip,
+            "skip": page * PROBLEM_PAGE_SIZE,
             "limit": PROBLEM_PAGE_SIZE,
-            "filters": {"status": "AC"},
+            "filters": filters,
         }
-        data = graphql("problemsetQuestionList", PROBLEMSET_QUERY, variables, headers)
-        if data is None:
-            if page == 0:
-                log("[WARN] problemsetQuestionList 不可用，无法建立题目映射")
-                return {}
+        data = graphql(PROBLEMSET_QUERY, variables, headers)
+        if not data:
             break
-
         questions = (data.get("problemsetQuestionList") or {}).get("questions") or []
         if not questions:
             break
-
-        for question in questions:
-            slug = (question.get("titleSlug") or "").strip()
-            if not slug:
-                continue
-            entry = {
-                "slug": slug,
-                "title": (question.get("title") or "").strip(),
-                "frontend_id": str(question.get("frontendQuestionId") or "").strip(),
-                "difficulty": (question.get("difficulty") or "").strip(),
-                "tags": [
-                    tag.get("name")
-                    for tag in (question.get("topicTags") or [])
-                    if tag.get("name")
-                ],
+        for q in questions:
+            info = {
+                "slug": q.get("titleSlug") or "",
+                "title": q.get("title") or "",
+                "frontend_id": str(q.get("frontendQuestionId") or ""),
+                "difficulty": q.get("difficulty") or "",
+                "tags": [t.get("name") for t in (q.get("topicTags") or []) if t.get("name")],
             }
-            mapping[normalize_title(entry["title"])] = entry
-
-        skip += len(questions)
+            for key in (normalize_title(info["title"]), normalize_title(info["slug"])):
+                if key:
+                    mapping.setdefault(key, info)
         if len(questions) < PROBLEM_PAGE_SIZE:
             break
-        time.sleep(0.3)
-
-    log(f"题目映射加载完成，共 {len(mapping)} 道已 AC 题目")
     return mapping
 
-def normalize_records(raw_records, question_map: dict) -> list:
-    seen = set()
-    result = []
-    unmatched = []
-
-    for item in raw_records:
-        submission_id = str(item.get("id") or "").strip()
-        if not submission_id or submission_id in seen:
+def normalize_records(submissions: list[dict], question_map: dict) -> tuple[list[dict], list[str]]:
+    records: list[dict] = []
+    unmatched: list[str] = []
+    for sub in submissions:
+        if sub["status"] not in ACCEPTED_STATUS:
             continue
-        seen.add(submission_id)
-
-        if item.get("statusDisplay") not in ACCEPTED_STATUS:
-            continue
-
-        title = (item.get("title") or "").strip()
-        info = question_map.get(normalize_title(title))
+        info = question_map.get(normalize_title(sub["title"]))
         if not info:
-            unmatched.append(title)
+            unmatched.append(sub["title"])
             continue
-
-        result.append(
+        records.append(
             {
-                "id": submission_id,
-                "rank": safe_int(submission_id),
+                "id": sub["id"],
+                "rank": safe_int(sub["id"]),
+                "lang": sub["lang"],
+                "title": info["title"] or sub["title"],
                 "slug": info["slug"],
-                "title": info.get("title") or title,
-                "lang": (item.get("lang") or "").strip(),
-                "frontend_id": info.get("frontend_id") or "",
-                "difficulty": info.get("difficulty") or "",
-                "tags": info.get("tags") or [],
+                "frontend_id": info["frontend_id"],
+                "difficulty": info["difficulty"],
+                "tags": info["tags"],
             }
         )
-
     if unmatched:
         log(f"[WARN] 共 {len(unmatched)} 条 AC 提交未匹配到题目，示例: {unmatched[:5]}")
-        log(f"[INFO] 映射表示例 key: {list(question_map.keys())[:5]}")
+    return records, unmatched
 
-    return result
-
-def pick_latest(records) -> list:
-    """每组题目只保留 submission_id 最大的一条；提交 ID 全局递增，即最新一次 AC。"""
-    latest = {}
-    for record in records:
-        slug = record["slug"]
+def pick_latest(records: list[dict]) -> dict[str, dict]:
+    """同一道题多次 AC 时，只保留 submission_id 最大（最新）的那一次。"""
+    latest: dict[str, dict] = {}
+    for rec in records:
+        slug = rec["slug"]
+        if not slug:
+            continue
         current = latest.get(slug)
-        if current is None or record["rank"] > current["rank"]:
-            latest[slug] = record
-    return sorted(latest.values(), key=lambda item: item["rank"], reverse=True)
+        if current is None or rec["rank"] > current["rank"]:
+            latest[slug] = rec
+    return latest
 
+# ---------------- 本地状态 ----------------
 def load_synced() -> dict:
     path = Path(SYNCED_FILE)
     if not path.exists():
         return {}
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError) as exc:
-        log(f"[WARN] 读取 {SYNCED_FILE} 失败，按空记录处理: {exc}")
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return {}
-    if not isinstance(data, dict):
-        log(f"[WARN] {SYNCED_FILE} 格式异常，按空记录处理")
-        return {}
-    return data
+    if isinstance(raw, dict) and isinstance(raw.get("items"), dict):
+        return {k: v for k, v in raw["items"].items() if isinstance(v, dict)}
+    if isinstance(raw, dict):
+        return {k: v for k, v in raw.items() if isinstance(v, dict)}
+    if isinstance(raw, list):
+        out = {}
+        for item in raw:
+            if isinstance(item, dict) and item.get("submission_id"):
+                out[str(item["submission_id"])] = item
+        return out
+    return {}
 
-def save_synced(synced: dict) -> None:
+def save_synced(items: dict) -> None:
+    payload = {
+        "updated_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
+        "items": items,
+    }
     Path(SYNCED_FILE).write_text(
-        json.dumps(synced, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
 
-def synced_rank_by_slug(synced: dict) -> dict:
-    ranks = {}
-    for submission_id, entry in synced.items():
-        slug = (entry or {}).get("slug")
+def synced_rank_by_slug(items: dict) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for submission_id, item in items.items():
+        slug = item.get("slug")
         if not slug:
             continue
-        ranks[slug] = max(ranks.get(slug, 0), safe_int(submission_id))
-    return ranks
+        out[slug] = max(out.get(slug, 0), safe_int(submission_id))
+    return out
 
-def fetch_submission_code(headers: dict, submission_id: str):
-    global _detail_field
-
-    order = []
-    if _detail_field:
-        order.append(_detail_field)
-    order.extend(name for name in DETAIL_ORDER if name not in order and name not in _failed_detail_fields)
-
-    for name in order:
-        data = graphql(name, DETAIL_QUERIES[name], {"submissionId": submission_id}, headers)
-        if data is None:
+# ---------------- 拉代码 / 落盘 ----------------
+def fetch_submission_code(submission_id: str, headers: dict) -> str:
+    for name in DETAIL_ORDER:
+        if name in _failed_detail_fields:
+            continue
+        data = graphql(DETAIL_QUERIES[name], {"submissionId": str(submission_id)}, headers)
+        if not data:
             _failed_detail_fields.add(name)
             continue
-
         code = (data.get(name) or {}).get("code")
-        if not code:
-            log(f"[WARN] {name} 未返回代码（提交 {submission_id}）")
-            return None
+        if code:
+            return code.strip()
+    return ""
 
-        _detail_field = name
-        return code
+def problem_dir_name(rec: dict) -> str:
+    fid = re.sub(r"\s+", "", str(rec.get("frontend_id") or ""))
+    fid = fid.zfill(4) if fid.isdigit() else (fid or "0000")
+    return f"{fid}-{rec['slug']}"
 
-    return None
+def write_solution(directory: Path, lang: str, code: str) -> str:
+    ext = LANG_EXT.get(lang, "txt")
+    directory.mkdir(parents=True, exist_ok=True)
+    for old in directory.glob("solution.*"):
+        if old.name != f"solution.{ext}":
+            old.unlink()
+    path = directory / f"solution.{ext}"
+    path.write_text(code.rstrip() + "\n", encoding="utf-8")
+    return path.name
 
-def fetch_question_meta(headers: dict, slug: str) -> dict:
-    data = graphql("questionMeta", QUESTION_META_QUERY, {"titleSlug": slug}, headers)
-    if not data:
-        return {}
-    question = data.get("question") or {}
-    return {
-        "frontend_id": str(question.get("questionFrontendId") or "").strip(),
-        "title": (question.get("title") or "").strip(),
-        "difficulty": (question.get("difficulty") or "").strip(),
-        "tags": [tag.get("name") for tag in (question.get("topicTags") or []) if tag.get("name")],
-    }
+def write_problem_readme(directory: Path, rec: dict, solution_name: str) -> None:
+    title = rec.get("title") or rec["slug"]
+    diff = DIFFICULTY_CN.get(rec.get("difficulty") or "", rec.get("difficulty") or "未知")
+    tags = "、".join(rec.get("tags") or []) or "无"
+    content = f"""# {rec.get('frontend_id') or ''}. {title}
 
-def problem_dir_name(frontend_id: str, slug: str) -> str:
-    fid = str(frontend_id or "").strip()
-    if fid.isdigit():
-        prefix = fid.zfill(4)
-    else:
-        prefix = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]+", "-", fid).strip("-").lower()
-    return f"{prefix}-{slug}" if prefix else slug
+- 难度：{diff}
+- 标签：{tags}
+- 语言：{rec.get('lang') or '未知'}
+- 链接：https://leetcode.cn/problems/{rec['slug']}/
 
-def write_solution(record: dict, code: str, lang: str) -> str:
-    ext = LANG_EXT.get(lang) or ".txt"
-    folder = Path(SOLUTIONS_DIR) / problem_dir_name(record.get("frontend_id"), record["slug"])
-    folder.mkdir(parents=True, exist_ok=True)
+## 代码
 
-    target = folder / f"solution{ext}"
-    target.write_text(code if code.endswith("\n") else code + "\n", encoding="utf-8")
+见 [{solution_name}]({solution_name})
+"""
+    (directory / "README.md").write_text(content, encoding="utf-8")
 
-    for leftover in folder.glob("solution.*"):
-        if leftover.name != target.name:
-            leftover.unlink()
-            log(f"[INFO] 清理旧代码文件 {leftover}")
-
-    return target.as_posix()
-
-def write_problem_readme(record: dict, lang: str, solution_path: str) -> None:
-    frontend_id = record.get("frontend_id") or record["slug"]
-    difficulty = DIFFICULTY_CN.get(record.get("difficulty", ""), record.get("difficulty") or "未知")
-    tags = record.get("tags") or []
-
-    lines = [
-        f"# {frontend_id}. {record.get('title') or record['slug']}",
-        "",
-        f"- 题目链接：https://leetcode.cn/problems/{record['slug']}/",
-        f"- 难度：{difficulty}",
-        f"- 标签：{'、'.join(tags) if tags else '无'}",
-        f"- 语言：{lang or '未知'}",
-        f"- 代码文件：{Path(solution_path).name}",
-        "",
-        "本目录由 GitHub Actions 自动同步，仅保留该题最新一次 AC 的代码。",
-        "",
+# ---------------- 索引 / README ----------------
+def build_index(items: dict) -> str:
+    rows = [
+        item
+        for item in items.values()
+        if isinstance(item, dict) and item.get("slug") and item.get("dir")
     ]
-
-    folder = Path(solution_path).parent
-    (folder / "README.md").write_text("\n".join(lines), encoding="utf-8")
-
-def build_index(synced: dict) -> str:
-    latest = {}
-    for submission_id, entry in synced.items():
-        slug = (entry or {}).get("slug")
-        if not slug:
-            continue
-        rank = safe_int(submission_id)
-        if slug not in latest or rank > latest[slug][0]:
-            latest[slug] = (rank, entry)
-
-    tag_map = {}
-    for entry in (item[1] for item in latest.values()):
-        for tag in entry.get("tags") or ["未分类"]:
-            tag_map.setdefault(tag, []).append(entry)
-
-    def sort_key(entry: dict):
-        return (
-            DIFFICULTY_ORDER.get(entry.get("difficulty"), 3),
-            safe_int(entry.get("frontend_id")),
-            str(entry.get("frontend_id") or ""),
+    rows.sort(key=lambda x: (safe_int(x.get("frontend_id")), x.get("slug") or ""))
+    lines = [
+        f"共 {len(rows)} 道题目。",
+        "",
+        "| 编号 | 题目 | 难度 | 标签 | 代码 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for item in rows:
+        diff = DIFFICULTY_CN.get(item.get("difficulty") or "", item.get("difficulty") or "-")
+        tags = "、".join(item.get("tags") or []) or "-"
+        title = item.get("title") or item["slug"]
+        directory = item["dir"]
+        lines.append(
+            f"| {item.get('frontend_id') or '-'} | "
+            f"[{title}]({SOLUTIONS_DIR}/{directory}/) | {diff} | {tags} | "
+            f"[{item.get('lang') or 'code'}]({SOLUTIONS_DIR}/{directory}/) |"
         )
-
-    lines = [
-        f"共收录 **{len(latest)}** 道 AC 题目，按标签分类，每题仅保留最新一次 AC 的代码。",
-        "",
-    ]
-
-    for tag in sorted(tag_map):
-        entries = sorted(tag_map[tag], key=sort_key)
-        lines.append(f"### {tag} ({len(entries)})")
-        lines.append("")
-        lines.append("| 题目 | 难度 | 语言 | 代码 |")
-        lines.append("| --- | --- | --- | --- |")
-        for entry in entries:
-            frontend_id = entry.get("frontend_id") or ""
-            title = entry.get("title") or entry.get("slug")
-            link = f"https://leetcode.cn/problems/{entry.get('slug')}/"
-            difficulty = DIFFICULTY_CN.get(entry.get("difficulty", ""), entry.get("difficulty") or "-")
-            code_link = entry.get("file") or ""
-            lines.append(
-                f"| [{frontend_id}. {title}]({link}) | {difficulty} | "
-                f"{entry.get('lang') or '-'} | [{Path(code_link).name}]({code_link}) |"
-            )
-        lines.append("")
-
-    return "\n".join(lines).rstrip() + "\n"
+    return "\n".join(lines)
 
 def locate_readme() -> Path:
-    """兼容仓库里已有的小写 readme.md，避免在 Linux 上生成第二个文件。"""
-    for candidate in Path(".").iterdir():
-        if candidate.is_file() and candidate.name.lower() == "readme.md":
-            return candidate
+    for path in Path(".").iterdir():
+        if path.is_file() and path.name.lower() == "readme.md":
+            return path
     return Path(README_FILE)
 
 def update_root_readme(index_md: str) -> None:
     path = locate_readme()
-    content = path.read_text(encoding="utf-8") if path.exists() else README_HEADER
-
-    if TOPICS_START in content and TOPICS_END in content:
-        head = content.split(TOPICS_START, 1)[0]
-        tail = content.split(TOPICS_END, 1)[1]
-        content = f"{head}{TOPICS_START}\n{index_md}{TOPICS_END}{tail}"
+    block = f"{TOPICS_START}\n{index_md}\n{TOPICS_END}"
+    text = path.read_text(encoding="utf-8") if path.exists() else "# LeetCode Daily\n"
+    if TOPICS_START in text and TOPICS_END in text:
+        head = text.split(TOPICS_START, 1)[0]
+        tail = text.split(TOPICS_END, 1)[1]
+        new_text = head + block + tail
     else:
-        content = f"{content.rstrip()}\n\n{TOPICS_START}\n{index_md}{TOPICS_END}\n"
+        new_text = text.rstrip() + "\n\n## 已同步题目\n\n" + block + "\n"
+    path.write_text(new_text, encoding="utf-8")
 
-    path.write_text(content, encoding="utf-8")
-
-def rebuild_readme(synced: dict) -> None:
-    update_root_readme(build_index(synced))
-
+# ---------------- 主流程 ----------------
 def main() -> int:
     cfg = load_config()
     headers = build_headers(cfg)
     ensure_signed_in(headers)
 
-    raw_records = fetch_recent_submissions(headers)
-    log(f"共拉取到 {len(raw_records)} 条提交记录")
+    submissions = fetch_recent_submissions(headers)
+    log(f"共拉取到 {len(submissions)} 条提交记录")
+    if not submissions:
+        fail("没有拉取到任何提交记录，请检查 Cookie 是否有效")
 
-    question_map = fetch_ac_question_map(headers)
-    if not question_map:
-        fail("无法获取题目映射，终止本次同步")
+    question_map = fetch_question_map(headers, "AC")
+    log(f"已 AC 题目映射加载完成，共 {len(question_map)} 个键")
+    records, unmatched = normalize_records(submissions, question_map)
 
-    records = normalize_records(raw_records, question_map)
+    if not records and unmatched:
+        log("首轮未匹配到 AC 记录，改用全量题库重新匹配")
+        question_map = fetch_question_map(headers, None)
+        log(f"全量题库映射加载完成，共 {len(question_map)} 个键")
+        records, unmatched = normalize_records(submissions, question_map)
+
     log(f"共解析到 {len(records)} 条 AC 提交")
+    if not records:
+        log("没有可同步的 AC 记录")
+        return 0
 
     synced = load_synced()
     synced_ranks = synced_rank_by_slug(synced)
 
-    pending = [item for item in records if str(item["id"]) not in synced]
-    candidates = []
-    for record in pick_latest(pending):
-        if synced_ranks.get(record["slug"], 0) >= record["rank"]:
-            log(f"[SKIP] {record['slug']} 仓库中已有更新的 AC 记录，保持不动")
+    todo = []
+    for slug, rec in pick_latest(records).items():
+        previous = synced_ranks.get(slug)
+        if previous is not None and previous >= rec["rank"]:
             continue
-        candidates.append(record)
+        todo.append(rec)
 
-    if not candidates:
+    if not todo:
         log("没有需要同步的新 AC 记录")
-        rebuild_readme(synced)
         return 0
 
-    if len(candidates) > MAX_NEW_PER_RUN:
-        log(f"[INFO] 本次待同步 {len(candidates)} 道，按上限只处理最新 {MAX_NEW_PER_RUN} 道")
-        candidates = candidates[:MAX_NEW_PER_RUN]
+    if len(todo) > MAX_NEW_PER_RUN:
+        log(f"本次待同步 {len(todo)} 道，超过单次上限，本轮先处理 {MAX_NEW_PER_RUN} 道")
+        todo.sort(key=lambda x: x["rank"], reverse=True)
+        todo = todo[:MAX_NEW_PER_RUN]
 
-    succeeded = 0
-
-    for index, record in enumerate(candidates, 1):
-        log(f"[{index}/{len(candidates)}] 同步 {record['slug']}（提交 {record['id']}）")
-
-        if not record.get("frontend_id") or not record.get("tags"):
-            meta = fetch_question_meta(headers, record["slug"])
-            for key in ("frontend_id", "difficulty", "tags", "title"):
-                if not record.get(key) and meta.get(key):
-                    record[key] = meta[key]
-
-        code = fetch_submission_code(headers, record["id"])
+    written = 0
+    for rec in todo:
+        code = fetch_submission_code(rec["id"], headers)
         if not code:
+            log(f"[WARN] {rec['slug']} 未取到代码，跳过（下次会重试）")
             continue
 
-        solution_path = write_solution(record, code, record["lang"])
-        write_problem_readme(record, record["lang"], solution_path)
+        directory_name = problem_dir_name(rec)
+        directory = Path(SOLUTIONS_DIR) / directory_name
+        solution_name = write_solution(directory, rec["lang"], code)
+        rec["dir"] = directory_name
+        write_problem_readme(directory, rec, solution_name)
 
-        for key in [k for k, v in synced.items() if (v or {}).get("slug") == record["slug"]]:
-            del synced[key]
+        for old_id in [k for k, v in synced.items() if v.get("slug") == rec["slug"]]:
+            synced.pop(old_id, None)
 
-        synced[record["id"]] = {
-            "slug": record["slug"],
-            "frontend_id": record.get("frontend_id") or "",
-            "title": record.get("title") or "",
-            "difficulty": record.get("difficulty") or "",
-            "tags": record.get("tags") or [],
-            "lang": record["lang"],
-            "file": solution_path,
-            "synced_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+        synced[rec["id"]] = {
+            "slug": rec["slug"],
+            "title": rec["title"],
+            "frontend_id": rec["frontend_id"],
+            "difficulty": rec["difficulty"],
+            "tags": rec["tags"],
+            "lang": rec["lang"],
+            "dir": directory_name,
+            "submission_id": rec["id"],
+            "synced_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
         }
-        save_synced(synced)
-        rebuild_readme(synced)
-        succeeded += 1
+        written += 1
+        log(f"已同步 {rec['frontend_id']}. {rec['title']} ({rec['lang']}) -> {SOLUTIONS_DIR}/{directory_name}")
 
-    log(f"同步完成：成功 {succeeded} 道，失败跳过 {len(candidates) - succeeded} 道")
+    save_synced(synced)
+    update_root_readme(build_index(synced))
+    log(f"本次共同步 {written} 道题目，仓库累计 {len(synced)} 道")
     return 0
 
 if __name__ == "__main__":
