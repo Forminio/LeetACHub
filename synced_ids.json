@@ -1,5 +1,947 @@
 {
   "items": {
+    "508558121": {
+      "difficulty": "Easy",
+      "dir": "1356-sort-integers-by-the-number-of-1-bits",
+      "frontend_id": "1356",
+      "lang": "java",
+      "slug": "sort-integers-by-the-number-of-1-bits",
+      "submission_id": "508558121",
+      "synced_at": "2026-11-13 03:55:33",
+      "tags": [
+        "位运算",
+        "数组",
+        "计数",
+        "排序"
+      ],
+      "title": "根据数字二进制下 1 的数目排序"
+    },
+    "509149877": {
+      "difficulty": "Medium",
+      "dir": "0451-sort-characters-by-frequency",
+      "frontend_id": "451",
+      "lang": "java",
+      "slug": "sort-characters-by-frequency",
+      "submission_id": "509149877",
+      "synced_at": "2026-11-13 03:55:31",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "桶排序",
+        "计数",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "根据字符出现频率排序"
+    },
+    "509628476": {
+      "difficulty": "Easy",
+      "dir": "2089-find-target-indices-after-sorting-array",
+      "frontend_id": "2089",
+      "lang": "java",
+      "slug": "find-target-indices-after-sorting-array",
+      "submission_id": "509628476",
+      "synced_at": "2026-11-13 03:55:28",
+      "tags": [
+        "数组",
+        "二分查找",
+        "排序"
+      ],
+      "title": "找出数组排序后的目标下标"
+    },
+    "509646717": {
+      "difficulty": "Easy",
+      "dir": "2037-minimum-number-of-moves-to-seat-everyone",
+      "frontend_id": "2037",
+      "lang": "java",
+      "slug": "minimum-number-of-moves-to-seat-everyone",
+      "submission_id": "509646717",
+      "synced_at": "2026-11-13 03:55:26",
+      "tags": [
+        "贪心",
+        "数组",
+        "计数排序",
+        "排序"
+      ],
+      "title": "使每位学生都有座位的最少移动次数"
+    },
+    "509736860": {
+      "difficulty": "Easy",
+      "dir": "0594-longest-harmonious-subsequence",
+      "frontend_id": "594",
+      "lang": "java",
+      "slug": "longest-harmonious-subsequence",
+      "submission_id": "509736860",
+      "synced_at": "2026-11-13 03:55:23",
+      "tags": [
+        "数组",
+        "哈希表",
+        "计数",
+        "排序",
+        "滑动窗口"
+      ],
+      "title": "最长和谐子序列"
+    },
+    "509761223": {
+      "difficulty": "Easy",
+      "dir": "0268-missing-number",
+      "frontend_id": "268",
+      "lang": "java",
+      "slug": "missing-number",
+      "submission_id": "509761223",
+      "synced_at": "2026-11-13 03:55:21",
+      "tags": [
+        "位运算",
+        "数组",
+        "哈希表",
+        "数学",
+        "二分查找",
+        "排序"
+      ],
+      "title": "丢失的数字"
+    },
+    "513671358": {
+      "difficulty": "Medium",
+      "dir": "0692-top-k-frequent-words",
+      "frontend_id": "692",
+      "lang": "java",
+      "slug": "top-k-frequent-words",
+      "submission_id": "513671358",
+      "synced_at": "2026-11-13 03:55:18",
+      "tags": [
+        "字典树",
+        "数组",
+        "哈希表",
+        "字符串",
+        "桶排序",
+        "计数",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "前K个高频单词"
+    },
+    "513853399": {
+      "difficulty": "Easy",
+      "dir": "0506-relative-ranks",
+      "frontend_id": "506",
+      "lang": "java",
+      "slug": "relative-ranks",
+      "submission_id": "513853399",
+      "synced_at": "2026-11-13 03:55:16",
+      "tags": [
+        "数组",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "相对名次"
+    },
+    "514008796": {
+      "difficulty": "Medium",
+      "dir": "0539-minimum-time-difference",
+      "frontend_id": "539",
+      "lang": "java",
+      "slug": "minimum-time-difference",
+      "submission_id": "514008796",
+      "synced_at": "2026-11-13 03:55:13",
+      "tags": [
+        "数组",
+        "数学",
+        "字符串",
+        "排序"
+      ],
+      "title": "最小时间差"
+    },
+    "514031554": {
+      "difficulty": "Easy",
+      "dir": "1710-maximum-units-on-a-truck",
+      "frontend_id": "1710",
+      "lang": "java",
+      "slug": "maximum-units-on-a-truck",
+      "submission_id": "514031554",
+      "synced_at": "2026-11-13 03:55:11",
+      "tags": [
+        "贪心",
+        "数组",
+        "排序"
+      ],
+      "title": "卡车上的最大单元数"
+    },
+    "514042830": {
+      "difficulty": "Easy",
+      "dir": "面试题01.01-is-unique-lcci",
+      "frontend_id": "面试题 01.01",
+      "lang": "java",
+      "slug": "is-unique-lcci",
+      "submission_id": "514042830",
+      "synced_at": "2026-11-13 03:55:09",
+      "tags": [
+        "位运算",
+        "哈希表",
+        "字符串",
+        "排序"
+      ],
+      "title": "判定字符是否唯一"
+    },
+    "514547848": {
+      "difficulty": "Easy",
+      "dir": "0645-set-mismatch",
+      "frontend_id": "645",
+      "lang": "java",
+      "slug": "set-mismatch",
+      "submission_id": "514547848",
+      "synced_at": "2026-11-13 03:55:06",
+      "tags": [
+        "位运算",
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "错误的集合"
+    },
+    "514862586": {
+      "difficulty": "Easy",
+      "dir": "1331-rank-transform-of-an-array",
+      "frontend_id": "1331",
+      "lang": "java",
+      "slug": "rank-transform-of-an-array",
+      "submission_id": "514862586",
+      "synced_at": "2026-11-13 03:55:04",
+      "tags": [
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "数组序号转换"
+    },
+    "514884325": {
+      "difficulty": "Easy",
+      "dir": "1637-widest-vertical-area-between-two-points-containing-no-points",
+      "frontend_id": "1637",
+      "lang": "java",
+      "slug": "widest-vertical-area-between-two-points-containing-no-points",
+      "submission_id": "514884325",
+      "synced_at": "2026-11-13 03:55:00",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "两点之间不包含任何点的最宽垂直区域"
+    },
+    "515324949": {
+      "difficulty": "Medium",
+      "dir": "1877-minimize-maximum-pair-sum-in-array",
+      "frontend_id": "1877",
+      "lang": "java",
+      "slug": "minimize-maximum-pair-sum-in-array",
+      "submission_id": "515324949",
+      "synced_at": "2026-11-13 03:54:57",
+      "tags": [
+        "贪心",
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "数组中最大数对和的最小值"
+    },
+    "515350954": {
+      "difficulty": "Easy",
+      "dir": "1200-minimum-absolute-difference",
+      "frontend_id": "1200",
+      "lang": "java",
+      "slug": "minimum-absolute-difference",
+      "submission_id": "515350954",
+      "synced_at": "2026-11-13 03:54:55",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "最小绝对差"
+    },
+    "516736171": {
+      "difficulty": "Easy",
+      "dir": "1005-maximize-sum-of-array-after-k-negations",
+      "frontend_id": "1005",
+      "lang": "java",
+      "slug": "maximize-sum-of-array-after-k-negations",
+      "submission_id": "516736171",
+      "synced_at": "2026-11-13 03:54:52",
+      "tags": [
+        "贪心",
+        "数组",
+        "排序"
+      ],
+      "title": "K 次取反后最大化的数组和"
+    },
+    "516741898": {
+      "difficulty": "Easy",
+      "dir": "LCS02-WqXACV",
+      "frontend_id": "LCS 02",
+      "lang": "java",
+      "slug": "WqXACV",
+      "submission_id": "516741898",
+      "synced_at": "2026-11-13 03:54:49",
+      "tags": [
+        "贪心",
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "完成一半题目"
+    },
+    "516747093": {
+      "difficulty": "Medium",
+      "dir": "0215-kth-largest-element-in-an-array",
+      "frontend_id": "215",
+      "lang": "java",
+      "slug": "kth-largest-element-in-an-array",
+      "submission_id": "516747093",
+      "synced_at": "2026-11-13 03:54:46",
+      "tags": [
+        "数组",
+        "分治",
+        "快速选择",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "数组中的第K个最大元素"
+    },
+    "516753021": {
+      "difficulty": "Medium",
+      "dir": "0869-reordered-power-of-2",
+      "frontend_id": "869",
+      "lang": "java",
+      "slug": "reordered-power-of-2",
+      "submission_id": "516753021",
+      "synced_at": "2026-11-13 03:54:44",
+      "tags": [
+        "哈希表",
+        "数学",
+        "计数",
+        "枚举",
+        "排序"
+      ],
+      "title": "重新排序得到 2 的幂"
+    },
+    "518650338": {
+      "difficulty": "Medium",
+      "dir": "1846-maximum-element-after-decreasing-and-rearranging",
+      "frontend_id": "1846",
+      "lang": "java",
+      "slug": "maximum-element-after-decreasing-and-rearranging",
+      "submission_id": "518650338",
+      "synced_at": "2026-11-13 03:54:41",
+      "tags": [
+        "贪心",
+        "数组",
+        "排序"
+      ],
+      "title": "减小和重新排列数组后的最大元素"
+    },
+    "518663787": {
+      "difficulty": "Medium",
+      "dir": "1561-maximum-number-of-coins-you-can-get",
+      "frontend_id": "1561",
+      "lang": "java",
+      "slug": "maximum-number-of-coins-you-can-get",
+      "submission_id": "518663787",
+      "synced_at": "2026-11-13 03:54:39",
+      "tags": [
+        "贪心",
+        "数组",
+        "数学",
+        "博弈",
+        "排序"
+      ],
+      "title": "你可以获得的最大硬币数目"
+    },
+    "518891207": {
+      "difficulty": "Easy",
+      "dir": "1460-make-two-arrays-equal-by-reversing-subarrays",
+      "frontend_id": "1460",
+      "lang": "java",
+      "slug": "make-two-arrays-equal-by-reversing-subarrays",
+      "submission_id": "518891207",
+      "synced_at": "2026-11-13 03:54:36",
+      "tags": [
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "通过翻转子数组使两个数组相等"
+    },
+    "518903349": {
+      "difficulty": "Medium",
+      "dir": "0791-custom-sort-string",
+      "frontend_id": "791",
+      "lang": "java",
+      "slug": "custom-sort-string",
+      "submission_id": "518903349",
+      "synced_at": "2026-11-13 03:54:34",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "排序"
+      ],
+      "title": "自定义字符串排序"
+    },
+    "519286642": {
+      "difficulty": "Easy",
+      "dir": "0088-merge-sorted-array",
+      "frontend_id": "88",
+      "lang": "java",
+      "slug": "merge-sorted-array",
+      "submission_id": "519286642",
+      "synced_at": "2026-11-13 03:54:31",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "合并两个有序数组"
+    },
+    "519304031": {
+      "difficulty": "Easy",
+      "dir": "1403-minimum-subsequence-in-non-increasing-order",
+      "frontend_id": "1403",
+      "lang": "java",
+      "slug": "minimum-subsequence-in-non-increasing-order",
+      "submission_id": "519304031",
+      "synced_at": "2026-11-13 03:54:29",
+      "tags": [
+        "贪心",
+        "数组",
+        "排序"
+      ],
+      "title": "非递增顺序的最小子序列"
+    },
+    "521264316": {
+      "difficulty": "Easy",
+      "dir": "2053-kth-distinct-string-in-an-array",
+      "frontend_id": "2053",
+      "lang": "java",
+      "slug": "kth-distinct-string-in-an-array",
+      "submission_id": "521264316",
+      "synced_at": "2026-11-13 03:54:26",
+      "tags": [
+        "数组",
+        "哈希表",
+        "字符串",
+        "计数"
+      ],
+      "title": "数组中第 K 个独一无二的字符串"
+    },
+    "521288380": {
+      "difficulty": "Medium",
+      "dir": "0324-wiggle-sort-ii",
+      "frontend_id": "324",
+      "lang": "java",
+      "slug": "wiggle-sort-ii",
+      "submission_id": "521288380",
+      "synced_at": "2026-11-13 03:54:24",
+      "tags": [
+        "贪心",
+        "数组",
+        "分治",
+        "快速选择",
+        "排序"
+      ],
+      "title": "摆动排序 II"
+    },
+    "521382567": {
+      "difficulty": "Medium",
+      "dir": "3096-minimum-levels-to-gain-more-points",
+      "frontend_id": "3096",
+      "lang": "java",
+      "slug": "minimum-levels-to-gain-more-points",
+      "submission_id": "521382567",
+      "synced_at": "2026-11-13 03:54:22",
+      "tags": [
+        "数组",
+        "前缀和"
+      ],
+      "title": "得到更多分数的最少关卡数目"
+    },
+    "521449706": {
+      "difficulty": "Easy",
+      "dir": "3095-shortest-subarray-with-or-at-least-k-i",
+      "frontend_id": "3095",
+      "lang": "java",
+      "slug": "shortest-subarray-with-or-at-least-k-i",
+      "submission_id": "521449706",
+      "synced_at": "2026-11-13 03:54:19",
+      "tags": [
+        "位运算",
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "或值至少为 K 的最短子数组 I"
+    },
+    "521485911": {
+      "difficulty": "Easy",
+      "dir": "0976-largest-perimeter-triangle",
+      "frontend_id": "976",
+      "lang": "java",
+      "slug": "largest-perimeter-triangle",
+      "submission_id": "521485911",
+      "synced_at": "2026-11-13 03:54:17",
+      "tags": [
+        "贪心",
+        "数组",
+        "数学",
+        "多边形",
+        "排序",
+        "快速排序"
+      ],
+      "title": "三角形的最大周长"
+    },
+    "521494696": {
+      "difficulty": "Medium",
+      "dir": "0187-repeated-dna-sequences",
+      "frontend_id": "187",
+      "lang": "java",
+      "slug": "repeated-dna-sequences",
+      "submission_id": "521494696",
+      "synced_at": "2026-11-13 03:54:14",
+      "tags": [
+        "位运算",
+        "哈希表",
+        "字符串",
+        "滑动窗口",
+        "哈希函数",
+        "滚动哈希",
+        "Boyer–Moore 算法",
+        "扩展 KMP"
+      ],
+      "title": "重复的DNA序列"
+    },
+    "521501108": {
+      "difficulty": "Easy",
+      "dir": "0021-merge-two-sorted-lists",
+      "frontend_id": "21",
+      "lang": "java",
+      "slug": "merge-two-sorted-lists",
+      "submission_id": "521501108",
+      "synced_at": "2026-11-13 03:54:12",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "合并两个有序链表"
+    },
+    "522248826": {
+      "difficulty": "Medium",
+      "dir": "1338-reduce-array-size-to-the-half",
+      "frontend_id": "1338",
+      "lang": "java",
+      "slug": "reduce-array-size-to-the-half",
+      "submission_id": "522248826",
+      "synced_at": "2026-11-13 03:54:09",
+      "tags": [
+        "贪心",
+        "数组",
+        "哈希表",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "数组大小减半"
+    },
+    "522284803": {
+      "difficulty": "Medium",
+      "dir": "0973-k-closest-points-to-origin",
+      "frontend_id": "973",
+      "lang": "java",
+      "slug": "k-closest-points-to-origin",
+      "submission_id": "522284803",
+      "synced_at": "2026-11-13 03:54:07",
+      "tags": [
+        "几何",
+        "数组",
+        "数学",
+        "分治",
+        "快速选择",
+        "排序",
+        "堆（优先队列）",
+        "K-D Tree"
+      ],
+      "title": "最接近原点的 K 个点"
+    },
+    "522304679": {
+      "difficulty": "Easy",
+      "dir": "0496-next-greater-element-i",
+      "frontend_id": "496",
+      "lang": "java",
+      "slug": "next-greater-element-i",
+      "submission_id": "522304679",
+      "synced_at": "2026-11-13 03:54:05",
+      "tags": [
+        "栈",
+        "数组",
+        "哈希表",
+        "单调栈"
+      ],
+      "title": "下一个更大元素 I"
+    },
+    "522307749": {
+      "difficulty": "Easy",
+      "dir": "0455-assign-cookies",
+      "frontend_id": "455",
+      "lang": "java",
+      "slug": "assign-cookies",
+      "submission_id": "522307749",
+      "synced_at": "2026-11-13 03:54:02",
+      "tags": [
+        "贪心",
+        "数组",
+        "双指针",
+        "排序",
+        "快速排序"
+      ],
+      "title": "分发饼干"
+    },
+    "522441414": {
+      "difficulty": "Medium",
+      "dir": "0011-container-with-most-water",
+      "frontend_id": "11",
+      "lang": "java",
+      "slug": "container-with-most-water",
+      "submission_id": "522441414",
+      "synced_at": "2026-11-13 03:54:00",
+      "tags": [
+        "贪心",
+        "数组",
+        "双指针"
+      ],
+      "title": "盛最多水的容器"
+    },
+    "522450566": {
+      "difficulty": "Medium",
+      "dir": "0714-best-time-to-buy-and-sell-stock-with-transaction-fee",
+      "frontend_id": "714",
+      "lang": "java",
+      "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+      "submission_id": "522450566",
+      "synced_at": "2026-11-13 03:53:57",
+      "tags": [
+        "贪心",
+        "数组",
+        "动态规划"
+      ],
+      "title": "买卖股票的最佳时机含手续费"
+    },
+    "528246211": {
+      "difficulty": "Medium",
+      "dir": "0376-wiggle-subsequence",
+      "frontend_id": "376",
+      "lang": "java",
+      "slug": "wiggle-subsequence",
+      "submission_id": "528246211",
+      "synced_at": "2026-11-13 03:53:54",
+      "tags": [
+        "贪心",
+        "数组",
+        "动态规划"
+      ],
+      "title": "摆动序列"
+    },
+    "560230880": {
+      "difficulty": "Medium",
+      "dir": "0055-jump-game",
+      "frontend_id": "55",
+      "lang": "java",
+      "slug": "jump-game",
+      "submission_id": "560230880",
+      "synced_at": "2026-11-13 03:53:52",
+      "tags": [
+        "贪心",
+        "数组",
+        "动态规划"
+      ],
+      "title": "跳跃游戏"
+    },
+    "560571731": {
+      "difficulty": "Medium",
+      "dir": "0122-best-time-to-buy-and-sell-stock-ii",
+      "frontend_id": "122",
+      "lang": "java",
+      "slug": "best-time-to-buy-and-sell-stock-ii",
+      "submission_id": "560571731",
+      "synced_at": "2026-11-13 03:53:50",
+      "tags": [
+        "贪心",
+        "数组",
+        "动态规划"
+      ],
+      "title": "买卖股票的最佳时机 II"
+    },
+    "560594227": {
+      "difficulty": "Medium",
+      "dir": "0134-gas-station",
+      "frontend_id": "134",
+      "lang": "java",
+      "slug": "gas-station",
+      "submission_id": "560594227",
+      "synced_at": "2026-11-13 03:53:47",
+      "tags": [
+        "贪心",
+        "数组"
+      ],
+      "title": "加油站"
+    },
+    "561179999": {
+      "difficulty": "Easy",
+      "dir": "0242-valid-anagram",
+      "frontend_id": "242",
+      "lang": "java",
+      "slug": "valid-anagram",
+      "submission_id": "561179999",
+      "synced_at": "2026-11-13 03:53:45",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "排序"
+      ],
+      "title": "有效的字母异位词"
+    },
+    "561180630": {
+      "difficulty": "Hard",
+      "dir": "0041-first-missing-positive",
+      "frontend_id": "41",
+      "lang": "java",
+      "slug": "first-missing-positive",
+      "submission_id": "561180630",
+      "synced_at": "2026-11-13 03:53:42",
+      "tags": [
+        "数组",
+        "哈希表"
+      ],
+      "title": "缺失的第一个正数"
+    },
+    "561501099": {
+      "difficulty": "Medium",
+      "dir": "0452-minimum-number-of-arrows-to-burst-balloons",
+      "frontend_id": "452",
+      "lang": "java",
+      "slug": "minimum-number-of-arrows-to-burst-balloons",
+      "submission_id": "561501099",
+      "synced_at": "2026-11-13 03:53:40",
+      "tags": [
+        "贪心",
+        "数组",
+        "排序"
+      ],
+      "title": "用最少数量的箭引爆气球"
+    },
+    "562025231": {
+      "difficulty": "Hard",
+      "dir": "0135-candy",
+      "frontend_id": "135",
+      "lang": "java",
+      "slug": "candy",
+      "submission_id": "562025231",
+      "synced_at": "2026-11-13 03:53:37",
+      "tags": [
+        "贪心",
+        "数组"
+      ],
+      "title": "分发糖果"
+    },
+    "562430629": {
+      "difficulty": "Medium",
+      "dir": "0406-queue-reconstruction-by-height",
+      "frontend_id": "406",
+      "lang": "java",
+      "slug": "queue-reconstruction-by-height",
+      "submission_id": "562430629",
+      "synced_at": "2026-11-13 03:53:34",
+      "tags": [
+        "树状数组",
+        "线段树",
+        "数组",
+        "排序"
+      ],
+      "title": "根据身高重建队列"
+    },
+    "566505559": {
+      "difficulty": "Easy",
+      "dir": "0026-remove-duplicates-from-sorted-array",
+      "frontend_id": "26",
+      "lang": "java",
+      "slug": "remove-duplicates-from-sorted-array",
+      "submission_id": "566505559",
+      "synced_at": "2026-11-13 03:53:32",
+      "tags": [
+        "数组",
+        "双指针"
+      ],
+      "title": "删除有序数组中的重复项"
+    },
+    "566524691": {
+      "difficulty": "Easy",
+      "dir": "0027-remove-element",
+      "frontend_id": "27",
+      "lang": "java",
+      "slug": "remove-element",
+      "submission_id": "566524691",
+      "synced_at": "2026-11-13 03:53:30",
+      "tags": [
+        "数组",
+        "双指针"
+      ],
+      "title": "移除元素"
+    },
+    "571384321": {
+      "difficulty": "Easy",
+      "dir": "0028-find-the-index-of-the-first-occurrence-in-a-string",
+      "frontend_id": "28",
+      "lang": "java",
+      "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+      "submission_id": "571384321",
+      "synced_at": "2026-11-13 03:53:27",
+      "tags": [
+        "双指针",
+        "字符串",
+        "字符串匹配",
+        "KMP 算法",
+        "Boyer–Moore 算法",
+        "扩展 KMP"
+      ],
+      "title": "找出字符串中第一个匹配项的下标"
+    },
+    "571568487": {
+      "difficulty": "Easy",
+      "dir": "0125-valid-palindrome",
+      "frontend_id": "125",
+      "lang": "java",
+      "slug": "valid-palindrome",
+      "submission_id": "571568487",
+      "synced_at": "2026-11-13 03:53:24",
+      "tags": [
+        "双指针",
+        "字符串"
+      ],
+      "title": "验证回文串"
+    },
+    "571606024": {
+      "difficulty": "Easy",
+      "dir": "0141-linked-list-cycle",
+      "frontend_id": "141",
+      "lang": "java",
+      "slug": "linked-list-cycle",
+      "submission_id": "571606024",
+      "synced_at": "2026-11-13 03:53:22",
+      "tags": [
+        "哈希表",
+        "链表",
+        "双指针",
+        "Floyd 判圈算法"
+      ],
+      "title": "环形链表"
+    },
+    "572100563": {
+      "difficulty": "Easy",
+      "dir": "0202-happy-number",
+      "frontend_id": "202",
+      "lang": "java",
+      "slug": "happy-number",
+      "submission_id": "572100563",
+      "synced_at": "2026-11-13 03:53:20",
+      "tags": [
+        "哈希表",
+        "数学",
+        "双指针",
+        "Floyd 判圈算法"
+      ],
+      "title": "快乐数"
+    },
+    "572136096": {
+      "difficulty": "Easy",
+      "dir": "3158-find-the-xor-of-numbers-which-appear-twice",
+      "frontend_id": "3158",
+      "lang": "java",
+      "slug": "find-the-xor-of-numbers-which-appear-twice",
+      "submission_id": "572136096",
+      "synced_at": "2026-11-13 03:53:17",
+      "tags": [
+        "位运算",
+        "数组",
+        "哈希表"
+      ],
+      "title": "求出出现两次数字的 XOR 值"
+    },
+    "578439755": {
+      "difficulty": "Easy",
+      "dir": "0283-move-zeroes",
+      "frontend_id": "283",
+      "lang": "java",
+      "slug": "move-zeroes",
+      "submission_id": "578439755",
+      "synced_at": "2026-11-13 03:53:14",
+      "tags": [
+        "数组",
+        "双指针"
+      ],
+      "title": "移动零"
+    },
+    "578448920": {
+      "difficulty": "Easy",
+      "dir": "0344-reverse-string",
+      "frontend_id": "344",
+      "lang": "java",
+      "slug": "reverse-string",
+      "submission_id": "578448920",
+      "synced_at": "2026-11-13 03:53:12",
+      "tags": [
+        "双指针",
+        "字符串"
+      ],
+      "title": "反转字符串"
+    },
+    "579316866": {
+      "difficulty": "Easy",
+      "dir": "0349-intersection-of-two-arrays",
+      "frontend_id": "349",
+      "lang": "java",
+      "slug": "intersection-of-two-arrays",
+      "submission_id": "579316866",
+      "synced_at": "2026-11-13 03:53:09",
+      "tags": [
+        "数组",
+        "哈希表",
+        "双指针",
+        "二分查找",
+        "排序"
+      ],
+      "title": "两个数组的交集"
+    },
+    "579318685": {
+      "difficulty": "Easy",
+      "dir": "0345-reverse-vowels-of-a-string",
+      "frontend_id": "345",
+      "lang": "java",
+      "slug": "reverse-vowels-of-a-string",
+      "submission_id": "579318685",
+      "synced_at": "2026-11-13 03:53:07",
+      "tags": [
+        "双指针",
+        "字符串"
+      ],
+      "title": "反转字符串中的元音字母"
+    },
+    "579357368": {
+      "difficulty": "Easy",
+      "dir": "0392-is-subsequence",
+      "frontend_id": "392",
+      "lang": "java",
+      "slug": "is-subsequence",
+      "submission_id": "579357368",
+      "synced_at": "2026-11-13 03:53:04",
+      "tags": [
+        "双指针",
+        "字符串",
+        "动态规划"
+      ],
+      "title": "判断子序列"
+    },
     "579716804": {
       "difficulty": "Easy",
       "dir": "0557-reverse-words-in-a-string-iii",
@@ -2427,5 +3369,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 03:46:59"
+  "updated_at": "2026-11-13 03:55:35"
 }
