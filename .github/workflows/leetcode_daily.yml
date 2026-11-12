@@ -2,10 +2,14 @@ name: LeetCode Daily Submit
 
 on:
   schedule:
-    # UTC 12:00 对应北京时间 20:00，每天执行一次
-    - cron: "0 12 * * *"
+    # UTC 14:00 对应北京时间 22:00，每天执行一次
+    - cron: "0 14 * * *"
   # 允许在 Actions 页面手动点击运行，便于测试
   workflow_dispatch:
+
+# 需要写权限，才能把 submission_log.md 提交回仓库
+permissions:
+  contents: write
 
 jobs:
   submit:
@@ -40,3 +44,76 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         # 脚本内部自行判断“今日是否已提交”，已提交则直接 0 退出
         run: python leetcode_daily.py
+
+      # 无论脚本成功还是失败，都把本次结果提交回仓库
+      - name: Commit submission log
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain -- submission_log.md)" ]; then
+            echo "日志无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add submission_log.md
+          git commit -m "chore: 更新每日提交日志 ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git pushname: LeetCode Daily Submit
+
+on:
+  schedule:
+    # UTC 12:00 对应北京时间 20:00，每天执行一次
+    - cron: "0 12 * * *"
+  # 允许在 Actions 页面手动点击运行，便于测试
+  workflow_dispatch:
+
+# 需要写权限，才能把 submission_log.md 提交回仓库
+permissions:
+  contents: write
+
+jobs:
+  submit:
+    name: Check and Submit
+    runs-on: ubuntu-latest
+
+    steps:
+      # 拉取仓库代码，工作流需要用到仓库根目录的 leetcode_daily.py
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 安装 Python 3.12 运行环境
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 安装脚本依赖的第三方库
+      - name: Install dependencies
+        run: pip install requests
+
+      # 运行自动提交脚本，所有凭据通过 Secrets 注入为同名环境变量
+      - name: Run LeetCode daily submit
+        env:
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRFTOKEN: ${{ secrets.LEETCODE_CSRFTOKEN }}
+          LEETCODE_USERNAME: ${{ secrets.LEETCODE_USERNAME }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        # 脚本内部自行判断“今日是否已提交”，已提交则直接 0 退出
+        run: python leetcode_daily.py
+
+      # 无论脚本成功还是失败，都把本次结果提交回仓库
+      - name: Commit submission log
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain -- submission_log.md)" ]; then
+            echo "日志无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add submission_log.md
+          git commit -m "chore: 更新每日提交日志 ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push
