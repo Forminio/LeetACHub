@@ -1,5 +1,838 @@
 {
   "items": {
+    "579716804": {
+      "difficulty": "Easy",
+      "dir": "0557-reverse-words-in-a-string-iii",
+      "frontend_id": "557",
+      "lang": "java",
+      "slug": "reverse-words-in-a-string-iii",
+      "submission_id": "579716804",
+      "synced_at": "2026-11-13 03:44:38",
+      "tags": [
+        "双指针",
+        "字符串"
+      ],
+      "title": "反转字符串中的单词 III"
+    },
+    "579792202": {
+      "difficulty": "Easy",
+      "dir": "0541-reverse-string-ii",
+      "frontend_id": "541",
+      "lang": "java",
+      "slug": "reverse-string-ii",
+      "submission_id": "579792202",
+      "synced_at": "2026-11-13 03:44:36",
+      "tags": [
+        "双指针",
+        "字符串"
+      ],
+      "title": "反转字符串 II"
+    },
+    "579795411": {
+      "difficulty": "Easy",
+      "dir": "0653-two-sum-iv-input-is-a-bst",
+      "frontend_id": "653",
+      "lang": "java",
+      "slug": "two-sum-iv-input-is-a-bst",
+      "submission_id": "579795411",
+      "synced_at": "2026-11-13 03:44:34",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉搜索树",
+        "哈希表",
+        "双指针",
+        "二叉树"
+      ],
+      "title": "两数之和 IV - 输入二叉搜索树"
+    },
+    "579859644": {
+      "difficulty": "Medium",
+      "dir": "0015-3sum",
+      "frontend_id": "15",
+      "lang": "java",
+      "slug": "3sum",
+      "submission_id": "579859644",
+      "synced_at": "2026-11-13 03:44:31",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "三数之和"
+    },
+    "580156898": {
+      "difficulty": "Medium",
+      "dir": "0016-3sum-closest",
+      "frontend_id": "16",
+      "lang": "java",
+      "slug": "3sum-closest",
+      "submission_id": "580156898",
+      "synced_at": "2026-11-13 03:44:29",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "最接近的三数之和"
+    },
+    "580636912": {
+      "difficulty": "Medium",
+      "dir": "0031-next-permutation",
+      "frontend_id": "31",
+      "lang": "java",
+      "slug": "next-permutation",
+      "submission_id": "580636912",
+      "synced_at": "2026-11-13 03:44:27",
+      "tags": [
+        "数组",
+        "双指针"
+      ],
+      "title": "下一个排列"
+    },
+    "580682364": {
+      "difficulty": "Medium",
+      "dir": "0061-rotate-list",
+      "frontend_id": "61",
+      "lang": "java",
+      "slug": "rotate-list",
+      "submission_id": "580682364",
+      "synced_at": "2026-11-13 03:44:24",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "旋转链表"
+    },
+    "580844279": {
+      "difficulty": "Medium",
+      "dir": "0080-remove-duplicates-from-sorted-array-ii",
+      "frontend_id": "80",
+      "lang": "java",
+      "slug": "remove-duplicates-from-sorted-array-ii",
+      "submission_id": "580844279",
+      "synced_at": "2026-11-13 03:44:22",
+      "tags": [
+        "数组",
+        "双指针"
+      ],
+      "title": "删除有序数组中的重复项 II"
+    },
+    "580851164": {
+      "difficulty": "Medium",
+      "dir": "3239-minimum-number-of-flips-to-make-binary-grid-palindromic-i",
+      "frontend_id": "3239",
+      "lang": "java",
+      "slug": "minimum-number-of-flips-to-make-binary-grid-palindromic-i",
+      "submission_id": "580851164",
+      "synced_at": "2026-11-13 03:44:19",
+      "tags": [
+        "数组",
+        "双指针",
+        "矩阵"
+      ],
+      "title": "最少翻转次数使二进制矩阵回文 I"
+    },
+    "581787863": {
+      "difficulty": "Medium",
+      "dir": "0019-remove-nth-node-from-end-of-list",
+      "frontend_id": "19",
+      "lang": "java",
+      "slug": "remove-nth-node-from-end-of-list",
+      "submission_id": "581787863",
+      "synced_at": "2026-11-13 03:44:17",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "删除链表的倒数第 N 个结点"
+    },
+    "581793612": {
+      "difficulty": "Medium",
+      "dir": "0005-longest-palindromic-substring",
+      "frontend_id": "5",
+      "lang": "java",
+      "slug": "longest-palindromic-substring",
+      "submission_id": "581793612",
+      "synced_at": "2026-11-13 03:44:15",
+      "tags": [
+        "双指针",
+        "字符串",
+        "动态规划",
+        "Manacher 算法"
+      ],
+      "title": "最长回文子串"
+    },
+    "581802234": {
+      "difficulty": "Medium",
+      "dir": "0045-jump-game-ii",
+      "frontend_id": "45",
+      "lang": "java",
+      "slug": "jump-game-ii",
+      "submission_id": "581802234",
+      "synced_at": "2026-11-13 03:44:12",
+      "tags": [
+        "贪心",
+        "数组",
+        "动态规划"
+      ],
+      "title": "跳跃游戏 II"
+    },
+    "581805417": {
+      "difficulty": "Medium",
+      "dir": "0142-linked-list-cycle-ii",
+      "frontend_id": "142",
+      "lang": "java",
+      "slug": "linked-list-cycle-ii",
+      "submission_id": "581805417",
+      "synced_at": "2026-11-13 03:44:10",
+      "tags": [
+        "哈希表",
+        "链表",
+        "双指针",
+        "Floyd 判圈算法"
+      ],
+      "title": "环形链表 II"
+    },
+    "582276495": {
+      "difficulty": "Medium",
+      "dir": "0143-reorder-list",
+      "frontend_id": "143",
+      "lang": "java",
+      "slug": "reorder-list",
+      "submission_id": "582276495",
+      "synced_at": "2026-11-13 03:44:08",
+      "tags": [
+        "栈",
+        "递归",
+        "链表",
+        "双指针"
+      ],
+      "title": "重排链表"
+    },
+    "582280736": {
+      "difficulty": "Medium",
+      "dir": "0148-sort-list",
+      "frontend_id": "148",
+      "lang": "java",
+      "slug": "sort-list",
+      "submission_id": "582280736",
+      "synced_at": "2026-11-13 03:44:05",
+      "tags": [
+        "链表",
+        "双指针",
+        "分治",
+        "排序",
+        "归并排序"
+      ],
+      "title": "排序链表"
+    },
+    "582313389": {
+      "difficulty": "Medium",
+      "dir": "3233-find-the-count-of-numbers-which-are-not-special",
+      "frontend_id": "3233",
+      "lang": "java",
+      "slug": "find-the-count-of-numbers-which-are-not-special",
+      "submission_id": "582313389",
+      "synced_at": "2026-11-13 03:44:03",
+      "tags": [
+        "数组",
+        "数学",
+        "数论"
+      ],
+      "title": "统计不是特殊数字的数字数量"
+    },
+    "582974581": {
+      "difficulty": "Medium",
+      "dir": "0151-reverse-words-in-a-string",
+      "frontend_id": "151",
+      "lang": "java",
+      "slug": "reverse-words-in-a-string",
+      "submission_id": "582974581",
+      "synced_at": "2026-11-13 03:44:00",
+      "tags": [
+        "双指针",
+        "字符串"
+      ],
+      "title": "反转字符串中的单词"
+    },
+    "582989700": {
+      "difficulty": "Easy",
+      "dir": "1068-product-sales-analysis-i",
+      "frontend_id": "1068",
+      "lang": "mysql",
+      "slug": "product-sales-analysis-i",
+      "submission_id": "582989700",
+      "synced_at": "2026-11-13 03:43:58",
+      "tags": [
+        "数据库"
+      ],
+      "title": "产品销售分析 I"
+    },
+    "583162203": {
+      "difficulty": "Easy",
+      "dir": "1757-recyclable-and-low-fat-products",
+      "frontend_id": "1757",
+      "lang": "mysql",
+      "slug": "recyclable-and-low-fat-products",
+      "submission_id": "583162203",
+      "synced_at": "2026-11-13 03:43:56",
+      "tags": [
+        "数据库"
+      ],
+      "title": "可回收且低脂的产品"
+    },
+    "583164811": {
+      "difficulty": "Easy",
+      "dir": "1683-invalid-tweets",
+      "frontend_id": "1683",
+      "lang": "mysql",
+      "slug": "invalid-tweets",
+      "submission_id": "583164811",
+      "synced_at": "2026-11-13 03:43:53",
+      "tags": [
+        "数据库"
+      ],
+      "title": "无效的推文"
+    },
+    "583167460": {
+      "difficulty": "Easy",
+      "dir": "2356-number-of-unique-subjects-taught-by-each-teacher",
+      "frontend_id": "2356",
+      "lang": "mysql",
+      "slug": "number-of-unique-subjects-taught-by-each-teacher",
+      "submission_id": "583167460",
+      "synced_at": "2026-11-13 03:43:51",
+      "tags": [
+        "数据库"
+      ],
+      "title": "每位教师所教授的科目种类的数量"
+    },
+    "583333882": {
+      "difficulty": "Easy",
+      "dir": "3206-alternating-groups-i",
+      "frontend_id": "3206",
+      "lang": "java",
+      "slug": "alternating-groups-i",
+      "submission_id": "583333882",
+      "synced_at": "2026-11-13 03:43:49",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "交替组 I"
+    },
+    "583371484": {
+      "difficulty": "Medium",
+      "dir": "3208-alternating-groups-ii",
+      "frontend_id": "3208",
+      "lang": "java",
+      "slug": "alternating-groups-ii",
+      "submission_id": "583371484",
+      "synced_at": "2026-11-13 03:43:46",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "交替组 II"
+    },
+    "583572623": {
+      "difficulty": "Easy",
+      "dir": "1741-find-total-time-spent-by-each-employee",
+      "frontend_id": "1741",
+      "lang": "mysql",
+      "slug": "find-total-time-spent-by-each-employee",
+      "submission_id": "583572623",
+      "synced_at": "2026-11-13 03:43:44",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找每个员工花费的总时间"
+    },
+    "583578411": {
+      "difficulty": "Medium",
+      "dir": "1393-capital-gainloss",
+      "frontend_id": "1393",
+      "lang": "mysql",
+      "slug": "capital-gainloss",
+      "submission_id": "583578411",
+      "synced_at": "2026-11-13 03:43:42",
+      "tags": [
+        "数据库"
+      ],
+      "title": "股票的资本损益"
+    },
+    "583579704": {
+      "difficulty": "Medium",
+      "dir": "0222-count-complete-tree-nodes",
+      "frontend_id": "222",
+      "lang": "java",
+      "slug": "count-complete-tree-nodes",
+      "submission_id": "583579704",
+      "synced_at": "2026-11-13 03:43:39",
+      "tags": [
+        "位运算",
+        "树",
+        "二分查找",
+        "二叉树"
+      ],
+      "title": "完全二叉树的节点个数"
+    },
+    "583582314": {
+      "difficulty": "Easy",
+      "dir": "0278-first-bad-version",
+      "frontend_id": "278",
+      "lang": "java",
+      "slug": "first-bad-version",
+      "submission_id": "583582314",
+      "synced_at": "2026-11-13 03:43:37",
+      "tags": [
+        "二分查找",
+        "交互"
+      ],
+      "title": "第一个错误的版本"
+    },
+    "583583142": {
+      "difficulty": "Easy",
+      "dir": "0035-search-insert-position",
+      "frontend_id": "35",
+      "lang": "java",
+      "slug": "search-insert-position",
+      "submission_id": "583583142",
+      "synced_at": "2026-11-13 03:43:35",
+      "tags": [
+        "数组",
+        "二分查找"
+      ],
+      "title": "搜索插入位置"
+    },
+    "583584912": {
+      "difficulty": "Easy",
+      "dir": "0069-sqrtx",
+      "frontend_id": "69",
+      "lang": "java",
+      "slug": "sqrtx",
+      "submission_id": "583584912",
+      "synced_at": "2026-11-13 03:43:32",
+      "tags": [
+        "数学",
+        "二分查找",
+        "牛顿迭代法"
+      ],
+      "title": "x 的平方根 "
+    },
+    "583632009": {
+      "difficulty": "Easy",
+      "dir": "1693-daily-leads-and-partners",
+      "frontend_id": "1693",
+      "lang": "mysql",
+      "slug": "daily-leads-and-partners",
+      "submission_id": "583632009",
+      "synced_at": "2026-11-13 03:43:30",
+      "tags": [
+        "数据库"
+      ],
+      "title": "每天的领导和合伙人"
+    },
+    "583634214": {
+      "difficulty": "Easy",
+      "dir": "0627-swap-sex-of-employees",
+      "frontend_id": "627",
+      "lang": "mysql",
+      "slug": "swap-sex-of-employees",
+      "submission_id": "583634214",
+      "synced_at": "2026-11-13 03:43:27",
+      "tags": [
+        "数据库"
+      ],
+      "title": "变更性别"
+    },
+    "583647827": {
+      "difficulty": "Easy",
+      "dir": "1378-replace-employee-id-with-the-unique-identifier",
+      "frontend_id": "1378",
+      "lang": "mysql",
+      "slug": "replace-employee-id-with-the-unique-identifier",
+      "submission_id": "583647827",
+      "synced_at": "2026-11-13 03:43:25",
+      "tags": [
+        "数据库"
+      ],
+      "title": "使用唯一标识码替换员工ID"
+    },
+    "583653267": {
+      "difficulty": "Easy",
+      "dir": "0367-valid-perfect-square",
+      "frontend_id": "367",
+      "lang": "java",
+      "slug": "valid-perfect-square",
+      "submission_id": "583653267",
+      "synced_at": "2026-11-13 03:43:23",
+      "tags": [
+        "数学",
+        "二分查找"
+      ],
+      "title": "有效的完全平方数"
+    },
+    "583690232": {
+      "difficulty": "Easy",
+      "dir": "0374-guess-number-higher-or-lower",
+      "frontend_id": "374",
+      "lang": "java",
+      "slug": "guess-number-higher-or-lower",
+      "submission_id": "583690232",
+      "synced_at": "2026-11-13 03:43:20",
+      "tags": [
+        "二分查找",
+        "交互"
+      ],
+      "title": "猜数字大小"
+    },
+    "583701062": {
+      "difficulty": "Easy",
+      "dir": "0441-arranging-coins",
+      "frontend_id": "441",
+      "lang": "java",
+      "slug": "arranging-coins",
+      "submission_id": "583701062",
+      "synced_at": "2026-11-13 03:43:18",
+      "tags": [
+        "数学",
+        "二分查找"
+      ],
+      "title": "排列硬币"
+    },
+    "583860737": {
+      "difficulty": "Medium",
+      "dir": "0033-search-in-rotated-sorted-array",
+      "frontend_id": "33",
+      "lang": "java",
+      "slug": "search-in-rotated-sorted-array",
+      "submission_id": "583860737",
+      "synced_at": "2026-11-13 03:43:15",
+      "tags": [
+        "数组",
+        "二分查找"
+      ],
+      "title": "搜索旋转排序数组"
+    },
+    "583874184": {
+      "difficulty": "Medium",
+      "dir": "0034-find-first-and-last-position-of-element-in-sorted-array",
+      "frontend_id": "34",
+      "lang": "java",
+      "slug": "find-first-and-last-position-of-element-in-sorted-array",
+      "submission_id": "583874184",
+      "synced_at": "2026-11-13 03:43:13",
+      "tags": [
+        "数组",
+        "二分查找"
+      ],
+      "title": "在排序数组中查找元素的第一个和最后一个位置"
+    },
+    "583877639": {
+      "difficulty": "Medium",
+      "dir": "0074-search-a-2d-matrix",
+      "frontend_id": "74",
+      "lang": "java",
+      "slug": "search-a-2d-matrix",
+      "submission_id": "583877639",
+      "synced_at": "2026-11-13 03:43:11",
+      "tags": [
+        "数组",
+        "二分查找",
+        "矩阵"
+      ],
+      "title": "搜索二维矩阵"
+    },
+    "583915010": {
+      "difficulty": "Easy",
+      "dir": "1587-bank-account-summary-ii",
+      "frontend_id": "1587",
+      "lang": "mysql",
+      "slug": "bank-account-summary-ii",
+      "submission_id": "583915010",
+      "synced_at": "2026-11-13 03:43:08",
+      "tags": [
+        "数据库"
+      ],
+      "title": "银行账户概要 II"
+    },
+    "583917239": {
+      "difficulty": "Easy",
+      "dir": "0182-duplicate-emails",
+      "frontend_id": "182",
+      "lang": "mysql",
+      "slug": "duplicate-emails",
+      "submission_id": "583917239",
+      "synced_at": "2026-11-13 03:43:06",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找重复的电子邮箱"
+    },
+    "583924674": {
+      "difficulty": "Easy",
+      "dir": "1795-rearrange-products-table",
+      "frontend_id": "1795",
+      "lang": "mysql",
+      "slug": "rearrange-products-table",
+      "submission_id": "583924674",
+      "synced_at": "2026-11-13 03:43:04",
+      "tags": [
+        "数据库"
+      ],
+      "title": "每个产品在不同商店的价格"
+    },
+    "583927028": {
+      "difficulty": "Easy",
+      "dir": "0620-not-boring-movies",
+      "frontend_id": "620",
+      "lang": "mysql",
+      "slug": "not-boring-movies",
+      "submission_id": "583927028",
+      "synced_at": "2026-11-13 03:43:01",
+      "tags": [
+        "数据库"
+      ],
+      "title": "有趣的电影"
+    },
+    "583928765": {
+      "difficulty": "Easy",
+      "dir": "1050-actors-and-directors-who-cooperated-at-least-three-times",
+      "frontend_id": "1050",
+      "lang": "mysql",
+      "slug": "actors-and-directors-who-cooperated-at-least-three-times",
+      "submission_id": "583928765",
+      "synced_at": "2026-11-13 03:42:59",
+      "tags": [
+        "数据库"
+      ],
+      "title": "合作过至少三次的演员和导演"
+    },
+    "583934507": {
+      "difficulty": "Easy",
+      "dir": "1148-article-views-i",
+      "frontend_id": "1148",
+      "lang": "mysql",
+      "slug": "article-views-i",
+      "submission_id": "583934507",
+      "synced_at": "2026-11-13 03:42:56",
+      "tags": [
+        "数据库"
+      ],
+      "title": "文章浏览 I"
+    },
+    "583949106": {
+      "difficulty": "Medium",
+      "dir": "1204-last-person-to-fit-in-the-bus",
+      "frontend_id": "1204",
+      "lang": "mysql",
+      "slug": "last-person-to-fit-in-the-bus",
+      "submission_id": "583949106",
+      "synced_at": "2026-11-13 03:42:54",
+      "tags": [
+        "数据库"
+      ],
+      "title": "最后一个能进入巴士的人"
+    },
+    "584382729": {
+      "difficulty": "Easy",
+      "dir": "0511-game-play-analysis-i",
+      "frontend_id": "511",
+      "lang": "mysql",
+      "slug": "game-play-analysis-i",
+      "submission_id": "584382729",
+      "synced_at": "2026-11-13 03:42:52",
+      "tags": [
+        "数据库"
+      ],
+      "title": "游戏玩法分析 I"
+    },
+    "584476597": {
+      "difficulty": "Easy",
+      "dir": "0577-employee-bonus",
+      "frontend_id": "577",
+      "lang": "mysql",
+      "slug": "employee-bonus",
+      "submission_id": "584476597",
+      "synced_at": "2026-11-13 03:42:49",
+      "tags": [
+        "数据库"
+      ],
+      "title": "员工奖金"
+    },
+    "584478807": {
+      "difficulty": "Easy",
+      "dir": "0610-triangle-judgement",
+      "frontend_id": "610",
+      "lang": "mysql",
+      "slug": "triangle-judgement",
+      "submission_id": "584478807",
+      "synced_at": "2026-11-13 03:42:47",
+      "tags": [
+        "数据库"
+      ],
+      "title": "判断三角形"
+    },
+    "584570330": {
+      "difficulty": "Easy",
+      "dir": "1661-average-time-of-process-per-machine",
+      "frontend_id": "1661",
+      "lang": "mysql",
+      "slug": "average-time-of-process-per-machine",
+      "submission_id": "584570330",
+      "synced_at": "2026-11-13 03:42:44",
+      "tags": [
+        "数据库"
+      ],
+      "title": "每台机器的进程平均运行时间"
+    },
+    "584577836": {
+      "difficulty": "Easy",
+      "dir": "1965-employees-with-missing-information",
+      "frontend_id": "1965",
+      "lang": "mysql",
+      "slug": "employees-with-missing-information",
+      "submission_id": "584577836",
+      "synced_at": "2026-11-13 03:42:42",
+      "tags": [
+        "数据库"
+      ],
+      "title": "丢失信息的雇员"
+    },
+    "584891763": {
+      "difficulty": "Easy",
+      "dir": "1789-primary-department-for-each-employee",
+      "frontend_id": "1789",
+      "lang": "mysql",
+      "slug": "primary-department-for-each-employee",
+      "submission_id": "584891763",
+      "synced_at": "2026-11-13 03:42:39",
+      "tags": [
+        "数据库"
+      ],
+      "title": "员工的直属部门"
+    },
+    "584898656": {
+      "difficulty": "Easy",
+      "dir": "1327-list-the-products-ordered-in-a-period",
+      "frontend_id": "1327",
+      "lang": "mysql",
+      "slug": "list-the-products-ordered-in-a-period",
+      "submission_id": "584898656",
+      "synced_at": "2026-11-13 03:42:37",
+      "tags": [
+        "数据库"
+      ],
+      "title": "列出指定时间段内所有的下单产品"
+    },
+    "584901859": {
+      "difficulty": "Easy",
+      "dir": "1484-group-sold-products-by-the-date",
+      "frontend_id": "1484",
+      "lang": "mysql",
+      "slug": "group-sold-products-by-the-date",
+      "submission_id": "584901859",
+      "synced_at": "2026-11-13 03:42:35",
+      "tags": [
+        "数据库"
+      ],
+      "title": "按日期分组销售产品"
+    },
+    "584910021": {
+      "difficulty": "Easy",
+      "dir": "1581-customer-who-visited-but-did-not-make-any-transactions",
+      "frontend_id": "1581",
+      "lang": "mysql",
+      "slug": "customer-who-visited-but-did-not-make-any-transactions",
+      "submission_id": "584910021",
+      "synced_at": "2026-11-13 03:42:32",
+      "tags": [
+        "数据库"
+      ],
+      "title": "进店却未进行过交易的顾客"
+    },
+    "584914685": {
+      "difficulty": "Easy",
+      "dir": "1890-the-latest-login-in-2020",
+      "frontend_id": "1890",
+      "lang": "mysql",
+      "slug": "the-latest-login-in-2020",
+      "submission_id": "584914685",
+      "synced_at": "2026-11-13 03:42:30",
+      "tags": [
+        "数据库"
+      ],
+      "title": "2020年最后一次登录"
+    },
+    "585354405": {
+      "difficulty": "Medium",
+      "dir": "0162-find-peak-element",
+      "frontend_id": "162",
+      "lang": "java",
+      "slug": "find-peak-element",
+      "submission_id": "585354405",
+      "synced_at": "2026-11-13 03:42:28",
+      "tags": [
+        "数组",
+        "二分查找"
+      ],
+      "title": "寻找峰值"
+    },
+    "585682715": {
+      "difficulty": "Medium",
+      "dir": "0626-exchange-seats",
+      "frontend_id": "626",
+      "lang": "mysql",
+      "slug": "exchange-seats",
+      "submission_id": "585682715",
+      "synced_at": "2026-11-13 03:42:25",
+      "tags": [
+        "数据库"
+      ],
+      "title": "换座位"
+    },
+    "585690449": {
+      "difficulty": "Easy",
+      "dir": "0181-employees-earning-more-than-their-managers",
+      "frontend_id": "181",
+      "lang": "mysql",
+      "slug": "employees-earning-more-than-their-managers",
+      "submission_id": "585690449",
+      "synced_at": "2026-11-13 03:42:23",
+      "tags": [
+        "数据库"
+      ],
+      "title": "超过经理收入的员工"
+    },
+    "585691952": {
+      "difficulty": "Medium",
+      "dir": "3220-odd-and-even-transactions",
+      "frontend_id": "3220",
+      "lang": "mysql",
+      "slug": "odd-and-even-transactions",
+      "submission_id": "585691952",
+      "synced_at": "2026-11-13 03:42:21",
+      "tags": [
+        "数据库"
+      ],
+      "title": "奇数和偶数交易"
+    },
+    "585698224": {
+      "difficulty": "Easy",
+      "dir": "0196-delete-duplicate-emails",
+      "frontend_id": "196",
+      "lang": "mysql",
+      "slug": "delete-duplicate-emails",
+      "submission_id": "585698224",
+      "synced_at": "2026-11-13 03:42:18",
+      "tags": [
+        "数据库"
+      ],
+      "title": "删除重复的电子邮箱"
+    },
     "585704609": {
       "difficulty": "Easy",
       "dir": "0219-contains-duplicate-ii",
@@ -1594,5 +2427,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 03:36:19"
+  "updated_at": "2026-11-13 03:46:59"
 }
