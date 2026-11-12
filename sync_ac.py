@@ -2,9 +2,9 @@
 
 流程：
 1. 分页拉取 submissionList，筛出 Accepted 的提交；
-2. 用 problemsetQuestionList(AC) 建立 标题 -> 题目元信息 映射，补全 titleSlug；
+2. 用 problemsetQuestionList(status=AC) 建立 标题 -> 题目元信息 映射，补全 titleSlug；
 3. 按题目分组，只保留 submission_id 最大的一条（最新一次 AC）；
-4. 拉取代码写入 solutions/{题号}-{slug}/solution.{ext}，并重建 README 标签索引。
+4. 用 submissionDetail(submissionId: ID!) 拉取代码，写入 solutions/ 并重建 README 标签索引。
 """
 
 from __future__ import annotations
@@ -20,12 +20,12 @@ from pathlib import Path
 import requests
 
 GRAPHQL_URL = "https://leetcode.cn/graphql/"
-PROBLEM_LIST_API = "https://leetcode.cn/api/problems/all/"
 
 TIMEOUT = 30
 PAGE_SIZE = 20
 MAX_PAGES = 10
-MAX_PROBLEM_PAGES = 10
+MAX_PROBLEM_PAGES = 30
+PROBLEM_PAGE_SIZE = 100
 MAX_NEW_PER_RUN = 50
 RETRY_TIMES = 3
 RETRY_DELAY = 1.0
@@ -84,7 +84,7 @@ query userStatus {
 }
 """
 
-# SubmissionDumpNode 没有 titleSlug，只能拿基础字段，slug 靠题目列表映射
+# SubmissionDumpNode 没有 titleSlug，slug 靠题目列表映射
 SUBMISSION_LIST_QUERY = """
 query submissionList($offset: Int!, $limit: Int!) {
   submissionList(offset: $offset, limit: $limit) {
@@ -99,7 +99,7 @@ query submissionList($offset: Int!, $limit: Int!) {
 }
 """
 
-# 带登录态查询，包含付费题与数据库题，标题语言与提交列表一致
+# QuestionListNode 没有 totalNum，靠 questions 为空判断结束
 PROBLEMSET_QUERY = """
 query problemsetQuestionList($categorySlug: String, $skip: Int, $limit: Int, $filters: QuestionListFilterInput) {
   problemsetQuestionList(
@@ -108,7 +108,6 @@ query problemsetQuestionList($categorySlug: String, $skip: Int, $limit: Int, $fi
     limit: $limit
     filters: $filters
   ) {
-    totalNum
     questions {
       frontendQuestionId
       titleSlug
@@ -137,17 +136,17 @@ query questionMeta($titleSlug: String!) {
 }
 """
 
-# 中文站的详情查询名称不确定，按顺序尝试
+# 中文站：submissionDetail 的参数是 ID!，不是 Int!
 DETAIL_QUERIES = {
     "submissionDetail": """
-query submissionDetail($submissionId: Int!) {
+query submissionDetail($submissionId: ID!) {
   submissionDetail(submissionId: $submissionId) {
     code
   }
 }
 """,
     "submissionDetails": """
-query submissionDetails($submissionId: Int!) {
+query submissionDetails($submissionId: ID!) {
   submissionDetails(submissionId: $submissionId) {
     code
   }
@@ -156,20 +155,8 @@ query submissionDetails($submissionId: Int!) {
 }
 DETAIL_ORDER = ["submissionDetail", "submissionDetails"]
 
-INTROSPECTION_QUERY = """
-query IntrospectionType($name: String!) {
-  __type(name: $name) {
-    name
-    fields {
-      name
-    }
-  }
-}
-"""
-
 _detail_field = None
 _failed_detail_fields = set()
-_schema_logged = False
 
 def log(message: str) -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -232,7 +219,7 @@ def graphql(operation: str, query: str, variables: dict, headers: dict, strict: 
         except Exception as exc:
             last_error = str(exc)
             log(f"[WARN] {operation} 第 {attempt} 次请求失败: {last_error}")
-            # 400 表示查询字段非法，重试没有意义
+            # 400 表示查询字段/类型非法，重试没有意义
             if last_error.startswith("HTTP 400"):
                 break
             if attempt < RETRY_TIMES:
@@ -252,31 +239,6 @@ def graphql(operation: str, query: str, variables: dict, headers: dict, strict: 
         fail(f"{operation} 失败: {last_error}")
     log(f"[WARN] {operation} 失败，跳过: {last_error}")
     return None
-
-def describe_type(headers: dict, type_name: str) -> list:
-    data = graphql("IntrospectionType", INTROSPECTION_QUERY, {"name": type_name}, headers)
-    if not data:
-        return []
-    type_info = data.get("__type") or {}
-    return [field.get("name") for field in (type_info.get("fields") or []) if field.get("name")]
-
-def log_submission_schema(headers: dict) -> None:
-    """代码查询失败时打印真实字段名，便于一次性定位。"""
-    global _schema_logged
-    if _schema_logged:
-        return
-    _schema_logged = True
-
-    node_fields = describe_type(headers, "SubmissionDumpNode")
-    if node_fields:
-        log(f"[INFO] SubmissionDumpNode 字段: {', '.join(node_fields)}")
-
-    query_fields = describe_type(headers, "Query")
-    if query_fields:
-        related = [name for name in query_fields if "ubmission" in name.lower()]
-        log(f"[INFO] Query 中与提交相关的字段: {', '.join(related) or '无'}")
-    else:
-        log("[WARN] 服务端未开放 introspection，无法列出字段")
 
 def ensure_signed_in(headers: dict) -> None:
     data = graphql("userStatus", USER_STATUS_QUERY, {}, headers, strict=True)
@@ -318,28 +280,22 @@ def fetch_ac_question_map(headers: dict) -> dict:
     """用登录态拉取已 AC 题目列表，建立 归一化标题 -> 题目元信息 映射。"""
     mapping = {}
     skip = 0
-    limit = 100
 
     for page in range(MAX_PROBLEM_PAGES):
         variables = {
             "categorySlug": "",
             "skip": skip,
-            "limit": limit,
+            "limit": PROBLEM_PAGE_SIZE,
             "filters": {"status": "AC"},
         }
         data = graphql("problemsetQuestionList", PROBLEMSET_QUERY, variables, headers)
         if data is None:
             if page == 0:
-                log("[WARN] problemsetQuestionList 不可用，改用公开题目接口")
+                log("[WARN] problemsetQuestionList 不可用，无法建立题目映射")
                 return {}
             break
 
-        block = data.get("problemsetQuestionList") or {}
-        questions = block.get("questions") or []
-        total = safe_int(block.get("totalNum"))
-        if page == 0:
-            log(f"已 AC 题目列表共 {total} 道")
-
+        questions = (data.get("problemsetQuestionList") or {}).get("questions") or []
         if not questions:
             break
 
@@ -361,54 +317,17 @@ def fetch_ac_question_map(headers: dict) -> dict:
             mapping[normalize_title(entry["title"])] = entry
 
         skip += len(questions)
-        if total and skip >= total:
+        if len(questions) < PROBLEM_PAGE_SIZE:
             break
         time.sleep(0.3)
 
-    if mapping:
-        log(f"题目映射加载完成（登录态），共 {len(mapping)} 道")
-    return mapping
-
-def fetch_public_question_map(headers: dict) -> dict:
-    """兜底：公开题目接口，只覆盖免费题。"""
-    try:
-        resp = requests.get(
-            PROBLEM_LIST_API,
-            headers={
-                "Cookie": headers["Cookie"],
-                "Accept-Language": headers["Accept-Language"],
-                "User-Agent": headers["User-Agent"],
-                "Referer": "https://leetcode.cn/problemset/",
-            },
-            timeout=TIMEOUT,
-        )
-        resp.raise_for_status()
-        payload = resp.json()
-    except Exception as exc:
-        log(f"[WARN] 获取公开题目列表失败: {exc}")
-        return {}
-
-    mapping = {}
-    for item in payload.get("stat_status_pairs") or []:
-        stat = item.get("stat") or {}
-        title = stat.get("question__title")
-        slug = stat.get("question__title_slug")
-        if not title or not slug:
-            continue
-        mapping[normalize_title(title)] = {
-            "slug": slug,
-            "title": title,
-            "frontend_id": str(stat.get("frontend_question_id") or "").strip(),
-            "difficulty": "",
-            "tags": [],
-        }
-    log(f"题目映射加载完成（公开接口），共 {len(mapping)} 道")
+    log(f"题目映射加载完成，共 {len(mapping)} 道已 AC 题目")
     return mapping
 
 def normalize_records(raw_records, question_map: dict) -> list:
     seen = set()
     result = []
-    missing = 0
+    unmatched = []
 
     for item in raw_records:
         submission_id = str(item.get("id") or "").strip()
@@ -422,8 +341,7 @@ def normalize_records(raw_records, question_map: dict) -> list:
         title = (item.get("title") or "").strip()
         info = question_map.get(normalize_title(title))
         if not info:
-            missing += 1
-            log(f"[WARN] 提交 {submission_id}（{title}）未在题目映射中找到，跳过")
+            unmatched.append(title)
             continue
 
         result.append(
@@ -439,8 +357,10 @@ def normalize_records(raw_records, question_map: dict) -> list:
             }
         )
 
-    if missing:
-        log(f"[WARN] 共 {missing} 条 AC 提交未匹配到题目，已跳过")
+    if unmatched:
+        log(f"[WARN] 共 {len(unmatched)} 条 AC 提交未匹配到题目，示例: {unmatched[:5]}")
+        log(f"[INFO] 映射表示例 key: {list(question_map.keys())[:5]}")
+
     return result
 
 def pick_latest(records) -> list:
@@ -491,7 +411,7 @@ def fetch_submission_code(headers: dict, submission_id: str):
     order.extend(name for name in DETAIL_ORDER if name not in order and name not in _failed_detail_fields)
 
     for name in order:
-        data = graphql(name, DETAIL_QUERIES[name], {"submissionId": safe_int(submission_id)}, headers)
+        data = graphql(name, DETAIL_QUERIES[name], {"submissionId": submission_id}, headers)
         if data is None:
             _failed_detail_fields.add(name)
             continue
@@ -504,7 +424,6 @@ def fetch_submission_code(headers: dict, submission_id: str):
         _detail_field = name
         return code
 
-    log_submission_schema(headers)
     return None
 
 def fetch_question_meta(headers: dict, slug: str) -> dict:
@@ -643,7 +562,7 @@ def main() -> int:
 
     question_map = fetch_ac_question_map(headers)
     if not question_map:
-        question_map = fetch_public_question_map(headers)
+        fail("无法获取题目映射，终止本次同步")
 
     records = normalize_records(raw_records, question_map)
     log(f"共解析到 {len(records)} 条 AC 提交")
