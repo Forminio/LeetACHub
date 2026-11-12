@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +26,8 @@ TIMEOUT = 30
 PAGE_SIZE = 20
 MAX_PAGES = 10
 MAX_NEW_PER_RUN = 50
+RETRY_TIMES = 3
+RETRY_DELAY = 1.0
 
 SYNCED_FILE = "synced_ids.json"
 SOLUTIONS_DIR = "solutions"
@@ -68,7 +71,7 @@ README_HEADER = (
     "# LeetCode 题解\n\n"
     "本仓库由 GitHub Actions 自动同步 LeetCode 中文站的 AC 提交记录，"
     "并自动生成按标签分类的索引。\n\n"
-    "同一天多次提交同一题时，只保留最新一次 AC 的代码。\n"
+    "同一道题多次提交时，只保留最新一次 AC 的代码。\n"
 )
 
 USER_STATUS_QUERY = """
@@ -80,16 +83,15 @@ query userStatus {
 }
 """
 
+# 只查询确定存在的字段：不带 timestamp / lastKey，避免整条查询被服务端判为非法
 SUBMISSION_LIST_QUERY = """
 query submissionList($offset: Int!, $limit: Int!) {
   submissionList(offset: $offset, limit: $limit) {
     hasNext
-    lastKey
     submissions {
       id
       title
       titleSlug
-      timestamp
       statusDisplay
       lang
     }
@@ -101,11 +103,9 @@ SUBMISSION_LIST_BASIC_QUERY = """
 query submissionList($offset: Int!, $limit: Int!) {
   submissionList(offset: $offset, limit: $limit) {
     hasNext
-    lastKey
     submissions {
       id
       title
-      timestamp
       statusDisplay
       lang
     }
@@ -113,14 +113,11 @@ query submissionList($offset: Int!, $limit: Int!) {
 }
 """
 
+# 只取 code，语言直接用提交列表里的 lang，避免 lang { verboseName } 这类不确定字段
 SUBMISSION_DETAIL_QUERY = """
 query submissionDetails($submissionId: Int!) {
   submissionDetails(submissionId: $submissionId) {
     code
-    lang {
-      name
-      verboseName
-    }
   }
 }
 """
@@ -154,6 +151,13 @@ def safe_int(value) -> int:
     except (TypeError, ValueError):
         return 0
 
+def normalize_title(text: str) -> str:
+    """去掉题号前缀和空白，统一用于标题匹配。"""
+    title = (text or "").strip()
+    title = re.sub(r"^\d+\s*[.、]\s*", "", title)
+    title = re.sub(r"\s+", "", title)
+    return title.lower()
+
 def load_config() -> dict:
     cfg = {
         "SESSION": os.environ.get("LEETCODE_SESSION", "").strip(),
@@ -182,14 +186,20 @@ def graphql(operation: str, query: str, variables: dict, headers: dict, strict: 
     """执行 GraphQL 请求。strict=True 时失败直接退出，否则返回 None 交给调用方降级。"""
     payload = {"operationName": operation, "query": query, "variables": variables}
     last_error = ""
-    for attempt in range(1, 4):
+
+    for attempt in range(1, RETRY_TIMES + 1):
         try:
             resp = requests.post(GRAPHQL_URL, json=payload, headers=headers, timeout=TIMEOUT)
-            resp.raise_for_status()
+            if resp.status_code != 200:
+                # 把响应体打出来，否则只能看到 Bad Request，无法定位是哪个字段非法
+                snippet = (resp.text or "").replace("\n", " ")[:600]
+                raise RuntimeError(f"HTTP {resp.status_code}: {snippet}")
             data = resp.json()
         except Exception as exc:
-            last_error = f"请求异常: {exc}"
-            log(f"[WARN] {operation} 第 {attempt} 次{last_error}")
+            last_error = str(exc)
+            log(f"[WARN] {operation} 第 {attempt} 次请求失败: {last_error}")
+            if attempt < RETRY_TIMES:
+                time.sleep(RETRY_DELAY)
             continue
 
         if data.get("errors"):
@@ -202,8 +212,8 @@ def graphql(operation: str, query: str, variables: dict, headers: dict, strict: 
         return data.get("data") or {}
 
     if strict:
-        fail(f"{operation} 连续 3 次失败: {last_error}")
-    log(f"[WARN] {operation} 连续 3 次失败，跳过: {last_error}")
+        fail(f"{operation} 连续 {RETRY_TIMES} 次失败: {last_error}")
+    log(f"[WARN] {operation} 连续 {RETRY_TIMES} 次失败，跳过: {last_error}")
     return None
 
 def ensure_signed_in(headers: dict) -> None:
@@ -221,21 +231,26 @@ def fetch_recent_submissions(headers: dict):
     for page in range(MAX_PAGES):
         variables = {"offset": page * PAGE_SIZE, "limit": PAGE_SIZE}
 
-        data = graphql("submissionList", SUBMISSION_LIST_QUERY, variables, headers)
-        if data is None and has_title_slug:
-            log("[WARN] submissionList 不支持 titleSlug 字段，切换为基础字段 + 标题映射")
-            has_title_slug = False
+        data = None
+        if has_title_slug:
+            data = graphql("submissionList", SUBMISSION_LIST_QUERY, variables, headers)
+            if data is None:
+                log("[WARN] submissionList 不支持 titleSlug 字段，切换为基础字段 + 标题映射")
+                has_title_slug = False
+
+        if data is None:
             data = graphql("submissionList", SUBMISSION_LIST_BASIC_QUERY, variables, headers)
 
         if data is None:
             if page == 0:
-                fail("submissionList 查询失败，无法获取提交记录")
+                fail("submissionList 查询失败，无法获取任何提交记录")
             log(f"[WARN] 第 {page + 1} 页拉取失败，使用已获取的数据继续")
             break
 
         block = data.get("submissionList") or {}
         submissions = block.get("submissions") or []
         if not submissions:
+            log(f"第 {page + 1} 页没有更多提交，停止翻页")
             break
 
         records.extend(submissions)
@@ -244,10 +259,12 @@ def fetch_recent_submissions(headers: dict):
         if not block.get("hasNext"):
             break
 
+        time.sleep(0.5)
+
     return records, has_title_slug
 
 def load_title_slug_map() -> dict:
-    """提交记录缺少 titleSlug 时，用题目列表接口建立 标题 -> slug 映射。"""
+    """提交记录缺少 titleSlug 时，用题目列表接口建立 归一化标题 -> slug 映射。"""
     try:
         resp = requests.get(PROBLEM_LIST_API, timeout=TIMEOUT)
         resp.raise_for_status()
@@ -262,7 +279,7 @@ def load_title_slug_map() -> dict:
         title = stat.get("question__title")
         slug = stat.get("question__title_slug")
         if title and slug:
-            mapping[title] = slug
+            mapping[normalize_title(title)] = slug
     log(f"题目标题映射加载完成，共 {len(mapping)} 条")
     return mapping
 
@@ -270,6 +287,7 @@ def normalize_records(raw_records, title_slug_map) -> list:
     """去重、过滤非 AC、补全 slug。"""
     seen = set()
     result = []
+    missing_slug = 0
 
     for item in raw_records:
         submission_id = str(item.get("id") or "").strip()
@@ -281,9 +299,12 @@ def normalize_records(raw_records, title_slug_map) -> list:
             continue
 
         title = (item.get("title") or "").strip()
-        slug = (item.get("titleSlug") or "").strip() or title_slug_map.get(title, "")
+        slug = (item.get("titleSlug") or "").strip()
         if not slug:
-            log(f"[WARN] 提交 {submission_id} 无法确定 titleSlug，跳过")
+            slug = title_slug_map.get(normalize_title(title), "")
+        if not slug:
+            missing_slug += 1
+            log(f"[WARN] 提交 {submission_id}（{title}）无法确定 titleSlug，跳过")
             continue
 
         result.append(
@@ -293,10 +314,11 @@ def normalize_records(raw_records, title_slug_map) -> list:
                 "slug": slug,
                 "title": title,
                 "lang": (item.get("lang") or "").strip(),
-                "timestamp": item.get("timestamp"),
             }
         )
 
+    if missing_slug:
+        log(f"[WARN] 共 {missing_slug} 条 AC 提交因无法匹配 titleSlug 被跳过")
     return result
 
 def pick_latest(records) -> list:
@@ -348,14 +370,11 @@ def fetch_submission_code(headers: dict, submission_id: str):
     if data is None:
         return None
 
-    detail = data.get("submissionDetails") or {}
-    code = detail.get("code")
+    code = (data.get("submissionDetails") or {}).get("code")
     if not code:
         log(f"[WARN] 提交 {submission_id} 未取到代码，本次跳过，下次运行会重试")
         return None
-
-    lang = ((detail.get("lang") or {}).get("name") or "").strip()
-    return code, lang
+    return code
 
 def fetch_question_meta(headers: dict, slug: str) -> dict:
     data = graphql("questionMeta", QUESTION_META_QUERY, {"titleSlug": slug}, headers)
@@ -461,8 +480,15 @@ def build_index(synced: dict) -> str:
 
     return "\n".join(lines).rstrip() + "\n"
 
+def locate_readme() -> Path:
+    """兼容仓库里已有的小写 readme.md，避免在 Linux 上生成第二个文件。"""
+    for candidate in Path(".").iterdir():
+        if candidate.is_file() and candidate.name.lower() == "readme.md":
+            return candidate
+    return Path(README_FILE)
+
 def update_root_readme(index_md: str) -> None:
-    path = Path(README_FILE)
+    path = locate_readme()
     content = path.read_text(encoding="utf-8") if path.exists() else README_HEADER
 
     if TOPICS_START in content and TOPICS_END in content:
@@ -483,6 +509,7 @@ def main() -> int:
     ensure_signed_in(headers)
 
     raw_records, has_title_slug = fetch_recent_submissions(headers)
+    log(f"共拉取到 {len(raw_records)} 条提交记录")
     title_slug_map = {} if has_title_slug else load_title_slug_map()
     records = normalize_records(raw_records, title_slug_map)
     log(f"共解析到 {len(records)} 条 AC 提交")
@@ -512,15 +539,13 @@ def main() -> int:
     for index, record in enumerate(candidates, 1):
         log(f"[{index}/{len(candidates)}] 同步 {record['slug']}（提交 {record['id']}）")
 
-        detail = fetch_submission_code(headers, record["id"])
-        if not detail:
+        code = fetch_submission_code(headers, record["id"])
+        if not code:
             continue
-        code, lang = detail
-        lang = lang or record["lang"]
 
         meta = fetch_question_meta(headers, record["slug"])
-        solution_path = write_solution(record, code, lang, meta)
-        write_problem_readme(record, lang, meta, solution_path)
+        solution_path = write_solution(record, code, record["lang"], meta)
+        write_problem_readme(record, record["lang"], meta, solution_path)
 
         for key in [k for k, v in synced.items() if (v or {}).get("slug") == record["slug"]]:
             del synced[key]
@@ -531,7 +556,7 @@ def main() -> int:
             "title": meta.get("title") or record["title"],
             "difficulty": meta.get("difficulty") or "",
             "tags": meta.get("tags") or [],
-            "lang": lang,
+            "lang": record["lang"],
             "file": solution_path,
             "synced_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
         }
@@ -539,7 +564,7 @@ def main() -> int:
         rebuild_readme(synced)
         succeeded += 1
 
-    log(f"同步完成：成功 {succeeded} 道，跳过 {len(candidates) - succeeded} 道")
+    log(f"同步完成：成功 {succeeded} 道，失败跳过 {len(candidates) - succeeded} 道")
     return 0
 
 if __name__ == "__main__":
