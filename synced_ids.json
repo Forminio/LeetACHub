@@ -1,5 +1,951 @@
 {
   "items": {
+    "428415573": {
+      "difficulty": "Medium",
+      "dir": "LCR153-er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof",
+      "frontend_id": "LCR 153",
+      "lang": "java",
+      "slug": "er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof",
+      "submission_id": "428415573",
+      "synced_at": "2026-11-13 04:15:45",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "回溯",
+        "二叉树"
+      ],
+      "title": "二叉树中和为目标值的路径"
+    },
+    "428920631": {
+      "difficulty": "Medium",
+      "dir": "0113-path-sum-ii",
+      "frontend_id": "113",
+      "lang": "java",
+      "slug": "path-sum-ii",
+      "submission_id": "428920631",
+      "synced_at": "2026-11-13 04:15:42",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "回溯",
+        "二叉树"
+      ],
+      "title": "路径总和 II"
+    },
+    "428931430": {
+      "difficulty": "Medium",
+      "dir": "LCR155-er-cha-sou-suo-shu-yu-shuang-xiang-lian-biao-lcof",
+      "frontend_id": "LCR 155",
+      "lang": "java",
+      "slug": "er-cha-sou-suo-shu-yu-shuang-xiang-lian-biao-lcof",
+      "submission_id": "428931430",
+      "synced_at": "2026-11-13 04:15:40",
+      "tags": [
+        "栈",
+        "树",
+        "深度优先搜索",
+        "二叉搜索树",
+        "链表",
+        "二叉树",
+        "双向链表"
+      ],
+      "title": "将二叉搜索树转化为排序的双向链表"
+    },
+    "429125117": {
+      "difficulty": "Medium",
+      "dir": "LCR157-zi-fu-chuan-de-pai-lie-lcof",
+      "frontend_id": "LCR 157",
+      "lang": "java",
+      "slug": "zi-fu-chuan-de-pai-lie-lcof",
+      "submission_id": "429125117",
+      "synced_at": "2026-11-13 04:15:38",
+      "tags": [
+        "字符串",
+        "回溯"
+      ],
+      "title": "套餐内商品的排列顺序"
+    },
+    "429198829": {
+      "difficulty": "Easy",
+      "dir": "LCR174-er-cha-sou-suo-shu-de-di-kda-jie-dian-lcof",
+      "frontend_id": "LCR 174",
+      "lang": "java",
+      "slug": "er-cha-sou-suo-shu-de-di-kda-jie-dian-lcof",
+      "submission_id": "429198829",
+      "synced_at": "2026-11-13 04:15:35",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉搜索树",
+        "二叉树"
+      ],
+      "title": "寻找二叉搜索树中的目标节点"
+    },
+    "429206777": {
+      "difficulty": "Easy",
+      "dir": "LCR175-er-cha-shu-de-shen-du-lcof",
+      "frontend_id": "LCR 175",
+      "lang": "java",
+      "slug": "er-cha-shu-de-shen-du-lcof",
+      "submission_id": "429206777",
+      "synced_at": "2026-11-13 04:15:33",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "计算二叉树的深度"
+    },
+    "429213331": {
+      "difficulty": "Easy",
+      "dir": "LCR176-ping-heng-er-cha-shu-lcof",
+      "frontend_id": "LCR 176",
+      "lang": "java",
+      "slug": "ping-heng-er-cha-shu-lcof",
+      "submission_id": "429213331",
+      "synced_at": "2026-11-13 04:15:30",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "判断是否为平衡二叉树"
+    },
+    "429213772": {
+      "difficulty": "Easy",
+      "dir": "0110-balanced-binary-tree",
+      "frontend_id": "110",
+      "lang": "java",
+      "slug": "balanced-binary-tree",
+      "submission_id": "429213772",
+      "synced_at": "2026-11-13 04:15:28",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "平衡二叉树"
+    },
+    "429462113": {
+      "difficulty": "Medium",
+      "dir": "LCR189-qiu-12n-lcof",
+      "frontend_id": "LCR 189",
+      "lang": "java",
+      "slug": "qiu-12n-lcof",
+      "submission_id": "429462113",
+      "synced_at": "2026-11-13 04:15:25",
+      "tags": [
+        "位运算",
+        "递归",
+        "脑筋急转弯"
+      ],
+      "title": "设计机械累加器"
+    },
+    "429490682": {
+      "difficulty": "Easy",
+      "dir": "LCR194-er-cha-shu-de-zui-jin-gong-gong-zu-xian-lcof",
+      "frontend_id": "LCR 194",
+      "lang": "java",
+      "slug": "er-cha-shu-de-zui-jin-gong-gong-zu-xian-lcof",
+      "submission_id": "429490682",
+      "synced_at": "2026-11-13 04:15:23",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的最近公共祖先"
+    },
+    "429490826": {
+      "difficulty": "Easy",
+      "dir": "LCR193-er-cha-sou-suo-shu-de-zui-jin-gong-gong-zu-xian-lcof",
+      "frontend_id": "LCR 193",
+      "lang": "java",
+      "slug": "er-cha-sou-suo-shu-de-zui-jin-gong-gong-zu-xian-lcof",
+      "submission_id": "429490826",
+      "synced_at": "2026-11-13 04:15:20",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉搜索树",
+        "二叉树"
+      ],
+      "title": "二叉搜索树的最近公共祖先"
+    },
+    "429748157": {
+      "difficulty": "Medium",
+      "dir": "0050-powx-n",
+      "frontend_id": "50",
+      "lang": "java",
+      "slug": "powx-n",
+      "submission_id": "429748157",
+      "synced_at": "2026-11-13 04:15:18",
+      "tags": [
+        "递归",
+        "数学"
+      ],
+      "title": "Pow(x, n)"
+    },
+    "430025549": {
+      "difficulty": "Medium",
+      "dir": "LCR124-zhong-jian-er-cha-shu-lcof",
+      "frontend_id": "LCR 124",
+      "lang": "java",
+      "slug": "zhong-jian-er-cha-shu-lcof",
+      "submission_id": "430025549",
+      "synced_at": "2026-11-13 04:15:15",
+      "tags": [
+        "树",
+        "数组",
+        "哈希表",
+        "分治",
+        "二叉树"
+      ],
+      "title": "推理二叉树"
+    },
+    "431175965": {
+      "difficulty": "Easy",
+      "dir": "LCR135-da-yin-cong-1dao-zui-da-de-nwei-shu-lcof",
+      "frontend_id": "LCR 135",
+      "lang": "java",
+      "slug": "da-yin-cong-1dao-zui-da-de-nwei-shu-lcof",
+      "submission_id": "431175965",
+      "synced_at": "2026-11-13 04:15:13",
+      "tags": [
+        "数组",
+        "数学"
+      ],
+      "title": "报数"
+    },
+    "431465121": {
+      "difficulty": "Medium",
+      "dir": "LCR152-er-cha-sou-suo-shu-de-hou-xu-bian-li-xu-lie-lcof",
+      "frontend_id": "LCR 152",
+      "lang": "java",
+      "slug": "er-cha-sou-suo-shu-de-hou-xu-bian-li-xu-lie-lcof",
+      "submission_id": "431465121",
+      "synced_at": "2026-11-13 04:15:11",
+      "tags": [
+        "栈",
+        "树",
+        "二叉搜索树",
+        "递归",
+        "数组",
+        "二叉树",
+        "单调栈"
+      ],
+      "title": "验证二叉搜索树的后序遍历序列"
+    },
+    "439527074": {
+      "difficulty": "Easy",
+      "dir": "LCR159-zui-xiao-de-kge-shu-lcof",
+      "frontend_id": "LCR 159",
+      "lang": "java",
+      "slug": "zui-xiao-de-kge-shu-lcof",
+      "submission_id": "439527074",
+      "synced_at": "2026-11-13 04:15:08",
+      "tags": [
+        "数组",
+        "分治",
+        "快速选择",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "库存管理 III"
+    },
+    "439749226": {
+      "difficulty": "Hard",
+      "dir": "LCR160-shu-ju-liu-zhong-de-zhong-wei-shu-lcof",
+      "frontend_id": "LCR 160",
+      "lang": "java",
+      "slug": "shu-ju-liu-zhong-de-zhong-wei-shu-lcof",
+      "submission_id": "439749226",
+      "synced_at": "2026-11-13 04:15:05",
+      "tags": [
+        "设计",
+        "双指针",
+        "数据流",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "数据流中的中位数"
+    },
+    "479550055": {
+      "difficulty": "Medium",
+      "dir": "0075-sort-colors",
+      "frontend_id": "75",
+      "lang": "java",
+      "slug": "sort-colors",
+      "submission_id": "479550055",
+      "synced_at": "2026-11-13 04:15:03",
+      "tags": [
+        "数组",
+        "双指针",
+        "冒泡排序",
+        "排序",
+        "快速排序"
+      ],
+      "title": "颜色分类"
+    },
+    "479561623": {
+      "difficulty": "Easy",
+      "dir": "0771-jewels-and-stones",
+      "frontend_id": "771",
+      "lang": "java",
+      "slug": "jewels-and-stones",
+      "submission_id": "479561623",
+      "synced_at": "2026-11-13 04:15:01",
+      "tags": [
+        "哈希表",
+        "字符串"
+      ],
+      "title": "宝石与石头"
+    },
+    "479569870": {
+      "difficulty": "Easy",
+      "dir": "1512-number-of-good-pairs",
+      "frontend_id": "1512",
+      "lang": "java",
+      "slug": "number-of-good-pairs",
+      "submission_id": "479569870",
+      "synced_at": "2026-11-13 04:14:58",
+      "tags": [
+        "数组",
+        "哈希表",
+        "数学",
+        "计数"
+      ],
+      "title": "好数对的数目"
+    },
+    "479874534": {
+      "difficulty": "Easy",
+      "dir": "1684-count-the-number-of-consistent-strings",
+      "frontend_id": "1684",
+      "lang": "java",
+      "slug": "count-the-number-of-consistent-strings",
+      "submission_id": "479874534",
+      "synced_at": "2026-11-13 04:14:56",
+      "tags": [
+        "位运算",
+        "数组",
+        "哈希表",
+        "字符串",
+        "计数"
+      ],
+      "title": "统计一致字符串的数目"
+    },
+    "480205679": {
+      "difficulty": "Easy",
+      "dir": "1365-how-many-numbers-are-smaller-than-the-current-number",
+      "frontend_id": "1365",
+      "lang": "java",
+      "slug": "how-many-numbers-are-smaller-than-the-current-number",
+      "submission_id": "480205679",
+      "synced_at": "2026-11-13 04:14:53",
+      "tags": [
+        "数组",
+        "哈希表",
+        "计数排序",
+        "排序"
+      ],
+      "title": "有多少小于当前数字的数字"
+    },
+    "480224314": {
+      "difficulty": "Easy",
+      "dir": "1491-average-salary-excluding-the-minimum-and-maximum-salary",
+      "frontend_id": "1491",
+      "lang": "java",
+      "slug": "average-salary-excluding-the-minimum-and-maximum-salary",
+      "submission_id": "480224314",
+      "synced_at": "2026-11-13 04:14:51",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "去掉最低工资和最高工资后的工资平均值"
+    },
+    "480235439": {
+      "difficulty": "Easy",
+      "dir": "1502-can-make-arithmetic-progression-from-sequence",
+      "frontend_id": "1502",
+      "lang": "java",
+      "slug": "can-make-arithmetic-progression-from-sequence",
+      "submission_id": "480235439",
+      "synced_at": "2026-11-13 04:14:48",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "判断能否形成等差数列"
+    },
+    "480301052": {
+      "difficulty": "Easy",
+      "dir": "1051-height-checker",
+      "frontend_id": "1051",
+      "lang": "java",
+      "slug": "height-checker",
+      "submission_id": "480301052",
+      "synced_at": "2026-11-13 04:14:46",
+      "tags": [
+        "数组",
+        "冒泡排序",
+        "计数排序",
+        "排序"
+      ],
+      "title": "高度检查器"
+    },
+    "480331109": {
+      "difficulty": "Easy",
+      "dir": "0747-largest-number-at-least-twice-of-others",
+      "frontend_id": "747",
+      "lang": "java",
+      "slug": "largest-number-at-least-twice-of-others",
+      "submission_id": "480331109",
+      "synced_at": "2026-11-13 04:14:44",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "至少是其他数字两倍的最大数"
+    },
+    "480337994": {
+      "difficulty": "Easy",
+      "dir": "1832-check-if-the-sentence-is-pangram",
+      "frontend_id": "1832",
+      "lang": "java",
+      "slug": "check-if-the-sentence-is-pangram",
+      "submission_id": "480337994",
+      "synced_at": "2026-11-13 04:14:41",
+      "tags": [
+        "哈希表",
+        "字符串"
+      ],
+      "title": "判断句子是否为全字母句"
+    },
+    "480499977": {
+      "difficulty": "Medium",
+      "dir": "0153-find-minimum-in-rotated-sorted-array",
+      "frontend_id": "153",
+      "lang": "java",
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "submission_id": "480499977",
+      "synced_at": "2026-11-13 04:14:39",
+      "tags": [
+        "数组",
+        "二分查找"
+      ],
+      "title": "寻找旋转排序数组中的最小值"
+    },
+    "480737269": {
+      "difficulty": "Easy",
+      "dir": "1619-mean-of-array-after-removing-some-elements",
+      "frontend_id": "1619",
+      "lang": "java",
+      "slug": "mean-of-array-after-removing-some-elements",
+      "submission_id": "480737269",
+      "synced_at": "2026-11-13 04:14:36",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "删除某些元素后的数组均值"
+    },
+    "480777515": {
+      "difficulty": "Easy",
+      "dir": "0389-find-the-difference",
+      "frontend_id": "389",
+      "lang": "java",
+      "slug": "find-the-difference",
+      "submission_id": "480777515",
+      "synced_at": "2026-11-13 04:14:34",
+      "tags": [
+        "位运算",
+        "哈希表",
+        "字符串",
+        "排序"
+      ],
+      "title": "找不同"
+    },
+    "481014295": {
+      "difficulty": "Easy",
+      "dir": "1636-sort-array-by-increasing-frequency",
+      "frontend_id": "1636",
+      "lang": "java",
+      "slug": "sort-array-by-increasing-frequency",
+      "submission_id": "481014295",
+      "synced_at": "2026-11-13 04:14:32",
+      "tags": [
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "按照频率将数组升序排序"
+    },
+    "481853408": {
+      "difficulty": "Easy",
+      "dir": "1941-check-if-all-characters-have-equal-number-of-occurrences",
+      "frontend_id": "1941",
+      "lang": "java",
+      "slug": "check-if-all-characters-have-equal-number-of-occurrences",
+      "submission_id": "481853408",
+      "synced_at": "2026-11-13 04:14:29",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "计数"
+      ],
+      "title": "检查是否所有字符出现次数相同"
+    },
+    "481856592": {
+      "difficulty": "Easy",
+      "dir": "1984-minimum-difference-between-highest-and-lowest-of-k-scores",
+      "frontend_id": "1984",
+      "lang": "java",
+      "slug": "minimum-difference-between-highest-and-lowest-of-k-scores",
+      "submission_id": "481856592",
+      "synced_at": "2026-11-13 04:14:27",
+      "tags": [
+        "数组",
+        "排序",
+        "滑动窗口"
+      ],
+      "title": "学生分数的最小差值"
+    },
+    "481880645": {
+      "difficulty": "Easy",
+      "dir": "1608-special-array-with-x-elements-greater-than-or-equal-x",
+      "frontend_id": "1608",
+      "lang": "java",
+      "slug": "special-array-with-x-elements-greater-than-or-equal-x",
+      "submission_id": "481880645",
+      "synced_at": "2026-11-13 04:14:24",
+      "tags": [
+        "数组",
+        "二分查找",
+        "排序"
+      ],
+      "title": "特殊数组的特征值"
+    },
+    "481889272": {
+      "difficulty": "Easy",
+      "dir": "0217-contains-duplicate",
+      "frontend_id": "217",
+      "lang": "java",
+      "slug": "contains-duplicate",
+      "submission_id": "481889272",
+      "synced_at": "2026-11-13 04:14:22",
+      "tags": [
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "存在重复元素"
+    },
+    "481901886": {
+      "difficulty": "Medium",
+      "dir": "0287-find-the-duplicate-number",
+      "frontend_id": "287",
+      "lang": "java",
+      "slug": "find-the-duplicate-number",
+      "submission_id": "481901886",
+      "synced_at": "2026-11-13 04:14:19",
+      "tags": [
+        "位运算",
+        "数组",
+        "双指针",
+        "二分查找",
+        "Floyd 判圈算法",
+        "抽屉原理"
+      ],
+      "title": "寻找重复数"
+    },
+    "481911493": {
+      "difficulty": "Easy",
+      "dir": "1122-relative-sort-array",
+      "frontend_id": "1122",
+      "lang": "java",
+      "slug": "relative-sort-array",
+      "submission_id": "481911493",
+      "synced_at": "2026-11-13 04:14:17",
+      "tags": [
+        "数组",
+        "哈希表",
+        "冒泡排序",
+        "计数排序",
+        "排序",
+        "快速排序"
+      ],
+      "title": "数组的相对排序"
+    },
+    "482023348": {
+      "difficulty": "Easy",
+      "dir": "0350-intersection-of-two-arrays-ii",
+      "frontend_id": "350",
+      "lang": "java",
+      "slug": "intersection-of-two-arrays-ii",
+      "submission_id": "482023348",
+      "synced_at": "2026-11-13 04:14:14",
+      "tags": [
+        "数组",
+        "哈希表",
+        "双指针",
+        "二分查找",
+        "排序"
+      ],
+      "title": "两个数组的交集 II"
+    },
+    "482026259": {
+      "difficulty": "Medium",
+      "dir": "0229-majority-element-ii",
+      "frontend_id": "229",
+      "lang": "java",
+      "slug": "majority-element-ii",
+      "submission_id": "482026259",
+      "synced_at": "2026-11-13 04:14:12",
+      "tags": [
+        "数组",
+        "哈希表",
+        "计数",
+        "排序",
+        "摩尔投票算法"
+      ],
+      "title": "多数元素 II"
+    },
+    "482471855": {
+      "difficulty": "Easy",
+      "dir": "0414-third-maximum-number",
+      "frontend_id": "414",
+      "lang": "java",
+      "slug": "third-maximum-number",
+      "submission_id": "482471855",
+      "synced_at": "2026-11-13 04:14:09",
+      "tags": [
+        "数组",
+        "排序"
+      ],
+      "title": "第三大的数"
+    },
+    "494927401": {
+      "difficulty": "Medium",
+      "dir": "0378-kth-smallest-element-in-a-sorted-matrix",
+      "frontend_id": "378",
+      "lang": "java",
+      "slug": "kth-smallest-element-in-a-sorted-matrix",
+      "submission_id": "494927401",
+      "synced_at": "2026-11-13 04:14:07",
+      "tags": [
+        "数组",
+        "二分查找",
+        "矩阵",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "有序矩阵中第 K 小的元素"
+    },
+    "494928777": {
+      "difficulty": "Easy",
+      "dir": "0977-squares-of-a-sorted-array",
+      "frontend_id": "977",
+      "lang": "java",
+      "slug": "squares-of-a-sorted-array",
+      "submission_id": "494928777",
+      "synced_at": "2026-11-13 04:14:04",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "有序数组的平方"
+    },
+    "495805291": {
+      "difficulty": "Easy",
+      "dir": "面试题10.01-sorted-merge-lcci",
+      "frontend_id": "面试题 10.01",
+      "lang": "java",
+      "slug": "sorted-merge-lcci",
+      "submission_id": "495805291",
+      "synced_at": "2026-11-13 04:14:01",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "合并排序的数组"
+    },
+    "495832154": {
+      "difficulty": "Easy",
+      "dir": "LCR139-diao-zheng-shu-zu-shun-xu-shi-qi-shu-wei-yu-ou-shu-qian-mian-lcof",
+      "frontend_id": "LCR 139",
+      "lang": "java",
+      "slug": "diao-zheng-shu-zu-shun-xu-shi-qi-shu-wei-yu-ou-shu-qian-mian-lcof",
+      "submission_id": "495832154",
+      "synced_at": "2026-11-13 04:13:59",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "训练计划 I"
+    },
+    "495840400": {
+      "difficulty": "Medium",
+      "dir": "1305-all-elements-in-two-binary-search-trees",
+      "frontend_id": "1305",
+      "lang": "java",
+      "slug": "all-elements-in-two-binary-search-trees",
+      "submission_id": "495840400",
+      "synced_at": "2026-11-13 04:13:56",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉搜索树",
+        "二叉树",
+        "排序"
+      ],
+      "title": "两棵二叉搜索树中的所有元素"
+    },
+    "495848646": {
+      "difficulty": "Easy",
+      "dir": "LCR120-shu-zu-zhong-zhong-fu-de-shu-zi-lcof",
+      "frontend_id": "LCR 120",
+      "lang": "java",
+      "slug": "shu-zu-zhong-zhong-fu-de-shu-zi-lcof",
+      "submission_id": "495848646",
+      "synced_at": "2026-11-13 04:13:54",
+      "tags": [
+        "数组",
+        "哈希表",
+        "排序"
+      ],
+      "title": "寻找文件副本"
+    },
+    "496104428": {
+      "difficulty": "Easy",
+      "dir": "LCR169-di-yi-ge-zhi-chu-xian-yi-ci-de-zi-fu-lcof",
+      "frontend_id": "LCR 169",
+      "lang": "java",
+      "slug": "di-yi-ge-zhi-chu-xian-yi-ci-de-zi-fu-lcof",
+      "submission_id": "496104428",
+      "synced_at": "2026-11-13 04:13:51",
+      "tags": [
+        "队列",
+        "哈希表",
+        "字符串",
+        "计数"
+      ],
+      "title": "招式拆解 II"
+    },
+    "496108720": {
+      "difficulty": "Easy",
+      "dir": "0561-array-partition",
+      "frontend_id": "561",
+      "lang": "java",
+      "slug": "array-partition",
+      "submission_id": "496108720",
+      "synced_at": "2026-11-13 04:13:49",
+      "tags": [
+        "贪心",
+        "数组",
+        "计数排序",
+        "排序"
+      ],
+      "title": "数组拆分"
+    },
+    "496110530": {
+      "difficulty": "Medium",
+      "dir": "0274-h-index",
+      "frontend_id": "274",
+      "lang": "java",
+      "slug": "h-index",
+      "submission_id": "496110530",
+      "synced_at": "2026-11-13 04:13:47",
+      "tags": [
+        "数组",
+        "计数排序",
+        "排序"
+      ],
+      "title": "H 指数"
+    },
+    "496313817": {
+      "difficulty": "Medium",
+      "dir": "0164-maximum-gap",
+      "frontend_id": "164",
+      "lang": "java",
+      "slug": "maximum-gap",
+      "submission_id": "496313817",
+      "synced_at": "2026-11-13 04:13:44",
+      "tags": [
+        "数组",
+        "桶排序",
+        "基数排序",
+        "排序",
+        "抽屉原理"
+      ],
+      "title": "最大间距"
+    },
+    "496352087": {
+      "difficulty": "Easy",
+      "dir": "1913-maximum-product-difference-between-two-pairs",
+      "frontend_id": "1913",
+      "lang": "java",
+      "slug": "maximum-product-difference-between-two-pairs",
+      "submission_id": "496352087",
+      "synced_at": "2026-11-13 04:13:42",
+      "tags": [
+        "数组",
+        "排序",
+        "快速排序"
+      ],
+      "title": "两个数对之间的最大乘积差"
+    },
+    "496365913": {
+      "difficulty": "Medium",
+      "dir": "0347-top-k-frequent-elements",
+      "frontend_id": "347",
+      "lang": "java",
+      "slug": "top-k-frequent-elements",
+      "submission_id": "496365913",
+      "synced_at": "2026-11-13 04:13:39",
+      "tags": [
+        "数组",
+        "哈希表",
+        "分治",
+        "桶排序",
+        "计数",
+        "快速选择",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "前 K 个高频元素"
+    },
+    "496366308": {
+      "difficulty": "Easy",
+      "dir": "1748-sum-of-unique-elements",
+      "frontend_id": "1748",
+      "lang": "java",
+      "slug": "sum-of-unique-elements",
+      "submission_id": "496366308",
+      "synced_at": "2026-11-13 04:13:36",
+      "tags": [
+        "数组",
+        "哈希表",
+        "计数"
+      ],
+      "title": "唯一元素的和"
+    },
+    "507663734": {
+      "difficulty": "Easy",
+      "dir": "LCR158-shu-zu-zhong-chu-xian-ci-shu-chao-guo-yi-ban-de-shu-zi-lcof",
+      "frontend_id": "LCR 158",
+      "lang": "java",
+      "slug": "shu-zu-zhong-chu-xian-ci-shu-chao-guo-yi-ban-de-shu-zi-lcof",
+      "submission_id": "507663734",
+      "synced_at": "2026-11-13 04:13:34",
+      "tags": [
+        "数组",
+        "哈希表",
+        "分治",
+        "计数",
+        "排序"
+      ],
+      "title": "库存管理 II"
+    },
+    "507666426": {
+      "difficulty": "Easy",
+      "dir": "0169-majority-element",
+      "frontend_id": "169",
+      "lang": "java",
+      "slug": "majority-element",
+      "submission_id": "507666426",
+      "synced_at": "2026-11-13 04:13:31",
+      "tags": [
+        "数组",
+        "哈希表",
+        "分治",
+        "计数",
+        "排序",
+        "摩尔投票算法"
+      ],
+      "title": "多数元素"
+    },
+    "507803842": {
+      "difficulty": "Easy",
+      "dir": "0905-sort-array-by-parity",
+      "frontend_id": "905",
+      "lang": "java",
+      "slug": "sort-array-by-parity",
+      "submission_id": "507803842",
+      "synced_at": "2026-11-13 04:13:29",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "按奇偶排序数组"
+    },
+    "507829690": {
+      "difficulty": "Medium",
+      "dir": "0462-minimum-moves-to-equal-array-elements-ii",
+      "frontend_id": "462",
+      "lang": "java",
+      "slug": "minimum-moves-to-equal-array-elements-ii",
+      "submission_id": "507829690",
+      "synced_at": "2026-11-13 04:13:26",
+      "tags": [
+        "数组",
+        "数学",
+        "排序"
+      ],
+      "title": "最小操作次数使数组元素相等 II"
+    },
+    "508011943": {
+      "difficulty": "Easy",
+      "dir": "0888-fair-candy-swap",
+      "frontend_id": "888",
+      "lang": "java",
+      "slug": "fair-candy-swap",
+      "submission_id": "508011943",
+      "synced_at": "2026-11-13 04:13:24",
+      "tags": [
+        "数组",
+        "哈希表",
+        "二分查找",
+        "排序"
+      ],
+      "title": "公平的糖果交换"
+    },
+    "508101372": {
+      "difficulty": "Easy",
+      "dir": "0922-sort-array-by-parity-ii",
+      "frontend_id": "922",
+      "lang": "java",
+      "slug": "sort-array-by-parity-ii",
+      "submission_id": "508101372",
+      "synced_at": "2026-11-13 04:13:22",
+      "tags": [
+        "数组",
+        "双指针",
+        "排序"
+      ],
+      "title": "按奇偶排序数组 II"
+    },
+    "508393090": {
+      "difficulty": "Medium",
+      "dir": "0945-minimum-increment-to-make-array-unique",
+      "frontend_id": "945",
+      "lang": "java",
+      "slug": "minimum-increment-to-make-array-unique",
+      "submission_id": "508393090",
+      "synced_at": "2026-11-13 04:13:19",
+      "tags": [
+        "贪心",
+        "数组",
+        "计数",
+        "排序"
+      ],
+      "title": "使数组唯一的最小增量"
+    },
     "508558121": {
       "difficulty": "Easy",
       "dir": "1356-sort-integers-by-the-number-of-1-bits",
@@ -3369,5 +4315,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 03:55:35"
+  "updated_at": "2026-11-13 04:15:46"
 }
