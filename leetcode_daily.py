@@ -4,7 +4,7 @@
 
 流程：
 1. 读取环境变量（LeetCode 凭据 + SMTP 邮件配置），任一缺失直接打印错误并非零退出；
-2. 查询 recentAcSubmissionList，判断北京时间“今天”是否已有提交，有则跳过且不发邮件；
+2. 校验登录态（userStatus），再查本人最近提交（submissionList），判断北京时间“今天”是否已有 AC；
 3. 若没有，向固定题目 two-sum 提交预设代码，并轮询判题结果；
 4. 只要执行了提交动作（成功或失败）就发送一封邮件通知。
 
@@ -67,13 +67,29 @@ class Solution:
 
 # ----------------------------- GraphQL 语句 -----------------------------
 
+# 中文站没有 recentAcSubmissionList 字段，改用本人提交列表 submissionList，
+# 注意 SubmissionDumpNode 里没有 titleSlug
 RECENT_SUBMISSIONS_QUERY = """
-query recentAcSubmissionList($username: String!, $limit: Int!) {
-  recentAcSubmissionList(username: $username, limit: $limit) {
-    id
-    title
-    titleSlug
-    timestamp
+query submissionList($offset: Int!, $limit: Int!) {
+  submissionList(offset: $offset, limit: $limit) {
+    hasNext
+    lastKey
+    submissions {
+      id
+      title
+      timestamp
+      statusDisplay
+      lang
+    }
+  }
+}
+"""
+
+USER_STATUS_QUERY = """
+query userStatus {
+  userStatus {
+    isSignedIn
+    username
   }
 }
 """
@@ -88,6 +104,9 @@ query questionData($titleSlug: String!) {
   }
 }
 """
+
+# 中文站可能返回中文状态，两种都认
+ACCEPTED_STATUS = {"Accepted", "通过"}
 
 # ----------------------------- 通用工具 -----------------------------
 
@@ -175,24 +194,48 @@ def graphql_post(payload: dict, headers: dict) -> dict:
 
     return body.get("data") or {}
 
-# ----------------------------- 今日提交检查 -----------------------------
+# ----------------------------- 登录态与今日提交检查 -----------------------------
+
+def ensure_signed_in(headers: dict) -> None:
+    """确认 Cookie 有效，避免把“未登录”误判成“今天没提交”。"""
+    data = graphql_post(
+        {"operationName": "userStatus", "query": USER_STATUS_QUERY, "variables": {}},
+        headers,
+    )
+    status = data.get("userStatus") or {}
+    if not status.get("isSignedIn"):
+        print(
+            "[ERROR] Cookie 无效（userStatus.isSignedIn = false），请重新抓取 LEETCODE_SESSION",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    log(f"登录状态校验通过，当前账号: {status.get('username')}")
 
 def get_today_submissions(cfg: dict, headers: dict) -> list[dict]:
-    """返回北京时间“今天”的 AC 提交记录列表（空列表表示今天没提交）。"""
+    """返回北京时间“今天”的 AC 提交记录（中文站使用 submissionList 接口）。"""
     data = graphql_post(
         {
-            "operationName": "recentAcSubmissionList",
+            "operationName": "submissionList",
             "query": RECENT_SUBMISSIONS_QUERY,
-            "variables": {"username": cfg["LEETCODE_USERNAME"], "limit": 20},
+            "variables": {"offset": 0, "limit": 20},
         },
         headers,
     )
 
-    records = data.get("recentAcSubmissionList") or []
+    container = data.get("submissionList") or {}
+    records = container.get("submissions") or []
     today = datetime.now(BEIJING_TZ).date()
 
-    todays = [r for r in records if to_beijing_date(r.get("timestamp")) == today]
-    log(f"拉取最近 {len(records)} 条 AC 记录，其中北京时间 {today} 的有 {len(todays)} 条")
+    todays = [
+        r
+        for r in records
+        if to_beijing_date(r.get("timestamp")) == today
+        and (r.get("statusDisplay") or "") in ACCEPTED_STATUS
+    ]
+    log(
+        f"账号 {cfg['LEETCODE_USERNAME']} 最近 {len(records)} 条提交，"
+        f"其中北京时间 {today} 的 AC 记录 {len(todays)} 条"
+    )
     return todays
 
 # ----------------------------- 代码提交 -----------------------------
@@ -247,10 +290,10 @@ def submit_code(headers: dict, slug: str, lang: str, code: str) -> dict:
     """提交代码并返回结果字典。
 
     返回字段：
-        submitted      是否成功发起提交（拿到 submission_id）
-        status         可读状态（Accepted / Wrong Answer / 提交请求失败(...) 等）
-        submission_id  提交 ID（可能没有）
-        http_status    提交接口的 HTTP 状态码（仅失败时）
+        submitted        是否成功发起提交（拿到 submission_id）
+        status           可读状态（Accepted / Wrong Answer / 提交请求失败(...) 等）
+        submission_id    提交 ID（可能没有）
+        http_status      提交接口的 HTTP 状态码（仅失败时）
         response_summary 提交接口响应摘要（仅失败时）
     """
     question_id = fetch_question_id(slug, headers)
@@ -347,6 +390,9 @@ def main() -> int:
 
     now = datetime.now(BEIJING_TZ)
     log(f"当前北京时间: {now.strftime('%Y-%m-%d %H:%M:%S')}")
+
+    # 0. 先确认 Cookie 有效
+    ensure_signed_in(headers)
 
     # 1. 检查今天是否已提交
     todays = get_today_submissions(cfg, headers)
