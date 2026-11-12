@@ -1,5 +1,3 @@
-分两部分：先取力扣的登录凭据，再取 QQ 邮箱的 SMTP 授权码。
-
 ## 一、拿力扣的三个值
 
 **1. `LEETCODE_SESSION` 和 `LEETCODE_CSRFTOKEN`（来自 Cookie）**
