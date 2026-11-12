@@ -419,9 +419,9 @@ def main() -> int:
     # 0. 先确认 Cookie 有效
     ensure_signed_in(headers)
 
-    # 1. 检查今天是否已提交
+    # 1. 检查今天是否已提交（临时绕过，仅用于验证真实提交链路）
     todays = get_today_submissions(cfg, headers)
-    if todays:
+    if todays and False:
         log("今日已提交，跳过")
         write_log("今日已提交，跳过")
         return 0
