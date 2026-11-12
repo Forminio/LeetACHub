@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""LeetCode 中文站（leetcode.cn）每日自动提交脚本。
+"""LeetCode 中文站（leetcode.cn）每日提醒 / 保底提交脚本。
+
+通过环境变量 MODE 区分两种运行模式：
+- MODE=remind  （北京时间 19:00）：今日没有 AC 记录时发送提醒邮件，不做提交；
+- MODE=fallback（北京时间 22:00）：今日没有 AC 记录时向 two-sum 提交 Java 代码，
+  提交后发送结果邮件并写入 submission_log.md。
 
 流程：
-1. 读取环境变量（LeetCode 凭据 + SMTP 邮件配置），任一缺失直接打印错误并非零退出；
-2. 校验登录态（userStatus），再查本人最近提交（submissionList），判断北京时间“今天”是否已有 AC；
-3. 若没有，向固定题目 two-sum 提交预设 Java 代码，并轮询判题结果；
-4. 把本次结果追加到仓库根目录的 submission_log.md，由工作流提交回仓库；
-5. 只要执行了提交动作（成功或失败）就发送一封邮件通知。
+1. 读取并校验环境变量（LeetCode 凭据 + SMTP 配置 + MODE）；
+2. 校验登录态（userStatus），再查本人最近提交（submissionList）判断今天是否已 AC；
+3. 按 MODE 执行提醒或提交；
+4. 邮件发送失败只打印错误，不影响退出码。
 
 运行环境：Python 3.12，依赖 requests。
 """
@@ -33,13 +37,13 @@ GRAPHQL_URL = f"{BASE_URL}/graphql/"
 SUBMIT_URL = BASE_URL + "/problems/{slug}/submit/"
 CHECK_URL = BASE_URL + "/submissions/detail/{submission_id}/check/"
 
-PROBLEM_SLUG = "two-sum"      # 固定提交的题目 slug
-LANG = "java"                 # 提交使用的语言（LeetCode 的 Java 语言标识）
+PROBLEM_SLUG = "two-sum"      # 保底提交的题目 slug
+LANG = "java"                 # 提交使用的语言
 TIMEOUT = 30                  # 所有 HTTP 请求统一 30 秒超时
 POLL_INTERVAL = 3             # 判题结果轮询间隔（秒）
 POLL_MAX_ATTEMPTS = 40        # 最多轮询次数
 
-LOG_FILE = "submission_log.md"  # 日志文件（相对仓库根目录）
+LOG_FILE = "submission_log.md"  # 保底提交日志
 LOG_HEADER = (
     "# LeetCode 每日自动提交日志\n\n"
     "| 北京时间 | 题目 | 语言 | 结果 | 提交 ID |\n"
@@ -59,6 +63,8 @@ REQUIRED_ENV = [
     "MAIL_TO",
 ]
 
+VALID_MODES = {"remind", "fallback"}
+
 # 预设代码：Two Sum 的 Java 哈希表解法，稳定通过
 PRESET_CODE = '''class Solution {
     public int[] twoSum(int[] nums, int target) {
@@ -77,8 +83,7 @@ PRESET_CODE = '''class Solution {
 
 # ----------------------------- GraphQL 语句 -----------------------------
 
-# 中文站没有 recentAcSubmissionList 字段，改用本人提交列表 submissionList，
-# 注意 SubmissionDumpNode 里没有 titleSlug
+# 中文站没有 recentAcSubmissionList，改用本人提交列表 submissionList
 RECENT_SUBMISSIONS_QUERY = """
 query submissionList($offset: Int!, $limit: Int!) {
   submissionList(offset: $offset, limit: $limit) {
@@ -138,7 +143,7 @@ def to_beijing_date(timestamp) -> date | None:
         return None
 
 def write_log(status: str, submission_id: str = "-") -> None:
-    """把本次执行结果追加到 submission_log.md，供工作流提交回仓库。"""
+    """把保底提交结果追加到 submission_log.md，供工作流提交回仓库。"""
     line = (
         f"| {datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} "
         f"| {PROBLEM_SLUG} | {LANG} | {status} | {submission_id or '-'} |\n"
@@ -151,13 +156,22 @@ def write_log(status: str, submission_id: str = "-") -> None:
             fh.write(line)
         log(f"结果已写入 {LOG_FILE}")
     except OSError as exc:
-        # 写日志失败不影响提交结果判定
         print(f"[ERROR] 写入日志失败: {exc}", file=sys.stderr)
+
+def repo_url() -> str:
+    """仓库地址：优先 REPO_URL，其次由 GITHUB_REPOSITORY 拼接。"""
+    explicit = os.environ.get("REPO_URL", "").strip()
+    if explicit:
+        return explicit
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if repo:
+        return f"https://github.com/{repo}"
+    return "https://github.com"
 
 # ----------------------------- 配置与请求头 -----------------------------
 
 def load_config() -> dict:
-    """读取并校验所需环境变量。"""
+    """读取并校验所需环境变量（含 MODE）。"""
     missing = [name for name in REQUIRED_ENV if not os.environ.get(name, "").strip()]
     if missing:
         print(f"[ERROR] 缺少必需的环境变量: {', '.join(missing)}", file=sys.stderr)
@@ -165,12 +179,17 @@ def load_config() -> dict:
 
     cfg = {name: os.environ[name].strip() for name in REQUIRED_ENV}
 
-    # SMTP 端口必须是整数
     try:
         cfg["SMTP_PORT"] = int(cfg["SMTP_PORT"])
     except ValueError:
         print(f"[ERROR] SMTP_PORT 必须是数字，当前值: {cfg['SMTP_PORT']!r}", file=sys.stderr)
         sys.exit(1)
+
+    mode = os.environ.get("MODE", "remind").strip().lower()
+    if mode not in VALID_MODES:
+        print(f"[ERROR] MODE 只能是 remind 或 fallback，当前值: {mode!r}", file=sys.stderr)
+        sys.exit(1)
+    cfg["MODE"] = mode
 
     return cfg
 
@@ -201,10 +220,7 @@ def graphql_post(payload: dict, headers: dict) -> dict:
         sys.exit(1)
 
     if resp.status_code != 200:
-        print(
-            f"[ERROR] GraphQL 返回 HTTP {resp.status_code}: {summarize(resp)}",
-            file=sys.stderr,
-        )
+        print(f"[ERROR] GraphQL 返回 HTTP {resp.status_code}: {summarize(resp)}", file=sys.stderr)
         sys.exit(1)
 
     try:
@@ -213,7 +229,6 @@ def graphql_post(payload: dict, headers: dict) -> dict:
         print(f"[ERROR] GraphQL 响应不是合法 JSON: {summarize(resp)}", file=sys.stderr)
         sys.exit(1)
 
-    # GraphQL 层错误：打印完整错误内容并非零退出
     if body.get("errors"):
         print("[ERROR] GraphQL 响应包含 errors:", file=sys.stderr)
         print(json.dumps(body["errors"], ensure_ascii=False, indent=2), file=sys.stderr)
@@ -239,7 +254,7 @@ def ensure_signed_in(headers: dict) -> None:
     log(f"登录状态校验通过，当前账号: {status.get('username')}")
 
 def get_today_submissions(cfg: dict, headers: dict) -> list[dict]:
-    """返回北京时间“今天”的 AC 提交记录（中文站使用 submissionList 接口）。"""
+    """返回北京时间“今天”的 AC 提交记录。"""
     data = graphql_post(
         {
             "operationName": "submissionList",
@@ -265,7 +280,7 @@ def get_today_submissions(cfg: dict, headers: dict) -> list[dict]:
     )
     return todays
 
-# ----------------------------- 代码提交 -----------------------------
+# ----------------------------- 代码提交（仅 fallback 模式） -----------------------------
 
 def fetch_question_id(slug: str, headers: dict) -> int:
     """通过 GraphQL 取题目的内部 questionId。"""
@@ -385,10 +400,8 @@ def submit_code(headers: dict, slug: str, lang: str, code: str) -> dict:
 
 # ----------------------------- 邮件通知 -----------------------------
 
-def send_email(cfg: dict, status: str, lines: list[str]) -> bool:
-    """发送纯文本通知邮件；失败只打印错误，不影响提交结果判定。"""
-    today = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
-    subject = f"[LeetCode自动提交] {status} - {today}"
+def send_email(cfg: dict, subject: str, lines: list[str]) -> bool:
+    """发送纯文本邮件；失败只打印错误，不影响调用方的退出码。"""
     body = "\n".join(lines)
 
     msg = MIMEText(body, "plain", "utf-8")
@@ -397,48 +410,49 @@ def send_email(cfg: dict, status: str, lines: list[str]) -> bool:
     msg["To"] = cfg["MAIL_TO"]
 
     try:
-        # 465 端口走 SSL
         with smtplib.SMTP_SSL(cfg["SMTP_HOST"], cfg["SMTP_PORT"], timeout=TIMEOUT) as server:
             server.login(cfg["SMTP_USER"], cfg["SMTP_PASS"])
             server.send_message(msg)
         log(f"邮件已发送至 {cfg['MAIL_TO']}")
         return True
-    except Exception as exc:  # noqa: BLE001 - 邮件失败不掩盖提交结果
+    except Exception as exc:  # noqa: BLE001 - 邮件失败不掩盖业务结果
         print(f"[ERROR] 邮件发送失败: {exc}", file=sys.stderr)
         return False
 
 # ----------------------------- 主流程 -----------------------------
 
-def main() -> int:
-    log("===== LeetCode 每日自动提交开始 =====")
-
-    cfg = load_config()
-    headers = build_headers(cfg)
-
-    now = datetime.now(BEIJING_TZ)
-    log(f"当前北京时间: {now.strftime('%Y-%m-%d %H:%M:%S')}")
-
-    # 0. 先确认 Cookie 有效
-    ensure_signed_in(headers)
-
-    # 1. 检查今天是否已提交
-    todays = get_today_submissions(cfg, headers)
+def run_remind(cfg: dict, todays: list[dict]) -> int:
+    """提醒模式：只在今天没有 AC 时发提醒邮件。"""
     if todays:
-        log("今日已提交，跳过")
-        write_log("今日已提交，跳过")
+        log("今日已提交，无需提醒")
         return 0
 
-    # 2. 今日无提交，执行自动提交
+    today = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
+    log("今日暂无提交，发送提醒邮件")
+    lines = [
+        f"北京时间：{datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} (Asia/Shanghai)",
+        f"今天（{today}）还没有检测到 LeetCode 的 AC 记录。",
+        "如果已经在力扣提交过，可能是未通过或尚未同步，请到力扣确认。",
+        f"仓库地址：{repo_url()}",
+    ]
+    send_email(cfg, f"[LeetCode每日提醒] 今天还没提交 - {today}", lines)
+    return 0
+
+def run_fallback(cfg: dict, headers: dict, todays: list[dict]) -> int:
+    """保底模式：今天没有 AC 时提交预设代码并通知结果。"""
+    if todays:
+        log("今日已提交，跳过自动提交")
+        return 0
+
     log(f"今日暂无提交，开始向 {PROBLEM_SLUG} 提交 {LANG} 代码")
     result = submit_code(headers, PROBLEM_SLUG, LANG, PRESET_CODE)
 
     status = result.get("status") or "未知状态"
     accepted = bool(result.get("submitted")) and status == "Accepted"
 
-    # 3. 记录日志（无论成功失败都留痕）
     write_log(status, result.get("submission_id", "-"))
 
-    # 4. 只要执行过提交动作就发邮件
+    today = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
     lines = [
         f"北京时间：{datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} (Asia/Shanghai)",
         f"题目：{PROBLEM_SLUG}",
@@ -452,7 +466,7 @@ def main() -> int:
     if result.get("response_summary"):
         lines.append(f"响应摘要：{result['response_summary']}")
 
-    send_email(cfg, status, lines)
+    send_email(cfg, f"[LeetCode自动提交] {status} - {today}", lines)
 
     if accepted:
         log("自动提交完成，结果 Accepted")
@@ -460,6 +474,25 @@ def main() -> int:
 
     log(f"自动提交结束，但结果不是 Accepted：{status}")
     return 1
+
+def main() -> int:
+    log("===== LeetCode 每日任务开始 =====")
+
+    cfg = load_config()
+    headers = build_headers(cfg)
+    log(f"运行模式: {cfg['MODE']}")
+    log(f"当前北京时间: {datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')}")
+
+    # 0. 先确认 Cookie 有效
+    ensure_signed_in(headers)
+
+    # 1. 判断今天是否已有 AC 记录
+    todays = get_today_submissions(cfg, headers)
+
+    # 2. 按模式分流
+    if cfg["MODE"] == "remind":
+        return run_remind(cfg, todays)
+    return run_fallback(cfg, headers, todays)
 
 if __name__ == "__main__":
     sys.exit(main())
