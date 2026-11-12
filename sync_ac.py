@@ -24,6 +24,9 @@ MAX_PAGES = 30            # 最多翻 30 页（约 600 条提交）
 PROBLEM_PAGE_SIZE = 100   # 题库每页条数
 MAX_PROBLEM_PAGES = 60    # 全量题库最多 60 页
 MAX_NEW_PER_RUN = 150     # 单次最多写入多少道题，跑不完下次继续
+DETAIL_DELAY = 1.5        # 两次取代码之间的间隔（秒）
+RATE_LIMIT_WAIT = 45      # 被限流后等待多久（秒）
+RATE_LIMIT_RETRIES = 3    # 被限流后最多重试几次
 
 SYNCED_FILE = "synced_ids.json"
 SOLUTIONS_DIR = "solutions"
@@ -109,24 +112,16 @@ query problemsetQuestionList($categorySlug: String, $skip: Int, $limit: Int, $fi
 }
 """
 
-DETAIL_QUERIES = {
-    "submissionDetail": """
+DETAIL_QUERY = """
 query submissionDetail($submissionId: ID!) {
   submissionDetail(submissionId: $submissionId) {
     code
   }
 }
-""",
-    "submissionDetails": """
-query submissionDetails($submissionId: ID!) {
-  submissionDetails(submissionId: $submissionId) {
-    code
-  }
-}
-""",
-}
-DETAIL_ORDER = ["submissionDetail", "submissionDetails"]
+"""
+
 _failed_detail_fields: set[str] = set()
+_rate_limited = False
 
 def log(msg: str) -> None:
     print(f"[{datetime.now(CST).strftime('%Y-%m-%d %H:%M:%S')} CST] {msg}", flush=True)
@@ -173,32 +168,58 @@ def build_headers(cfg: dict) -> dict:
     }
 
 def graphql(query: str, variables: dict, headers: dict) -> dict | None:
+    global _rate_limited
     payload = {"query": query, "variables": variables}
     last_error = ""
-    for attempt in range(1, RETRY_TIMES + 1):
+    attempts = 0
+    limited = 0
+
+    while attempts < RETRY_TIMES:
+        attempts += 1
         try:
             resp = requests.post(GRAPHQL_URL, json=payload, headers=headers, timeout=TIMEOUT)
         except requests.RequestException as exc:
             last_error = str(exc)
-            time.sleep(RETRY_DELAY * attempt)
+            time.sleep(RETRY_DELAY * attempts)
+            continue
+
+        if resp.status_code == 429:
+            limited += 1
+            if limited > RATE_LIMIT_RETRIES:
+                _rate_limited = True
+                log("[WARN] 持续被限流，本轮提前结束取代码")
+                return None
+            log(f"[WARN] 触发访问频率限制，等待 {RATE_LIMIT_WAIT}s 后重试")
+            time.sleep(RATE_LIMIT_WAIT)
+            attempts -= 1
             continue
 
         if resp.status_code != 200:
             log(f"[WARN] GraphQL 返回 {resp.status_code}: {resp.text[:400]}")
             if resp.status_code == 400:
                 return None
-            time.sleep(RETRY_DELAY * attempt)
+            time.sleep(RETRY_DELAY * attempts)
             continue
 
         try:
             body = resp.json()
         except ValueError:
             last_error = "响应不是合法 JSON"
-            time.sleep(RETRY_DELAY * attempt)
+            time.sleep(RETRY_DELAY * attempts)
             continue
 
         if body.get("errors"):
             detail = json.dumps(body["errors"], ensure_ascii=False)
+            if "访问限制" in detail or "too many" in detail.lower():
+                limited += 1
+                if limited > RATE_LIMIT_RETRIES:
+                    _rate_limited = True
+                    log("[WARN] 持续被限流，本轮提前结束取代码")
+                    return None
+                log(f"[WARN] 触发访问频率限制，等待 {RATE_LIMIT_WAIT}s 后重试")
+                time.sleep(RATE_LIMIT_WAIT)
+                attempts -= 1
+                continue
             log(f"[WARN] GraphQL 错误: {detail[:400]}")
             return None
 
@@ -365,17 +386,15 @@ def synced_rank_by_slug(items: dict) -> dict[str, int]:
 
 # ---------------- 拉代码 / 落盘 ----------------
 def fetch_submission_code(submission_id: str, headers: dict) -> str:
-    for name in DETAIL_ORDER:
-        if name in _failed_detail_fields:
-            continue
-        data = graphql(DETAIL_QUERIES[name], {"submissionId": str(submission_id)}, headers)
-        if not data:
-            _failed_detail_fields.add(name)
-            continue
-        code = (data.get(name) or {}).get("code")
-        if code:
-            return code.strip()
-    return ""
+    if "submissionDetail" in _failed_detail_fields:
+        return ""
+    data = graphql(DETAIL_QUERY, {"submissionId": str(submission_id)}, headers)
+    if not data:
+        if not _rate_limited:
+            _failed_detail_fields.add("submissionDetail")
+        return ""
+    code = (data.get("submissionDetail") or {}).get("code")
+    return (code or "").strip()
 
 def problem_dir_name(rec: dict) -> str:
     fid = re.sub(r"\s+", "", str(rec.get("frontend_id") or ""))
@@ -509,6 +528,9 @@ def main() -> int:
     for rec in todo:
         code = fetch_submission_code(rec["id"], headers)
         if not code:
+            if _rate_limited:
+                log("[WARN] 已被限流，本轮提前结束，剩余题目下次继续")
+                break
             log(f"[WARN] {rec['slug']} 未取到代码，跳过（下次会重试）")
             continue
 
@@ -534,6 +556,7 @@ def main() -> int:
         }
         written += 1
         log(f"已同步 {rec['frontend_id']}. {rec['title']} ({rec['lang']}) -> {SOLUTIONS_DIR}/{directory_name}")
+        time.sleep(DETAIL_DELAY)
 
     save_synced(synced)
     update_root_readme(build_index(synced))
