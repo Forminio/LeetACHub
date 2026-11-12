@@ -20,5 +20,10 @@
 4. **防休眠**：GitHub Actions 若连续 60 天仓库无活动会暂停定时任务，建议偶尔提交一次代码或手动触发。
 
 <!-- LEETCODE_TOPICS_START -->
-共收录 **0** 道 AC 题目，按标签分类，每题仅保留最新一次 AC 的代码。
+共 2 道题目。
+
+| 编号 | 题目 | 难度 | 标签 | 代码 |
+| --- | --- | --- | --- | --- |
+| LCR 029 | [循环有序列表的插入](solutions/LCR029-4ueAj6/) | MEDIUM | Linked List | [java](solutions/LCR029-4ueAj6/) |
+| LCP 44 | [开幕式焰火](solutions/LCP44-sZ59z6/) | EASY | Tree、Depth-First Search、Breadth-First Search、Hash Table、Binary Tree | [java](solutions/LCP44-sZ59z6/) |
 <!-- LEETCODE_TOPICS_END -->
