@@ -6,7 +6,8 @@
 1. 读取环境变量（LeetCode 凭据 + SMTP 邮件配置），任一缺失直接打印错误并非零退出；
 2. 校验登录态（userStatus），再查本人最近提交（submissionList），判断北京时间“今天”是否已有 AC；
 3. 若没有，向固定题目 two-sum 提交预设代码，并轮询判题结果；
-4. 只要执行了提交动作（成功或失败）就发送一封邮件通知。
+4. 把本次结果追加到仓库根目录的 submission_log.md，由工作流提交回仓库；
+5. 只要执行了提交动作（成功或失败）就发送一封邮件通知。
 
 运行环境：Python 3.12，依赖 requests。
 """
@@ -37,6 +38,13 @@ LANG = "python3"              # 提交使用的语言
 TIMEOUT = 30                  # 所有 HTTP 请求统一 30 秒超时
 POLL_INTERVAL = 3             # 判题结果轮询间隔（秒）
 POLL_MAX_ATTEMPTS = 40        # 最多轮询次数
+
+LOG_FILE = "submission_log.md"  # 日志文件（相对仓库根目录）
+LOG_HEADER = (
+    "# LeetCode 每日自动提交日志\n\n"
+    "| 北京时间 | 题目 | 语言 | 结果 | 提交 ID |\n"
+    "| --- | --- | --- | --- | --- |\n"
+)
 
 BEIJING_TZ = ZoneInfo("Asia/Shanghai")
 
@@ -126,6 +134,23 @@ def to_beijing_date(timestamp) -> date | None:
         return datetime.fromtimestamp(int(timestamp), tz=BEIJING_TZ).date()
     except (TypeError, ValueError):
         return None
+
+def write_log(status: str, submission_id: str = "-") -> None:
+    """把本次执行结果追加到 submission_log.md，供工作流提交回仓库。"""
+    line = (
+        f"| {datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} "
+        f"| {PROBLEM_SLUG} | {LANG} | {status} | {submission_id or '-'} |\n"
+    )
+    try:
+        need_header = (not os.path.exists(LOG_FILE)) or os.path.getsize(LOG_FILE) == 0
+        with open(LOG_FILE, "a", encoding="utf-8") as fh:
+            if need_header:
+                fh.write(LOG_HEADER)
+            fh.write(line)
+        log(f"结果已写入 {LOG_FILE}")
+    except OSError as exc:
+        # 写日志失败不影响提交结果判定
+        print(f"[ERROR] 写入日志失败: {exc}", file=sys.stderr)
 
 # ----------------------------- 配置与请求头 -----------------------------
 
@@ -398,6 +423,7 @@ def main() -> int:
     todays = get_today_submissions(cfg, headers)
     if todays:
         log("今日已提交，跳过")
+        write_log("今日已提交，跳过")
         return 0
 
     # 2. 今日无提交，执行自动提交
@@ -407,7 +433,10 @@ def main() -> int:
     status = result.get("status") or "未知状态"
     accepted = bool(result.get("submitted")) and status == "Accepted"
 
-    # 3. 只要执行过提交动作就发邮件
+    # 3. 记录日志（无论成功失败都留痕）
+    write_log(status, result.get("submission_id", "-"))
+
+    # 4. 只要执行过提交动作就发邮件
     lines = [
         f"北京时间：{datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} (Asia/Shanghai)",
         f"题目：{PROBLEM_SLUG}",
