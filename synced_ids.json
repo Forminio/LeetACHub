@@ -1,5 +1,792 @@
 {
   "items": {
+    "585704609": {
+      "difficulty": "Easy",
+      "dir": "0219-contains-duplicate-ii",
+      "frontend_id": "219",
+      "lang": "java",
+      "slug": "contains-duplicate-ii",
+      "submission_id": "585704609",
+      "synced_at": "2026-11-13 03:36:17",
+      "tags": [
+        "数组",
+        "哈希表",
+        "滑动窗口"
+      ],
+      "title": "存在重复元素 II"
+    },
+    "585833824": {
+      "difficulty": "Easy",
+      "dir": "0584-find-customer-referee",
+      "frontend_id": "584",
+      "lang": "mysql",
+      "slug": "find-customer-referee",
+      "submission_id": "585833824",
+      "synced_at": "2026-11-13 03:36:14",
+      "tags": [
+        "数据库"
+      ],
+      "title": "寻找用户推荐人"
+    },
+    "585838842": {
+      "difficulty": "Easy",
+      "dir": "0586-customer-placing-the-largest-number-of-orders",
+      "frontend_id": "586",
+      "lang": "mysql",
+      "slug": "customer-placing-the-largest-number-of-orders",
+      "submission_id": "585838842",
+      "synced_at": "2026-11-13 03:36:12",
+      "tags": [
+        "数据库"
+      ],
+      "title": "订单最多的客户"
+    },
+    "585840684": {
+      "difficulty": "Easy",
+      "dir": "0183-customers-who-never-order",
+      "frontend_id": "183",
+      "lang": "mysql",
+      "slug": "customers-who-never-order",
+      "submission_id": "585840684",
+      "synced_at": "2026-11-13 03:36:10",
+      "tags": [
+        "数据库"
+      ],
+      "title": "从不订购的客户"
+    },
+    "585849538": {
+      "difficulty": "Easy",
+      "dir": "0595-big-countries",
+      "frontend_id": "595",
+      "lang": "mysql",
+      "slug": "big-countries",
+      "submission_id": "585849538",
+      "synced_at": "2026-11-13 03:36:07",
+      "tags": [
+        "数据库"
+      ],
+      "title": "大的国家"
+    },
+    "585884952": {
+      "difficulty": "Easy",
+      "dir": "0643-maximum-average-subarray-i",
+      "frontend_id": "643",
+      "lang": "java",
+      "slug": "maximum-average-subarray-i",
+      "submission_id": "585884952",
+      "synced_at": "2026-11-13 03:36:05",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "子数组最大平均数 I"
+    },
+    "585896717": {
+      "difficulty": "Easy",
+      "dir": "1652-defuse-the-bomb",
+      "frontend_id": "1652",
+      "lang": "java",
+      "slug": "defuse-the-bomb",
+      "submission_id": "585896717",
+      "synced_at": "2026-11-13 03:36:03",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "拆炸弹"
+    },
+    "585920465": {
+      "difficulty": "Medium",
+      "dir": "1456-maximum-number-of-vowels-in-a-substring-of-given-length",
+      "frontend_id": "1456",
+      "lang": "java",
+      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+      "submission_id": "585920465",
+      "synced_at": "2026-11-13 03:36:00",
+      "tags": [
+        "字符串",
+        "滑动窗口"
+      ],
+      "title": "定长子串中元音的最大数目"
+    },
+    "585923857": {
+      "difficulty": "Medium",
+      "dir": "1343-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+      "frontend_id": "1343",
+      "lang": "java",
+      "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+      "submission_id": "585923857",
+      "synced_at": "2026-11-13 03:35:58",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "大小为 K 且平均值大于等于阈值的子数组数目"
+    },
+    "585928774": {
+      "difficulty": "Easy",
+      "dir": "1812-determine-color-of-a-chessboard-square",
+      "frontend_id": "1812",
+      "lang": "java",
+      "slug": "determine-color-of-a-chessboard-square",
+      "submission_id": "585928774",
+      "synced_at": "2026-11-13 03:35:56",
+      "tags": [
+        "数学",
+        "字符串"
+      ],
+      "title": "判断国际象棋棋盘中一个格子的颜色"
+    },
+    "586037966": {
+      "difficulty": "Easy",
+      "dir": "0607-sales-person",
+      "frontend_id": "607",
+      "lang": "mysql",
+      "slug": "sales-person",
+      "submission_id": "586037966",
+      "synced_at": "2026-11-13 03:35:53",
+      "tags": [
+        "数据库"
+      ],
+      "title": "销售员"
+    },
+    "586039978": {
+      "difficulty": "Medium",
+      "dir": "1907-count-salary-categories",
+      "frontend_id": "1907",
+      "lang": "mysql",
+      "slug": "count-salary-categories",
+      "submission_id": "586039978",
+      "synced_at": "2026-11-13 03:35:51",
+      "tags": [
+        "数据库"
+      ],
+      "title": "按分类统计薪水"
+    },
+    "586062688": {
+      "difficulty": "Medium",
+      "dir": "2090-k-radius-subarray-averages",
+      "frontend_id": "2090",
+      "lang": "java",
+      "slug": "k-radius-subarray-averages",
+      "submission_id": "586062688",
+      "synced_at": "2026-11-13 03:35:48",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "半径为 k 的子数组平均值"
+    },
+    "588197323": {
+      "difficulty": "Easy",
+      "dir": "1179-reformat-department-table",
+      "frontend_id": "1179",
+      "lang": "mysql",
+      "slug": "reformat-department-table",
+      "submission_id": "588197323",
+      "synced_at": "2026-11-13 03:35:46",
+      "tags": [
+        "数据库"
+      ],
+      "title": "重新格式化部门表"
+    },
+    "588210425": {
+      "difficulty": "Easy",
+      "dir": "1075-project-employees-i",
+      "frontend_id": "1075",
+      "lang": "mysql",
+      "slug": "project-employees-i",
+      "submission_id": "588210425",
+      "synced_at": "2026-11-13 03:35:44",
+      "tags": [
+        "数据库"
+      ],
+      "title": "项目员工 I"
+    },
+    "592983741": {
+      "difficulty": "Medium",
+      "dir": "0608-tree-node",
+      "frontend_id": "608",
+      "lang": "mysql",
+      "slug": "tree-node",
+      "submission_id": "592983741",
+      "synced_at": "2026-11-13 03:35:41",
+      "tags": [
+        "数据库"
+      ],
+      "title": "树节点"
+    },
+    "620642624": {
+      "difficulty": "Easy",
+      "dir": "3436-find-valid-emails",
+      "frontend_id": "3436",
+      "lang": "mysql",
+      "slug": "find-valid-emails",
+      "submission_id": "620642624",
+      "synced_at": "2026-11-13 03:35:39",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找合法邮箱"
+    },
+    "621048613": {
+      "difficulty": "Easy",
+      "dir": "1667-fix-names-in-a-table",
+      "frontend_id": "1667",
+      "lang": "mysql",
+      "slug": "fix-names-in-a-table",
+      "submission_id": "621048613",
+      "synced_at": "2026-11-13 03:35:37",
+      "tags": [
+        "数据库"
+      ],
+      "title": "修复表中的名字"
+    },
+    "621077083": {
+      "difficulty": "Medium",
+      "dir": "1193-monthly-transactions-i",
+      "frontend_id": "1193",
+      "lang": "mysql",
+      "slug": "monthly-transactions-i",
+      "submission_id": "621077083",
+      "synced_at": "2026-11-13 03:35:34",
+      "tags": [
+        "数据库"
+      ],
+      "title": "每月交易 I"
+    },
+    "629133014": {
+      "difficulty": "Easy",
+      "dir": "0144-binary-tree-preorder-traversal",
+      "frontend_id": "144",
+      "lang": "java",
+      "slug": "binary-tree-preorder-traversal",
+      "submission_id": "629133014",
+      "synced_at": "2026-11-13 03:35:32",
+      "tags": [
+        "栈",
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的前序遍历"
+    },
+    "632603883": {
+      "difficulty": "Medium",
+      "dir": "0002-add-two-numbers",
+      "frontend_id": "2",
+      "lang": "java",
+      "slug": "add-two-numbers",
+      "submission_id": "632603883",
+      "synced_at": "2026-11-13 03:35:30",
+      "tags": [
+        "递归",
+        "链表",
+        "数学"
+      ],
+      "title": "两数相加"
+    },
+    "632607619": {
+      "difficulty": "Easy",
+      "dir": "0094-binary-tree-inorder-traversal",
+      "frontend_id": "94",
+      "lang": "java",
+      "slug": "binary-tree-inorder-traversal",
+      "submission_id": "632607619",
+      "synced_at": "2026-11-13 03:35:27",
+      "tags": [
+        "栈",
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的中序遍历"
+    },
+    "632609986": {
+      "difficulty": "Easy",
+      "dir": "0145-binary-tree-postorder-traversal",
+      "frontend_id": "145",
+      "lang": "java",
+      "slug": "binary-tree-postorder-traversal",
+      "submission_id": "632609986",
+      "synced_at": "2026-11-13 03:35:25",
+      "tags": [
+        "栈",
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的后序遍历"
+    },
+    "632620658": {
+      "difficulty": "Easy",
+      "dir": "0872-leaf-similar-trees",
+      "frontend_id": "872",
+      "lang": "java",
+      "slug": "leaf-similar-trees",
+      "submission_id": "632620658",
+      "synced_at": "2026-11-13 03:35:23",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "叶子相似的树"
+    },
+    "632633743": {
+      "difficulty": "Easy",
+      "dir": "LCP44-sZ59z6",
+      "frontend_id": "LCP 44",
+      "lang": "java",
+      "slug": "sZ59z6",
+      "submission_id": "632633743",
+      "synced_at": "2026-11-13 03:35:20",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "哈希表",
+        "二叉树"
+      ],
+      "title": "开幕式焰火"
+    },
+    "632638855": {
+      "difficulty": "Easy",
+      "dir": "0404-sum-of-left-leaves",
+      "frontend_id": "404",
+      "lang": "java",
+      "slug": "sum-of-left-leaves",
+      "submission_id": "632638855",
+      "synced_at": "2026-11-13 03:35:18",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "左叶子之和"
+    },
+    "632645193": {
+      "difficulty": "Easy",
+      "dir": "0671-second-minimum-node-in-a-binary-tree",
+      "frontend_id": "671",
+      "lang": "java",
+      "slug": "second-minimum-node-in-a-binary-tree",
+      "submission_id": "632645193",
+      "synced_at": "2026-11-13 03:35:16",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树中第二小的节点"
+    },
+    "632866353": {
+      "difficulty": "Easy",
+      "dir": "0104-maximum-depth-of-binary-tree",
+      "frontend_id": "104",
+      "lang": "java",
+      "slug": "maximum-depth-of-binary-tree",
+      "submission_id": "632866353",
+      "synced_at": "2026-11-13 03:35:13",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的最大深度"
+    },
+    "632873858": {
+      "difficulty": "Easy",
+      "dir": "0111-minimum-depth-of-binary-tree",
+      "frontend_id": "111",
+      "lang": "python3",
+      "slug": "minimum-depth-of-binary-tree",
+      "submission_id": "632873858",
+      "synced_at": "2026-11-13 03:35:11",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的最小深度"
+    },
+    "632878343": {
+      "difficulty": "Easy",
+      "dir": "1873-calculate-special-bonus",
+      "frontend_id": "1873",
+      "lang": "mysql",
+      "slug": "calculate-special-bonus",
+      "submission_id": "632878343",
+      "synced_at": "2026-11-13 03:35:08",
+      "tags": [
+        "数据库"
+      ],
+      "title": "计算特殊奖金"
+    },
+    "632889854": {
+      "difficulty": "Easy",
+      "dir": "3465-find-products-with-valid-serial-numbers",
+      "frontend_id": "3465",
+      "lang": "mysql",
+      "slug": "find-products-with-valid-serial-numbers",
+      "submission_id": "632889854",
+      "synced_at": "2026-11-13 03:35:06",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找具有有效序列号的产品"
+    },
+    "643634702": {
+      "difficulty": "Easy",
+      "dir": "1290-convert-binary-number-in-a-linked-list-to-integer",
+      "frontend_id": "1290",
+      "lang": "java",
+      "slug": "convert-binary-number-in-a-linked-list-to-integer",
+      "submission_id": "643634702",
+      "synced_at": "2026-11-13 03:35:04",
+      "tags": [
+        "链表",
+        "数学"
+      ],
+      "title": "二进制链表转整数"
+    },
+    "644570927": {
+      "difficulty": "Medium",
+      "dir": "2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points",
+      "frontend_id": "2058",
+      "lang": "java",
+      "slug": "find-the-minimum-and-maximum-number-of-nodes-between-critical-points",
+      "submission_id": "644570927",
+      "synced_at": "2026-11-13 03:35:01",
+      "tags": [
+        "链表"
+      ],
+      "title": "找出临界点之间的最小和最大距离"
+    },
+    "644586255": {
+      "difficulty": "Medium",
+      "dir": "2181-merge-nodes-in-between-zeros",
+      "frontend_id": "2181",
+      "lang": "java",
+      "slug": "merge-nodes-in-between-zeros",
+      "submission_id": "644586255",
+      "synced_at": "2026-11-13 03:34:59",
+      "tags": [
+        "链表",
+        "模拟"
+      ],
+      "title": "合并零之间的节点"
+    },
+    "644598291": {
+      "difficulty": "Medium",
+      "dir": "0086-partition-list",
+      "frontend_id": "86",
+      "lang": "java",
+      "slug": "partition-list",
+      "submission_id": "644598291",
+      "synced_at": "2026-11-13 03:34:57",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "分隔链表"
+    },
+    "644742394": {
+      "difficulty": "Medium",
+      "dir": "0817-linked-list-components",
+      "frontend_id": "817",
+      "lang": "java",
+      "slug": "linked-list-components",
+      "submission_id": "644742394",
+      "synced_at": "2026-11-13 03:34:54",
+      "tags": [
+        "数组",
+        "哈希表",
+        "链表"
+      ],
+      "title": "链表组件"
+    },
+    "644756619": {
+      "difficulty": "Easy",
+      "dir": "0203-remove-linked-list-elements",
+      "frontend_id": "203",
+      "lang": "java",
+      "slug": "remove-linked-list-elements",
+      "submission_id": "644756619",
+      "synced_at": "2026-11-13 03:34:51",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "移除链表元素"
+    },
+    "645027509": {
+      "difficulty": "Medium",
+      "dir": "3217-delete-nodes-from-linked-list-present-in-array",
+      "frontend_id": "3217",
+      "lang": "java",
+      "slug": "delete-nodes-from-linked-list-present-in-array",
+      "submission_id": "645027509",
+      "synced_at": "2026-11-13 03:34:48",
+      "tags": [
+        "数组",
+        "哈希表",
+        "链表"
+      ],
+      "title": "从链表中移除在数组中存在的节点"
+    },
+    "645038252": {
+      "difficulty": "Easy",
+      "dir": "0083-remove-duplicates-from-sorted-list",
+      "frontend_id": "83",
+      "lang": "java",
+      "slug": "remove-duplicates-from-sorted-list",
+      "submission_id": "645038252",
+      "synced_at": "2026-11-13 03:34:46",
+      "tags": [
+        "链表"
+      ],
+      "title": "删除排序链表中的重复元素"
+    },
+    "645052842": {
+      "difficulty": "Medium",
+      "dir": "0082-remove-duplicates-from-sorted-list-ii",
+      "frontend_id": "82",
+      "lang": "java",
+      "slug": "remove-duplicates-from-sorted-list-ii",
+      "submission_id": "645052842",
+      "synced_at": "2026-11-13 03:34:44",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "删除排序链表中的重复元素 II"
+    },
+    "645062238": {
+      "difficulty": "Medium",
+      "dir": "0237-delete-node-in-a-linked-list",
+      "frontend_id": "237",
+      "lang": "java",
+      "slug": "delete-node-in-a-linked-list",
+      "submission_id": "645062238",
+      "synced_at": "2026-11-13 03:34:41",
+      "tags": [
+        "链表"
+      ],
+      "title": "删除链表中的节点"
+    },
+    "645068117": {
+      "difficulty": "Medium",
+      "dir": "1669-merge-in-between-linked-lists",
+      "frontend_id": "1669",
+      "lang": "java",
+      "slug": "merge-in-between-linked-lists",
+      "submission_id": "645068117",
+      "synced_at": "2026-11-13 03:34:39",
+      "tags": [
+        "链表"
+      ],
+      "title": "合并两个链表"
+    },
+    "645113805": {
+      "difficulty": "Medium",
+      "dir": "2487-remove-nodes-from-linked-list",
+      "frontend_id": "2487",
+      "lang": "java",
+      "slug": "remove-nodes-from-linked-list",
+      "submission_id": "645113805",
+      "synced_at": "2026-11-13 03:34:36",
+      "tags": [
+        "栈",
+        "递归",
+        "链表",
+        "单调栈"
+      ],
+      "title": "从链表中移除节点"
+    },
+    "645122491": {
+      "difficulty": "Medium",
+      "dir": "2807-insert-greatest-common-divisors-in-linked-list",
+      "frontend_id": "2807",
+      "lang": "java",
+      "slug": "insert-greatest-common-divisors-in-linked-list",
+      "submission_id": "645122491",
+      "synced_at": "2026-11-13 03:34:34",
+      "tags": [
+        "链表",
+        "数学",
+        "数论"
+      ],
+      "title": "在链表中插入最大公约数"
+    },
+    "645358432": {
+      "difficulty": "Medium",
+      "dir": "0147-insertion-sort-list",
+      "frontend_id": "147",
+      "lang": "java",
+      "slug": "insertion-sort-list",
+      "submission_id": "645358432",
+      "synced_at": "2026-11-13 03:34:31",
+      "tags": [
+        "链表",
+        "排序"
+      ],
+      "title": "对链表进行插入排序"
+    },
+    "645507895": {
+      "difficulty": "Medium",
+      "dir": "LCR029-4ueAj6",
+      "frontend_id": "LCR 029",
+      "lang": "java",
+      "slug": "4ueAj6",
+      "submission_id": "645507895",
+      "synced_at": "2026-11-13 03:34:29",
+      "tags": [
+        "链表"
+      ],
+      "title": "循环有序列表的插入"
+    },
+    "645730558": {
+      "difficulty": "Medium",
+      "dir": "0024-swap-nodes-in-pairs",
+      "frontend_id": "24",
+      "lang": "java",
+      "slug": "swap-nodes-in-pairs",
+      "submission_id": "645730558",
+      "synced_at": "2026-11-13 03:34:27",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "两两交换链表中的节点"
+    },
+    "645764782": {
+      "difficulty": "Hard",
+      "dir": "0025-reverse-nodes-in-k-group",
+      "frontend_id": "25",
+      "lang": "java",
+      "slug": "reverse-nodes-in-k-group",
+      "submission_id": "645764782",
+      "synced_at": "2026-11-13 03:34:24",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "K 个一组翻转链表"
+    },
+    "645768132": {
+      "difficulty": "Easy",
+      "dir": "0206-reverse-linked-list",
+      "frontend_id": "206",
+      "lang": "java",
+      "slug": "reverse-linked-list",
+      "submission_id": "645768132",
+      "synced_at": "2026-11-13 03:34:22",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "反转链表"
+    },
+    "646470031": {
+      "difficulty": "Medium",
+      "dir": "2074-reverse-nodes-in-even-length-groups",
+      "frontend_id": "2074",
+      "lang": "java",
+      "slug": "reverse-nodes-in-even-length-groups",
+      "submission_id": "646470031",
+      "synced_at": "2026-11-13 03:34:19",
+      "tags": [
+        "链表"
+      ],
+      "title": "反转偶数长度组的节点"
+    },
+    "646488977": {
+      "difficulty": "Medium",
+      "dir": "0092-reverse-linked-list-ii",
+      "frontend_id": "92",
+      "lang": "java",
+      "slug": "reverse-linked-list-ii",
+      "submission_id": "646488977",
+      "synced_at": "2026-11-13 03:34:17",
+      "tags": [
+        "链表"
+      ],
+      "title": "反转链表 II"
+    },
+    "646500594": {
+      "difficulty": "Medium",
+      "dir": "1721-swapping-nodes-in-a-linked-list",
+      "frontend_id": "1721",
+      "lang": "java",
+      "slug": "swapping-nodes-in-a-linked-list",
+      "submission_id": "646500594",
+      "synced_at": "2026-11-13 03:34:15",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "交换链表中的节点"
+    },
+    "646518918": {
+      "difficulty": "Easy",
+      "dir": "0876-middle-of-the-linked-list",
+      "frontend_id": "876",
+      "lang": "java",
+      "slug": "middle-of-the-linked-list",
+      "submission_id": "646518918",
+      "synced_at": "2026-11-13 03:34:12",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "链表的中间结点"
+    },
+    "646521357": {
+      "difficulty": "Medium",
+      "dir": "2095-delete-the-middle-node-of-a-linked-list",
+      "frontend_id": "2095",
+      "lang": "java",
+      "slug": "delete-the-middle-node-of-a-linked-list",
+      "submission_id": "646521357",
+      "synced_at": "2026-11-13 03:34:10",
+      "tags": [
+        "链表",
+        "双指针"
+      ],
+      "title": "删除链表的中间节点"
+    },
+    "646527686": {
+      "difficulty": "Medium",
+      "dir": "2130-maximum-twin-sum-of-a-linked-list",
+      "frontend_id": "2130",
+      "lang": "java",
+      "slug": "maximum-twin-sum-of-a-linked-list",
+      "submission_id": "646527686",
+      "synced_at": "2026-11-13 03:34:07",
+      "tags": [
+        "栈",
+        "链表",
+        "双指针"
+      ],
+      "title": "链表最大孪生和"
+    },
+    "646533576": {
+      "difficulty": "Medium",
+      "dir": "0328-odd-even-linked-list",
+      "frontend_id": "328",
+      "lang": "java",
+      "slug": "odd-even-linked-list",
+      "submission_id": "646533576",
+      "synced_at": "2026-11-13 03:34:05",
+      "tags": [
+        "链表"
+      ],
+      "title": "奇偶链表"
+    },
     "646642375": {
       "difficulty": "Medium",
       "dir": "0445-add-two-numbers-ii",
@@ -807,5 +1594,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 03:27:50"
+  "updated_at": "2026-11-13 03:36:19"
 }
