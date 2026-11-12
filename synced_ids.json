@@ -1,0 +1,811 @@
+{
+  "items": {
+    "646642375": {
+      "difficulty": "Medium",
+      "dir": "0445-add-two-numbers-ii",
+      "frontend_id": "445",
+      "lang": "java",
+      "slug": "add-two-numbers-ii",
+      "submission_id": "646642375",
+      "synced_at": "2026-11-13 03:27:49",
+      "tags": [
+        "栈",
+        "链表",
+        "数学"
+      ],
+      "title": "两数相加 II"
+    },
+    "646653204": {
+      "difficulty": "Medium",
+      "dir": "2816-double-a-number-represented-as-a-linked-list",
+      "frontend_id": "2816",
+      "lang": "java",
+      "slug": "double-a-number-represented-as-a-linked-list",
+      "submission_id": "646653204",
+      "synced_at": "2026-11-13 03:27:48",
+      "tags": [
+        "栈",
+        "链表",
+        "数学"
+      ],
+      "title": "翻倍以链表形式表示的数字"
+    },
+    "646727311": {
+      "difficulty": "Medium",
+      "dir": "1019-next-greater-node-in-linked-list",
+      "frontend_id": "1019",
+      "lang": "java",
+      "slug": "next-greater-node-in-linked-list",
+      "submission_id": "646727311",
+      "synced_at": "2026-11-13 03:27:47",
+      "tags": [
+        "栈",
+        "数组",
+        "链表",
+        "单调栈"
+      ],
+      "title": "链表中的下一个更大节点"
+    },
+    "647030976": {
+      "difficulty": "Easy",
+      "dir": "0112-path-sum",
+      "frontend_id": "112",
+      "lang": "java",
+      "slug": "path-sum",
+      "submission_id": "647030976",
+      "synced_at": "2026-11-13 03:27:46",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "路径总和"
+    },
+    "647101462": {
+      "difficulty": "Medium",
+      "dir": "0199-binary-tree-right-side-view",
+      "frontend_id": "199",
+      "lang": "java",
+      "slug": "binary-tree-right-side-view",
+      "submission_id": "647101462",
+      "synced_at": "2026-11-13 03:27:45",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树的右视图"
+    },
+    "647164384": {
+      "difficulty": "Medium",
+      "dir": "0129-sum-root-to-leaf-numbers",
+      "frontend_id": "129",
+      "lang": "java",
+      "slug": "sum-root-to-leaf-numbers",
+      "submission_id": "647164384",
+      "synced_at": "2026-11-13 03:27:44",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "求根节点到叶节点数字之和"
+    },
+    "647165977": {
+      "difficulty": "Medium",
+      "dir": "1448-count-good-nodes-in-binary-tree",
+      "frontend_id": "1448",
+      "lang": "java",
+      "slug": "count-good-nodes-in-binary-tree",
+      "submission_id": "647165977",
+      "synced_at": "2026-11-13 03:27:44",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "统计二叉树中好节点的数目"
+    },
+    "648117414": {
+      "difficulty": "Medium",
+      "dir": "1457-pseudo-palindromic-paths-in-a-binary-tree",
+      "frontend_id": "1457",
+      "lang": "java",
+      "slug": "pseudo-palindromic-paths-in-a-binary-tree",
+      "submission_id": "648117414",
+      "synced_at": "2026-11-13 03:27:43",
+      "tags": [
+        "位运算",
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "二叉树中的伪回文路径"
+    },
+    "757658122": {
+      "difficulty": "Easy",
+      "dir": "0197-rising-temperature",
+      "frontend_id": "197",
+      "lang": "mysql",
+      "slug": "rising-temperature",
+      "submission_id": "757658122",
+      "synced_at": "2026-11-13 03:27:42",
+      "tags": [
+        "数据库"
+      ],
+      "title": "上升的温度"
+    },
+    "757660017": {
+      "difficulty": "Easy",
+      "dir": "0596-classes-with-at-least-5-students",
+      "frontend_id": "596",
+      "lang": "mysql",
+      "slug": "classes-with-at-least-5-students",
+      "submission_id": "757660017",
+      "synced_at": "2026-11-13 03:27:41",
+      "tags": [
+        "数据库"
+      ],
+      "title": "至少 5 名学生的课"
+    },
+    "757661954": {
+      "difficulty": "Easy",
+      "dir": "0619-biggest-single-number",
+      "frontend_id": "619",
+      "lang": "mysql",
+      "slug": "biggest-single-number",
+      "submission_id": "757661954",
+      "synced_at": "2026-11-13 03:27:40",
+      "tags": [
+        "数据库"
+      ],
+      "title": "只出现一次的最大数字"
+    },
+    "757672056": {
+      "difficulty": "Easy",
+      "dir": "1084-sales-analysis-iii",
+      "frontend_id": "1084",
+      "lang": "mysql",
+      "slug": "sales-analysis-iii",
+      "submission_id": "757672056",
+      "synced_at": "2026-11-13 03:27:39",
+      "tags": [
+        "数据库"
+      ],
+      "title": "销售分析 III"
+    },
+    "757677321": {
+      "difficulty": "Easy",
+      "dir": "1141-user-activity-for-the-past-30-days-i",
+      "frontend_id": "1141",
+      "lang": "mysql",
+      "slug": "user-activity-for-the-past-30-days-i",
+      "submission_id": "757677321",
+      "synced_at": "2026-11-13 03:27:39",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查询近 30 天活跃用户数 I"
+    },
+    "757686858": {
+      "difficulty": "Easy",
+      "dir": "1211-queries-quality-and-percentage",
+      "frontend_id": "1211",
+      "lang": "mysql",
+      "slug": "queries-quality-and-percentage",
+      "submission_id": "757686858",
+      "synced_at": "2026-11-13 03:27:38",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查询结果的质量和占比"
+    },
+    "757768662": {
+      "difficulty": "Easy",
+      "dir": "1251-average-selling-price",
+      "frontend_id": "1251",
+      "lang": "mysql",
+      "slug": "average-selling-price",
+      "submission_id": "757768662",
+      "synced_at": "2026-11-13 03:27:37",
+      "tags": [
+        "数据库"
+      ],
+      "title": "平均售价"
+    },
+    "757781305": {
+      "difficulty": "Easy",
+      "dir": "1280-students-and-examinations",
+      "frontend_id": "1280",
+      "lang": "mysql",
+      "slug": "students-and-examinations",
+      "submission_id": "757781305",
+      "synced_at": "2026-11-13 03:27:36",
+      "tags": [
+        "数据库"
+      ],
+      "title": "学生们参加各科测试的次数"
+    },
+    "757790419": {
+      "difficulty": "Easy",
+      "dir": "1407-top-travellers",
+      "frontend_id": "1407",
+      "lang": "mysql",
+      "slug": "top-travellers",
+      "submission_id": "757790419",
+      "synced_at": "2026-11-13 03:27:35",
+      "tags": [
+        "数据库"
+      ],
+      "title": "排名靠前的旅行者"
+    },
+    "757797952": {
+      "difficulty": "Easy",
+      "dir": "1517-find-users-with-valid-e-mails",
+      "frontend_id": "1517",
+      "lang": "mysql",
+      "slug": "find-users-with-valid-e-mails",
+      "submission_id": "757797952",
+      "synced_at": "2026-11-13 03:27:34",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找拥有有效邮箱的用户"
+    },
+    "757800403": {
+      "difficulty": "Easy",
+      "dir": "1527-patients-with-a-condition",
+      "frontend_id": "1527",
+      "lang": "mysql",
+      "slug": "patients-with-a-condition",
+      "submission_id": "757800403",
+      "synced_at": "2026-11-13 03:27:33",
+      "tags": [
+        "数据库"
+      ],
+      "title": "患某种疾病的患者"
+    },
+    "757803891": {
+      "difficulty": "Easy",
+      "dir": "1633-percentage-of-users-attended-a-contest",
+      "frontend_id": "1633",
+      "lang": "mysql",
+      "slug": "percentage-of-users-attended-a-contest",
+      "submission_id": "757803891",
+      "synced_at": "2026-11-13 03:27:32",
+      "tags": [
+        "数据库"
+      ],
+      "title": "各赛事的用户注册率"
+    },
+    "757805355": {
+      "difficulty": "Easy",
+      "dir": "1729-find-followers-count",
+      "frontend_id": "1729",
+      "lang": "mysql",
+      "slug": "find-followers-count",
+      "submission_id": "757805355",
+      "synced_at": "2026-11-13 03:27:31",
+      "tags": [
+        "数据库"
+      ],
+      "title": "求关注者的数量"
+    },
+    "757806916": {
+      "difficulty": "Easy",
+      "dir": "1731-the-number-of-employees-which-report-to-each-employee",
+      "frontend_id": "1731",
+      "lang": "mysql",
+      "slug": "the-number-of-employees-which-report-to-each-employee",
+      "submission_id": "757806916",
+      "synced_at": "2026-11-13 03:27:31",
+      "tags": [
+        "数据库"
+      ],
+      "title": "每位经理的下属员工数量"
+    },
+    "757829927": {
+      "difficulty": "Easy",
+      "dir": "3570-find-books-with-no-available-copies",
+      "frontend_id": "3570",
+      "lang": "mysql",
+      "slug": "find-books-with-no-available-copies",
+      "submission_id": "757829927",
+      "synced_at": "2026-11-13 03:27:30",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找无可用副本的书籍"
+    },
+    "757833813": {
+      "difficulty": "Easy",
+      "dir": "3793-find-users-with-high-token-usage",
+      "frontend_id": "3793",
+      "lang": "mysql",
+      "slug": "find-users-with-high-token-usage",
+      "submission_id": "757833813",
+      "synced_at": "2026-11-13 03:27:29",
+      "tags": [],
+      "title": "查找高 tokens 使用量的用户"
+    },
+    "757837505": {
+      "difficulty": "Easy",
+      "dir": "0175-combine-two-tables",
+      "frontend_id": "175",
+      "lang": "mysql",
+      "slug": "combine-two-tables",
+      "submission_id": "757837505",
+      "synced_at": "2026-11-13 03:27:28",
+      "tags": [
+        "数据库"
+      ],
+      "title": "组合两个表"
+    },
+    "757838430": {
+      "difficulty": "Easy",
+      "dir": "1978-employees-whose-manager-left-the-company",
+      "frontend_id": "1978",
+      "lang": "mysql",
+      "slug": "employees-whose-manager-left-the-company",
+      "submission_id": "757838430",
+      "synced_at": "2026-11-13 03:27:27",
+      "tags": [
+        "数据库"
+      ],
+      "title": "上级经理已离职的公司员工"
+    },
+    "757842144": {
+      "difficulty": "Medium",
+      "dir": "0176-second-highest-salary",
+      "frontend_id": "176",
+      "lang": "mysql",
+      "slug": "second-highest-salary",
+      "submission_id": "757842144",
+      "synced_at": "2026-11-13 03:27:26",
+      "tags": [
+        "数据库"
+      ],
+      "title": "第二高的薪水"
+    },
+    "757848333": {
+      "difficulty": "Medium",
+      "dir": "0180-consecutive-numbers",
+      "frontend_id": "180",
+      "lang": "mysql",
+      "slug": "consecutive-numbers",
+      "submission_id": "757848333",
+      "synced_at": "2026-11-13 03:27:25",
+      "tags": [
+        "数据库"
+      ],
+      "title": "连续出现的数字"
+    },
+    "757849697": {
+      "difficulty": "Medium",
+      "dir": "0177-nth-highest-salary",
+      "frontend_id": "177",
+      "lang": "mysql",
+      "slug": "nth-highest-salary",
+      "submission_id": "757849697",
+      "synced_at": "2026-11-13 03:27:24",
+      "tags": [
+        "数据库"
+      ],
+      "title": "第N高的薪水"
+    },
+    "757853612": {
+      "difficulty": "Medium",
+      "dir": "0184-department-highest-salary",
+      "frontend_id": "184",
+      "lang": "mysql",
+      "slug": "department-highest-salary",
+      "submission_id": "757853612",
+      "synced_at": "2026-11-13 03:27:23",
+      "tags": [
+        "数据库"
+      ],
+      "title": "部门工资最高的员工"
+    },
+    "757879947": {
+      "difficulty": "Medium",
+      "dir": "0550-game-play-analysis-iv",
+      "frontend_id": "550",
+      "lang": "mysql",
+      "slug": "game-play-analysis-iv",
+      "submission_id": "757879947",
+      "synced_at": "2026-11-13 03:27:23",
+      "tags": [
+        "数据库"
+      ],
+      "title": "游戏玩法分析 IV"
+    },
+    "757881843": {
+      "difficulty": "Medium",
+      "dir": "0570-managers-with-at-least-5-direct-reports",
+      "frontend_id": "570",
+      "lang": "mysql",
+      "slug": "managers-with-at-least-5-direct-reports",
+      "submission_id": "757881843",
+      "synced_at": "2026-11-13 03:27:22",
+      "tags": [
+        "数据库"
+      ],
+      "title": "至少有5名直接下属的经理"
+    },
+    "757888719": {
+      "difficulty": "Medium",
+      "dir": "0585-investments-in-2016",
+      "frontend_id": "585",
+      "lang": "mysql",
+      "slug": "investments-in-2016",
+      "submission_id": "757888719",
+      "synced_at": "2026-11-13 03:27:21",
+      "tags": [
+        "数据库"
+      ],
+      "title": "2016年的投资"
+    },
+    "757895113": {
+      "difficulty": "Medium",
+      "dir": "1045-customers-who-bought-all-products",
+      "frontend_id": "1045",
+      "lang": "mysql",
+      "slug": "customers-who-bought-all-products",
+      "submission_id": "757895113",
+      "synced_at": "2026-11-13 03:27:20",
+      "tags": [
+        "数据库"
+      ],
+      "title": "买下所有产品的客户"
+    },
+    "757900756": {
+      "difficulty": "Medium",
+      "dir": "1070-product-sales-analysis-iii",
+      "frontend_id": "1070",
+      "lang": "mysql",
+      "slug": "product-sales-analysis-iii",
+      "submission_id": "757900756",
+      "synced_at": "2026-11-13 03:27:19",
+      "tags": [
+        "数据库"
+      ],
+      "title": "产品销售分析 III"
+    },
+    "757908169": {
+      "difficulty": "Medium",
+      "dir": "1158-market-analysis-i",
+      "frontend_id": "1158",
+      "lang": "mysql",
+      "slug": "market-analysis-i",
+      "submission_id": "757908169",
+      "synced_at": "2026-11-13 03:27:18",
+      "tags": [
+        "数据库"
+      ],
+      "title": "市场分析 I"
+    },
+    "758045217": {
+      "difficulty": "Medium",
+      "dir": "1164-product-price-at-a-given-date",
+      "frontend_id": "1164",
+      "lang": "mysql",
+      "slug": "product-price-at-a-given-date",
+      "submission_id": "758045217",
+      "synced_at": "2026-11-13 03:27:17",
+      "tags": [
+        "数据库"
+      ],
+      "title": "指定日期的产品价格"
+    },
+    "758049431": {
+      "difficulty": "Medium",
+      "dir": "1174-immediate-food-delivery-ii",
+      "frontend_id": "1174",
+      "lang": "mysql",
+      "slug": "immediate-food-delivery-ii",
+      "submission_id": "758049431",
+      "synced_at": "2026-11-13 03:27:16",
+      "tags": [
+        "数据库"
+      ],
+      "title": "即时食物配送 II"
+    },
+    "758063675": {
+      "difficulty": "Medium",
+      "dir": "1321-restaurant-growth",
+      "frontend_id": "1321",
+      "lang": "mysql",
+      "slug": "restaurant-growth",
+      "submission_id": "758063675",
+      "synced_at": "2026-11-13 03:27:16",
+      "tags": [
+        "数据库"
+      ],
+      "title": "餐馆营业额变化增长"
+    },
+    "758190927": {
+      "difficulty": "Medium",
+      "dir": "1341-movie-rating",
+      "frontend_id": "1341",
+      "lang": "mysql",
+      "slug": "movie-rating",
+      "submission_id": "758190927",
+      "synced_at": "2026-11-13 03:27:15",
+      "tags": [
+        "数据库"
+      ],
+      "title": "电影评分"
+    },
+    "758205459": {
+      "difficulty": "Medium",
+      "dir": "1934-confirmation-rate",
+      "frontend_id": "1934",
+      "lang": "mysql",
+      "slug": "confirmation-rate",
+      "submission_id": "758205459",
+      "synced_at": "2026-11-13 03:27:14",
+      "tags": [
+        "数据库"
+      ],
+      "title": "确认率"
+    },
+    "758230515": {
+      "difficulty": "Medium",
+      "dir": "3421-find-students-who-improved",
+      "frontend_id": "3421",
+      "lang": "mysql",
+      "slug": "find-students-who-improved",
+      "submission_id": "758230515",
+      "synced_at": "2026-11-13 03:27:13",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找进步的学生"
+    },
+    "758235400": {
+      "difficulty": "Medium",
+      "dir": "3475-dna-pattern-recognition",
+      "frontend_id": "3475",
+      "lang": "mysql",
+      "slug": "dna-pattern-recognition",
+      "submission_id": "758235400",
+      "synced_at": "2026-11-13 03:27:12",
+      "tags": [
+        "数据库"
+      ],
+      "title": "DNA 模式识别"
+    },
+    "758353303": {
+      "difficulty": "Medium",
+      "dir": "3497-analyze-subscription-conversion",
+      "frontend_id": "3497",
+      "lang": "mysql",
+      "slug": "analyze-subscription-conversion",
+      "submission_id": "758353303",
+      "synced_at": "2026-11-13 03:27:11",
+      "tags": [
+        "数据库"
+      ],
+      "title": "分析订阅转化"
+    },
+    "758375423": {
+      "difficulty": "Medium",
+      "dir": "3564-seasonal-sales-analysis",
+      "frontend_id": "3564",
+      "lang": "mysql",
+      "slug": "seasonal-sales-analysis",
+      "submission_id": "758375423",
+      "synced_at": "2026-11-13 03:27:10",
+      "tags": [
+        "数据库"
+      ],
+      "title": "季节性销售分析"
+    },
+    "758426730": {
+      "difficulty": "Medium",
+      "dir": "3580-find-consistently-improving-employees",
+      "frontend_id": "3580",
+      "lang": "mysql",
+      "slug": "find-consistently-improving-employees",
+      "submission_id": "758426730",
+      "synced_at": "2026-11-13 03:27:09",
+      "tags": [
+        "数据库"
+      ],
+      "title": "寻找持续进步的员工"
+    },
+    "758829072": {
+      "difficulty": "Medium",
+      "dir": "3586-find-covid-recovery-patients",
+      "frontend_id": "3586",
+      "lang": "mysql",
+      "slug": "find-covid-recovery-patients",
+      "submission_id": "758829072",
+      "synced_at": "2026-11-13 03:27:08",
+      "tags": [
+        "数据库"
+      ],
+      "title": "寻找 COVID 康复患者"
+    },
+    "758831975": {
+      "difficulty": "Medium",
+      "dir": "3601-find-drivers-with-improved-fuel-efficiency",
+      "frontend_id": "3601",
+      "lang": "mysql",
+      "slug": "find-drivers-with-improved-fuel-efficiency",
+      "submission_id": "758831975",
+      "synced_at": "2026-11-13 03:27:07",
+      "tags": [
+        "数据库"
+      ],
+      "title": "寻找燃油效率提升的驾驶员"
+    },
+    "758972061": {
+      "difficulty": "Medium",
+      "dir": "3611-find-overbooked-employees",
+      "frontend_id": "3611",
+      "lang": "mysql",
+      "slug": "find-overbooked-employees",
+      "submission_id": "758972061",
+      "synced_at": "2026-11-13 03:27:06",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找超预订员工"
+    },
+    "759081802": {
+      "difficulty": "Hard",
+      "dir": "0185-department-top-three-salaries",
+      "frontend_id": "185",
+      "lang": "mysql",
+      "slug": "department-top-three-salaries",
+      "submission_id": "759081802",
+      "synced_at": "2026-11-13 03:27:05",
+      "tags": [
+        "数据库"
+      ],
+      "title": "部门工资前三高的所有员工"
+    },
+    "759088162": {
+      "difficulty": "Hard",
+      "dir": "0262-trips-and-users",
+      "frontend_id": "262",
+      "lang": "mysql",
+      "slug": "trips-and-users",
+      "submission_id": "759088162",
+      "synced_at": "2026-11-13 03:27:04",
+      "tags": [
+        "数据库"
+      ],
+      "title": "行程和用户"
+    },
+    "759093108": {
+      "difficulty": "Hard",
+      "dir": "0601-human-traffic-of-stadium",
+      "frontend_id": "601",
+      "lang": "mysql",
+      "slug": "human-traffic-of-stadium",
+      "submission_id": "759093108",
+      "synced_at": "2026-11-13 03:27:04",
+      "tags": [
+        "数据库"
+      ],
+      "title": "体育馆的人流量"
+    },
+    "759120927": {
+      "difficulty": "Hard",
+      "dir": "3374-first-letter-capitalization-ii",
+      "frontend_id": "3374",
+      "lang": "mysql",
+      "slug": "first-letter-capitalization-ii",
+      "submission_id": "759120927",
+      "synced_at": "2026-11-13 03:27:03",
+      "tags": [
+        "数据库"
+      ],
+      "title": "首字母大写 II"
+    },
+    "759134598": {
+      "difficulty": "Hard",
+      "dir": "3554-find-category-recommendation-pairs",
+      "frontend_id": "3554",
+      "lang": "mysql",
+      "slug": "find-category-recommendation-pairs",
+      "submission_id": "759134598",
+      "synced_at": "2026-11-13 03:27:02",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找类别推荐对"
+    },
+    "759135590": {
+      "difficulty": "Medium",
+      "dir": "3521-find-product-recommendation-pairs",
+      "frontend_id": "3521",
+      "lang": "mysql",
+      "slug": "find-product-recommendation-pairs",
+      "submission_id": "759135590",
+      "synced_at": "2026-11-13 03:27:01",
+      "tags": [
+        "数据库"
+      ],
+      "title": "查找推荐产品对"
+    },
+    "759361555": {
+      "difficulty": "Easy",
+      "dir": "0160-intersection-of-two-linked-lists",
+      "frontend_id": "160",
+      "lang": "java",
+      "slug": "intersection-of-two-linked-lists",
+      "submission_id": "759361555",
+      "synced_at": "2026-11-13 03:27:00",
+      "tags": [
+        "哈希表",
+        "链表",
+        "双指针"
+      ],
+      "title": "相交链表"
+    },
+    "759719612": {
+      "difficulty": "Medium",
+      "dir": "0178-rank-scores",
+      "frontend_id": "178",
+      "lang": "mysql",
+      "slug": "rank-scores",
+      "submission_id": "759719612",
+      "synced_at": "2026-11-13 03:26:59",
+      "tags": [
+        "数据库"
+      ],
+      "title": "分数排名"
+    },
+    "759841681": {
+      "difficulty": "Medium",
+      "dir": "0602-friend-requests-ii-who-has-the-most-friends",
+      "frontend_id": "602",
+      "lang": "mysql",
+      "slug": "friend-requests-ii-who-has-the-most-friends",
+      "submission_id": "759841681",
+      "synced_at": "2026-11-13 03:26:58",
+      "tags": [
+        "数据库"
+      ],
+      "title": "好友申请 II ：谁有最多的好友"
+    },
+    "759846836": {
+      "difficulty": "Easy",
+      "dir": "0234-palindrome-linked-list",
+      "frontend_id": "234",
+      "lang": "java",
+      "slug": "palindrome-linked-list",
+      "submission_id": "759846836",
+      "synced_at": "2026-11-13 03:26:58",
+      "tags": [
+        "栈",
+        "递归",
+        "链表",
+        "双指针"
+      ],
+      "title": "回文链表"
+    },
+    "759855891": {
+      "difficulty": "Easy",
+      "dir": "0001-two-sum",
+      "frontend_id": "1",
+      "lang": "java",
+      "slug": "two-sum",
+      "submission_id": "759855891",
+      "synced_at": "2026-11-13 03:26:57",
+      "tags": [
+        "数组",
+        "哈希表"
+      ],
+      "title": "两数之和"
+    }
+  },
+  "updated_at": "2026-11-13 03:27:50"
+}
