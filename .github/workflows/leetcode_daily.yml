@@ -1,1 +1,42 @@
+name: LeetCode Daily Submit
 
+on:
+  schedule:
+    # UTC 12:00 对应北京时间 20:00，每天执行一次
+    - cron: "0 12 * * *"
+  # 允许在 Actions 页面手动点击运行，便于测试
+  workflow_dispatch:
+
+jobs:
+  submit:
+    name: Check and Submit
+    runs-on: ubuntu-latest
+
+    steps:
+      # 拉取仓库代码，工作流需要用到仓库根目录的 leetcode_daily.py
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 安装 Python 3.12 运行环境
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 安装脚本依赖的第三方库
+      - name: Install dependencies
+        run: pip install requests
+
+      # 运行自动提交脚本，所有凭据通过 Secrets 注入为同名环境变量
+      - name: Run LeetCode daily submit
+        env:
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRFTOKEN: ${{ secrets.LEETCODE_CSRFTOKEN }}
+          LEETCODE_USERNAME: ${{ secrets.LEETCODE_USERNAME }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        # 脚本内部自行判断“今日是否已提交”，已提交则直接 0 退出
+        run: python leetcode_daily.py
