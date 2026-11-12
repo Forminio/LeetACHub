@@ -1,5 +1,323 @@
 {
   "items": {
+    "425445557": {
+      "difficulty": "Medium",
+      "dir": "LCR185-nge-tou-zi-de-dian-shu-lcof",
+      "frontend_id": "LCR 185",
+      "lang": "java",
+      "slug": "nge-tou-zi-de-dian-shu-lcof",
+      "submission_id": "425445557",
+      "synced_at": "2026-11-13 05:16:02",
+      "tags": [
+        "数学",
+        "动态规划",
+        "概率与统计"
+      ],
+      "title": "统计结果概率"
+    },
+    "425788086": {
+      "difficulty": "Medium",
+      "dir": "LCR129-ju-zhen-zhong-de-lu-jing-lcof",
+      "frontend_id": "LCR 129",
+      "lang": "java",
+      "slug": "ju-zhen-zhong-de-lu-jing-lcof",
+      "submission_id": "425788086",
+      "synced_at": "2026-11-13 05:16:00",
+      "tags": [
+        "数组",
+        "字符串",
+        "回溯",
+        "矩阵"
+      ],
+      "title": "字母迷宫"
+    },
+    "426440604": {
+      "difficulty": "Easy",
+      "dir": "LCR145-dui-cheng-de-er-cha-shu-lcof",
+      "frontend_id": "LCR 145",
+      "lang": "java",
+      "slug": "dui-cheng-de-er-cha-shu-lcof",
+      "submission_id": "426440604",
+      "synced_at": "2026-11-13 05:15:57",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "判断对称二叉树"
+    },
+    "426751470": {
+      "difficulty": "Medium",
+      "dir": "0079-word-search",
+      "frontend_id": "79",
+      "lang": "java",
+      "slug": "word-search",
+      "submission_id": "426751470",
+      "synced_at": "2026-11-13 05:15:55",
+      "tags": [
+        "深度优先搜索",
+        "数组",
+        "字符串",
+        "回溯",
+        "矩阵"
+      ],
+      "title": "单词搜索"
+    },
+    "426969458": {
+      "difficulty": "Medium",
+      "dir": "LCR130-ji-qi-ren-de-yun-dong-fan-wei-lcof",
+      "frontend_id": "LCR 130",
+      "lang": "java",
+      "slug": "ji-qi-ren-de-yun-dong-fan-wei-lcof",
+      "submission_id": "426969458",
+      "synced_at": "2026-11-13 05:15:53",
+      "tags": [
+        "深度优先搜索",
+        "广度优先搜索",
+        "动态规划"
+      ],
+      "title": "衣橱整理"
+    },
+    "426981860": {
+      "difficulty": "Medium",
+      "dir": "LCR143-shu-de-zi-jie-gou-lcof",
+      "frontend_id": "LCR 143",
+      "lang": "java",
+      "slug": "shu-de-zi-jie-gou-lcof",
+      "submission_id": "426981860",
+      "synced_at": "2026-11-13 05:15:50",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "二叉树"
+      ],
+      "title": "子结构判断"
+    },
+    "426984256": {
+      "difficulty": "Easy",
+      "dir": "0226-invert-binary-tree",
+      "frontend_id": "226",
+      "lang": "java",
+      "slug": "invert-binary-tree",
+      "submission_id": "426984256",
+      "synced_at": "2026-11-13 05:15:48",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "翻转二叉树"
+    },
+    "427539538": {
+      "difficulty": "Easy",
+      "dir": "0101-symmetric-tree",
+      "frontend_id": "101",
+      "lang": "java",
+      "slug": "symmetric-tree",
+      "submission_id": "427539538",
+      "synced_at": "2026-11-13 05:15:45",
+      "tags": [
+        "树",
+        "深度优先搜索",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "对称二叉树"
+    },
+    "427555682": {
+      "difficulty": "Medium",
+      "dir": "LCR149-cong-shang-dao-xia-da-yin-er-cha-shu-lcof",
+      "frontend_id": "LCR 149",
+      "lang": "java",
+      "slug": "cong-shang-dao-xia-da-yin-er-cha-shu-lcof",
+      "submission_id": "427555682",
+      "synced_at": "2026-11-13 05:15:43",
+      "tags": [
+        "树",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "彩灯装饰记录 I"
+    },
+    "427567017": {
+      "difficulty": "Easy",
+      "dir": "LCR126-fei-bo-na-qi-shu-lie-lcof",
+      "frontend_id": "LCR 126",
+      "lang": "java",
+      "slug": "fei-bo-na-qi-shu-lie-lcof",
+      "submission_id": "427567017",
+      "synced_at": "2026-11-13 05:15:40",
+      "tags": [
+        "记忆化",
+        "数学",
+        "动态规划"
+      ],
+      "title": "斐波那契数"
+    },
+    "427571421": {
+      "difficulty": "Easy",
+      "dir": "LCR127-qing-wa-tiao-tai-jie-wen-ti-lcof",
+      "frontend_id": "LCR 127",
+      "lang": "java",
+      "slug": "qing-wa-tiao-tai-jie-wen-ti-lcof",
+      "submission_id": "427571421",
+      "synced_at": "2026-11-13 05:15:38",
+      "tags": [
+        "记忆化",
+        "数学",
+        "动态规划"
+      ],
+      "title": "跳跃训练"
+    },
+    "427592098": {
+      "difficulty": "Easy",
+      "dir": "LCR161-lian-xu-zi-shu-zu-de-zui-da-he-lcof",
+      "frontend_id": "LCR 161",
+      "lang": "java",
+      "slug": "lian-xu-zi-shu-zu-de-zui-da-he-lcof",
+      "submission_id": "427592098",
+      "synced_at": "2026-11-13 05:15:35",
+      "tags": [
+        "数组",
+        "分治",
+        "动态规划"
+      ],
+      "title": "连续天数的最高销售额"
+    },
+    "427592990": {
+      "difficulty": "Medium",
+      "dir": "0053-maximum-subarray",
+      "frontend_id": "53",
+      "lang": "java",
+      "slug": "maximum-subarray",
+      "submission_id": "427592990",
+      "synced_at": "2026-11-13 05:15:33",
+      "tags": [
+        "数组",
+        "分治",
+        "动态规划"
+      ],
+      "title": "最大子数组和"
+    },
+    "427807990": {
+      "difficulty": "Medium",
+      "dir": "LCR165-ba-shu-zi-fan-yi-cheng-zi-fu-chuan-lcof",
+      "frontend_id": "LCR 165",
+      "lang": "java",
+      "slug": "ba-shu-zi-fan-yi-cheng-zi-fu-chuan-lcof",
+      "submission_id": "427807990",
+      "synced_at": "2026-11-13 05:15:31",
+      "tags": [
+        "字符串",
+        "动态规划"
+      ],
+      "title": "解密数字"
+    },
+    "427873759": {
+      "difficulty": "Medium",
+      "dir": "LCR166-li-wu-de-zui-da-jie-zhi-lcof",
+      "frontend_id": "LCR 166",
+      "lang": "java",
+      "slug": "li-wu-de-zui-da-jie-zhi-lcof",
+      "submission_id": "427873759",
+      "synced_at": "2026-11-13 05:15:28",
+      "tags": [
+        "数组",
+        "动态规划",
+        "矩阵"
+      ],
+      "title": "珠宝的最高价值"
+    },
+    "427903293": {
+      "difficulty": "Medium",
+      "dir": "LCR167-zui-chang-bu-han-zhong-fu-zi-fu-de-zi-zi-fu-chuan-lcof",
+      "frontend_id": "LCR 167",
+      "lang": "java",
+      "slug": "zui-chang-bu-han-zhong-fu-zi-fu-de-zi-zi-fu-chuan-lcof",
+      "submission_id": "427903293",
+      "synced_at": "2026-11-13 05:15:26",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "滑动窗口"
+      ],
+      "title": "招式拆解 I"
+    },
+    "427906993": {
+      "difficulty": "Medium",
+      "dir": "0003-longest-substring-without-repeating-characters",
+      "frontend_id": "3",
+      "lang": "java",
+      "slug": "longest-substring-without-repeating-characters",
+      "submission_id": "427906993",
+      "synced_at": "2026-11-13 05:15:24",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "滑动窗口"
+      ],
+      "title": "无重复字符的最长子串"
+    },
+    "428130295": {
+      "difficulty": "Medium",
+      "dir": "LCR188-gu-piao-de-zui-da-li-run-lcof",
+      "frontend_id": "LCR 188",
+      "lang": "java",
+      "slug": "gu-piao-de-zui-da-li-run-lcof",
+      "submission_id": "428130295",
+      "synced_at": "2026-11-13 05:15:21",
+      "tags": [
+        "数组",
+        "动态规划"
+      ],
+      "title": "买卖芯片的最佳时机"
+    },
+    "428130660": {
+      "difficulty": "Easy",
+      "dir": "0121-best-time-to-buy-and-sell-stock",
+      "frontend_id": "121",
+      "lang": "java",
+      "slug": "best-time-to-buy-and-sell-stock",
+      "submission_id": "428130660",
+      "synced_at": "2026-11-13 05:15:19",
+      "tags": [
+        "数组",
+        "动态规划"
+      ],
+      "title": "买卖股票的最佳时机"
+    },
+    "428138431": {
+      "difficulty": "Easy",
+      "dir": "LCR150-cong-shang-dao-xia-da-yin-er-cha-shu-ii-lcof",
+      "frontend_id": "LCR 150",
+      "lang": "java",
+      "slug": "cong-shang-dao-xia-da-yin-er-cha-shu-ii-lcof",
+      "submission_id": "428138431",
+      "synced_at": "2026-11-13 05:15:16",
+      "tags": [
+        "树",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "彩灯装饰记录 II"
+    },
+    "428175368": {
+      "difficulty": "Medium",
+      "dir": "LCR151-cong-shang-dao-xia-da-yin-er-cha-shu-iii-lcof",
+      "frontend_id": "LCR 151",
+      "lang": "java",
+      "slug": "cong-shang-dao-xia-da-yin-er-cha-shu-iii-lcof",
+      "submission_id": "428175368",
+      "synced_at": "2026-11-13 05:15:14",
+      "tags": [
+        "树",
+        "广度优先搜索",
+        "二叉树"
+      ],
+      "title": "彩灯装饰记录 III"
+    },
     "428415573": {
       "difficulty": "Medium",
       "dir": "LCR153-er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof",
@@ -4315,5 +4633,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 04:15:46"
+  "updated_at": "2026-11-13 05:16:04"
 }

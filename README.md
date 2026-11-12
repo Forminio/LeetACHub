@@ -24,12 +24,12 @@
 
 | 项目 | 数量 / 位置 |
 | --- | --- |
-| LeetCode 已同步题目数 | 296 |
-| 简单 | 163 |
-| 中等 | 124 |
+| LeetCode 已同步题目数 | 317 |
+| 简单 | 171 |
+| 中等 | 137 |
 | 困难 | 9 |
 | 数据文件 | [synced_ids.json](synced_ids.json) |
 | 按题号索引 | [docs/problems-index.md](docs/problems-index.md) |
 | 代码目录 | [solutions/](solutions/) |
-| 最近更新 | 2026-11-13 04:15 |
+| 最近更新 | 2026-11-13 05:16 |
 <!-- LEETCODE_TOPICS_END -->
