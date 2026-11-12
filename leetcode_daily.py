@@ -60,12 +60,10 @@ REQUIRED_ENV = [
 ]
 
 # 预设代码：Two Sum 的 Java 哈希表解法，稳定通过
-PRESET_CODE = '''import java.util.HashMap;
-import java.util.Map;
+PRESET_CODE = '''
 
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        // 值 -> 下标
         Map<Integer, Integer> seen = new HashMap<>();
         for (int i = 0; i < nums.length; i++) {
             int complement = target - nums[i];
