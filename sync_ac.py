@@ -20,7 +20,7 @@ RETRY_TIMES = 3
 RETRY_DELAY = 1.0
 
 PAGE_SIZE = 20            # 提交记录每页条数
-MAX_PAGES = 30            # 最多翻 30 页（约 600 条提交）
+MAX_PAGES = 300            # 最多翻 300 页（约 6000 条提交）
 PROBLEM_PAGE_SIZE = 100   # 题库每页条数
 MAX_PROBLEM_PAGES = 60    # 全量题库最多 60 页
 MAX_NEW_PER_RUN = 150     # 单次最多写入多少道题，跑不完下次继续
