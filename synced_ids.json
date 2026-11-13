@@ -4618,14 +4618,14 @@
       ],
       "title": "回文链表"
     },
-    "759855891": {
+    "759880339": {
       "difficulty": "Easy",
       "dir": "0001-two-sum",
       "frontend_id": "1",
       "lang": "java",
       "slug": "two-sum",
-      "submission_id": "759855891",
-      "synced_at": "2026-11-13 03:26:57",
+      "submission_id": "759880339",
+      "synced_at": "2026-11-13 11:58:40",
       "tags": [
         "数组",
         "哈希表"
@@ -4633,5 +4633,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 05:16:04"
+  "updated_at": "2026-11-13 11:58:42"
 }
