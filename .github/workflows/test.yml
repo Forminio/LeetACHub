@@ -1,0 +1,54 @@
+name: Test SubmissionList
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run test
+        env:
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRFTOKEN: ${{ secrets.LEETCODE_CSRFTOKEN }}
+        run: |
+          pip install requests --quiet
+          python - <<'PY'
+          import os, requests
+
+          session_cookie = os.environ.get("LEETCODE_SESSION", "")
+          csrf = os.environ.get("LEETCODE_CSRFTOKEN", "")
+          print("LEETCODE_SESSION 长度:", len(session_cookie))
+          print("LEETCODE_CSRFTOKEN 长度:", len(csrf))
+
+          cookies = {"LEETCODE_SESSION": session_cookie}
+          if csrf:
+              cookies["csrftoken"] = csrf
+
+          headers = {
+              "Content-Type": "application/json",
+              "Referer": "https://leetcode.cn/",
+              "Origin": "https://leetcode.cn",
+              "User-Agent": "Mozilla/5.0",
+          }
+
+          query = """
+          query submissionList($offset: Int!, $limit: Int!, $questionSlug: String) {
+            submissionList(offset: $offset, limit: $limit, questionSlug: $questionSlug) {
+              hasNext
+              submissions { id title statusDisplay lang }
+            }
+          }
+          """
+
+          resp = requests.post(
+              "https://leetcode.cn/graphql/",
+              headers=headers,
+              cookies=cookies,
+              json={"query": query,
+                    "variables": {"offset": 0, "limit": 5, "questionSlug": "two-sum"}},
+              timeout=30,
+          )
+          print("HTTP", resp.status_code)
+          print(resp.text[:1200])
+          PY
