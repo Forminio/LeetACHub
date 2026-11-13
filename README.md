@@ -1,6 +1,6 @@
 # LeetACHub
 
-每日自动同步 [leetcode.cn](https://leetcode.cn) 上已 AC 的题解代码，并生成题号索引、进度条与提交日志。
+每日自动同步 [leetcode.cn](https://leetcode.cn) 上已 AC 的题解代码，并生成题号索引、专题索引、进度条与提交日志。
 
 <!-- LEETCODE_TOPICS_START -->
 ![同步进度](docs/assets/progress.svg)
@@ -14,11 +14,13 @@
 | 简单 | 182 |
 | 中等 | 153 |
 | 困难 | 13 |
+| 覆盖专题 | 70 |
 | 数据文件 | [synced_ids.json](synced_ids.json) |
 | 按题号索引 | [docs/problems-index.md](docs/problems-index.md) |
+| 按专题索引 | [docs/problems-by-topic.md](docs/problems-by-topic.md) |
 | 代码目录 | [problems/](problems/) |
 | 同步脚本 | [tools/sync_ac.py](tools/sync_ac.py) |
-| 最近更新 | 2026-11-13 12:39 |
+| 最近更新 | 2026-11-13 13:09 |
 <!-- LEETCODE_TOPICS_END -->
 
 ## 仓库结构
@@ -30,7 +32,7 @@
 | `tools/gen_progress.py` | 生成顶部 SVG 进度条 |
 | `tools/config.py` | 统一读取 `config.yml` 的配置类 |
 | `config.yml` | 所有可调参数：每轮同步题数、保底题目、路径等 |
-| `docs/` | 自动生成的文档：题号索引、提交日志、进度条图片 |
+| `docs/` | 自动生成的文档：题号索引、专题索引、提交日志、进度条图片 |
 | `problems/` | 每道题一个目录，内含代码与题目说明 |
 | `synced_ids.json` | 同步台账，记录每道题最新一次 AC |
 

@@ -39,6 +39,7 @@ SYNCED_FILE = CFG.synced_file
 SOLUTIONS_DIR = CFG.solutions_dir
 README_FILE = CFG.readme_file
 INDEX_FILE = CFG.index_file
+TOPIC_FILE = CFG.topic_index_file
 SCRIPT_FILE = Path(__file__).resolve()
 
 TOPICS_START = "<!-- LEETCODE_TOPICS_START -->"
@@ -46,6 +47,7 @@ TOPICS_END = "<!-- LEETCODE_TOPICS_END -->"
 
 ACCEPTED_STATUS = {"Accepted", "通过"}
 DIFFICULTY_CN = {"Easy": "简单", "Medium": "中等", "Hard": "困难"}
+UNCATEGORIZED = "未分类"
 
 LANG_EXT = {
     "java": "java",
@@ -538,6 +540,7 @@ def build_overview(items: dict) -> str:
         if key in counts:
             counts[key] += 1
     other = len(rows) - sum(counts.values())
+    topic_count = len({tag for item in rows for tag in (item.get("tags") or [])})
     updated = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
     ac_total = AC_TOTAL or CFG.progress_ac_total
     lines = [
@@ -553,8 +556,10 @@ def build_overview(items: dict) -> str:
         lines.append(f"| 未标注难度 | {other} |")
     lines.extend(
         [
+            f"| 覆盖专题 | {topic_count} |",
             f"| 数据文件 | [{rel(SYNCED_FILE)}]({rel(SYNCED_FILE)}) |",
             f"| 按题号索引 | [{rel(INDEX_FILE)}]({rel(INDEX_FILE)}) |",
+            f"| 按专题索引 | [{rel(TOPIC_FILE)}]({rel(TOPIC_FILE)}) |",
             f"| 代码目录 | [{rel(SOLUTIONS_DIR)}/]({rel(SOLUTIONS_DIR)}/) |",
             f"| 同步脚本 | [{rel(SCRIPT_FILE)}]({rel(SCRIPT_FILE)}) |",
             f"| 最近更新 | {updated} |",
@@ -569,6 +574,8 @@ def build_problem_index(items: dict) -> str:
         "# 按题号索引",
         "",
         f"共 {len(rows)} 道题目，点击题目名进入对应目录。",
+        "",
+        f"按专题查看：[{TOPIC_FILE.name}]({TOPIC_FILE.name})",
         "",
         "| 编号 | 题目 | 难度 | 标签 | 语言 |",
         "| --- | --- | --- | --- | --- |",
@@ -587,6 +594,85 @@ def build_problem_index(items: dict) -> str:
 def write_problem_index(items: dict) -> None:
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
     INDEX_FILE.write_text(build_problem_index(items), encoding="utf-8")
+
+def group_by_topic(items: dict) -> list[tuple[str, list[dict]]]:
+    """按标签分组，题数多的专题在前；没有标签的归入「未分类」并排在最后。"""
+    groups: dict[str, list[dict]] = {}
+    for item in sorted_items(items):
+        tags = item.get("tags") or []
+        for tag in tags:
+            groups.setdefault(tag, []).append(item)
+        if not tags:
+            groups.setdefault(UNCATEGORIZED, []).append(item)
+
+    named = sorted(
+        ((tag, members) for tag, members in groups.items() if tag != UNCATEGORIZED),
+        key=lambda kv: (-len(kv[1]), kv[0]),
+    )
+    if UNCATEGORIZED in groups:
+        named.append((UNCATEGORIZED, groups[UNCATEGORIZED]))
+    return named
+
+def build_topic_index(items: dict) -> str:
+    """按专题（题目标签）生成的索引，供 docs/problems-by-topic.md 使用。"""
+    rows = sorted_items(items)
+    groups = group_by_topic(items)
+    topic_total = len(groups) - sum(1 for tag, _ in groups if tag == UNCATEGORIZED)
+    solutions_rel = rel(SOLUTIONS_DIR)
+
+    # 标签里带括号、空格、连字符时 GitHub 自动锚点会失真，统一用显式 ASCII 锚点
+    lines = [
+        "# 按专题索引",
+        "",
+        f"共 {len(rows)} 道题目，覆盖 {topic_total} 个专题。同一道题可能有多个标签，"
+        "因此各专题题数之和会大于题目总数。",
+        "",
+        f"按题号查看：[{INDEX_FILE.name}]({INDEX_FILE.name})",
+        "",
+        '<a id="topic-summary"></a>',
+        "",
+        "## 专题速览",
+        "",
+        "| 专题 | 题数 | 简单 | 中等 | 困难 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+
+    for idx, (tag, members) in enumerate(groups, 1):
+        counts = {"Easy": 0, "Medium": 0, "Hard": 0}
+        for item in members:
+            key = item.get("difficulty") or ""
+            if key in counts:
+                counts[key] += 1
+        lines.append(
+            f"| [{tag}](#topic-{idx}) | {len(members)} | {counts['Easy']} | "
+            f"{counts['Medium']} | {counts['Hard']} |"
+        )
+
+    for idx, (tag, members) in enumerate(groups, 1):
+        lines.extend(
+            [
+                "",
+                f'<a id="topic-{idx}"></a>',
+                "",
+                f"## {tag}",
+                "",
+                f"共 {len(members)} 道 · [返回专题速览](#topic-summary)",
+                "",
+                "| 编号 | 题目 | 难度 |",
+                "| --- | --- | --- |",
+            ]
+        )
+        for item in members:
+            diff = DIFFICULTY_CN.get(item.get("difficulty") or "", item.get("difficulty") or "-")
+            title = item.get("title") or item["slug"]
+            link = f"../{solutions_rel}/{item['dir']}/"
+            lines.append(f"| {item.get('frontend_id') or '-'} | [{title}]({link}) | {diff} |")
+
+    return "\n".join(lines) + "\n"
+
+def write_topic_index(items: dict) -> None:
+    TOPIC_FILE.parent.mkdir(parents=True, exist_ok=True)
+    TOPIC_FILE.write_text(build_topic_index(items), encoding="utf-8")
 
 def target_readme() -> Path:
     """统一使用大写 README.md；仓库里若还是小写 readme.md 就改名。"""
@@ -618,7 +704,7 @@ def update_root_readme(index_md: str) -> None:
 
 # ---------------- 主流程 ----------------
 def finalize(synced: dict) -> None:
-    """落盘台账，再刷新进度条、README 概览与按题号索引。"""
+    """落盘台账，再刷新进度条、README 概览与按题号 / 专题索引。"""
     save_synced(synced, AC_TOTAL)
     if CFG.progress_enabled:
         try:
@@ -629,6 +715,7 @@ def finalize(synced: dict) -> None:
             log(f"[WARN] 生成进度条失败: {exc}")
     update_root_readme(build_overview(synced))
     write_problem_index(synced)
+    write_topic_index(synced)
 
 def main() -> int:
     global AC_TOTAL

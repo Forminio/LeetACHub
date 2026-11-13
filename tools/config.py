@@ -47,6 +47,9 @@ class Config:
         self.synced_file = self._path(paths.get("synced", "synced_ids.json"))
         self.readme_file = self._path(paths.get("readme", "README.md"))
         self.index_file = self._path(paths.get("index", "docs/problems-index.md"))
+        self.topic_index_file = self._path(
+            paths.get("topic_index", "docs/problems-by-topic.md")
+        )
         self.daily_log = self._path(paths.get("daily_log", "docs/submission-log.md"))
         self.progress_svg = self._path(paths.get("progress_svg", "docs/assets/progress.svg"))
 
