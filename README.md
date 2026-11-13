@@ -3,24 +3,9 @@
 每日自动同步 [leetcode.cn](https://leetcode.cn) 上已 AC 的题解代码，并生成题号索引、专题索引、进度条与提交日志。
 
 <!-- LEETCODE_TOPICS_START -->
-![同步进度](docs/assets/progress.svg)
+## 同步概览
 
-## 当前索引
-
-| 项目 | 数量 / 位置 |
-| --- | --- |
-| LeetCode 已同步题目数 | 348 |
-| 题库 AC 总数 | 352 |
-| 简单 | 182 |
-| 中等 | 153 |
-| 困难 | 13 |
-| 覆盖专题 | 70 |
-| 数据文件 | [synced_ids.json](synced_ids.json) |
-| 按题号索引 | [docs/problems-index.md](docs/problems-index.md) |
-| 按专题索引 | [docs/problems-by-topic.md](docs/problems-by-topic.md) |
-| 代码目录 | [problems/](problems/) |
-| 同步脚本 | [tools/sync_ac.py](tools/sync_ac.py) |
-| 最近更新 | 2026-11-13 13:17 |
+<div style="max-width:640px;padding:16px 20px;border:1px solid rgba(140,140,140,0.3);border-radius:12px;"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px;"><span style="font-size:28px;font-weight:700;line-height:1.1;">98.9%</span><span style="font-size:14px;color:#8b949e;">348 / 352</span></div><div style="height:12px;border-radius:6px;background-color:#e0e0e0;overflow:hidden;"><div style="display:flex;height:100%;width:98.86%;border-radius:6px;overflow:hidden;"><div style="width:52.30%;height:100%;background-color:#00B8A3;"></div><div style="width:43.97%;height:100%;background-color:#FFC01E;"></div><div style="width:3.74%;height:100%;background-color:#FF375F;"></div></div></div><div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:#8b949e;"><span style="white-space:nowrap;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:#00B8A3;margin-right:6px;"></span>简单 <strong>182</strong></span><span style="white-space:nowrap;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:#FFC01E;margin-right:6px;"></span>中等 <strong>153</strong></span><span style="white-space:nowrap;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:#FF375F;margin-right:6px;"></span>困难 <strong>13</strong></span></div><div style="margin-top:6px;font-size:12px;color:#8b949e;">最近更新 2026-11-13 13:19:16</div></div>
 <!-- LEETCODE_TOPICS_END -->
 
 ## 仓库结构
