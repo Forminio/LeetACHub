@@ -1,4 +1,5 @@
 {
+  "ac_total": 352,
   "items": {
     "412707004": {
       "difficulty": "Easy",
@@ -503,12 +504,12 @@
     },
     "426984256": {
       "difficulty": "Easy",
-      "dir": "LCR144-er-cha-shu-de-jing-xiang-lcof",
-      "frontend_id": "LCR 144",
+      "dir": "0226-invert-binary-tree",
+      "frontend_id": "226",
       "lang": "java",
-      "slug": "er-cha-shu-de-jing-xiang-lcof",
+      "slug": "invert-binary-tree",
       "submission_id": "426984256",
-      "synced_at": "2026-11-13 12:25:23",
+      "synced_at": "2026-11-13 13:17:17",
       "tags": [
         "树",
         "深度优先搜索",
@@ -900,12 +901,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
-      "frontend_id": "LCR 134",
+      "dir": "0050-powx-n",
+      "frontend_id": "50",
       "lang": "java",
-      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "slug": "powx-n",
       "submission_id": "429748157",
-      "synced_at": "2026-11-13 12:25:12",
+      "synced_at": "2026-11-13 13:17:11",
       "tags": [
         "递归",
         "数学"
@@ -1287,17 +1288,19 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "LCR075-0H97ZC",
-      "frontend_id": "LCR 075",
+      "dir": "1122-relative-sort-array",
+      "frontend_id": "1122",
       "lang": "java",
-      "slug": "0H97ZC",
+      "slug": "relative-sort-array",
       "submission_id": "481911493",
-      "synced_at": "2026-11-13 12:24:59",
+      "synced_at": "2026-11-13 13:17:20",
       "tags": [
         "数组",
         "哈希表",
+        "冒泡排序",
         "计数排序",
-        "排序"
+        "排序",
+        "快速排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3994,14 +3997,15 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0725-split-linked-list-in-parts",
-      "frontend_id": "725",
+      "dir": "0086-partition-list",
+      "frontend_id": "86",
       "lang": "java",
-      "slug": "split-linked-list-in-parts",
+      "slug": "partition-list",
       "submission_id": "644598291",
-      "synced_at": "2026-11-13 12:24:38",
+      "synced_at": "2026-11-13 13:17:13",
       "tags": [
-        "链表"
+        "链表",
+        "双指针"
       ],
       "title": "分隔链表"
     },
@@ -5105,5 +5109,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 12:25:42"
+  "updated_at": "2026-11-13 13:17:22"
 }
