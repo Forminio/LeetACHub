@@ -1,23 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="204" viewBox="0 0 880 204" role="img" aria-label="LeetCode 同步进度 348/352">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="184" viewBox="0 0 880 184" role="img" aria-label="LeetCode 同步进度 348/352">
+  <title>LeetCode 同步进度 98.9%（348/352）</title>
   <defs>
-    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="55%" stop-color="#a371f7"/>
-      <stop offset="100%" stop-color="#f778ba"/>
-    </linearGradient>
+    <clipPath id="bar">
+      <rect x="32" y="86" width="816" height="12" rx="6.0"/>
+    </clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="879" height="203" rx="16" fill="#0d1117" stroke="#30363d"/>
-  <text x="32" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#e6edf3">LeetCode 同步进度</text>
-  <text x="32" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">348 / 352 道题目已同步</text>
-  <text x="848" y="56" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="url(#bar)">98.9%</text>
-  <rect x="32" y="94" width="816" height="14" rx="7.0" fill="#21262d"/>
-  <rect x="32" y="94" width="806.7" height="14" rx="7.0" fill="url(#bar)"/>
-  <circle cx="838.7" cy="101.0" r="6" fill="#ffffff" stroke="#58a6ff" stroke-width="2"/>
-  <rect x="32.0" y="136" width="423.6" height="8" rx="4" fill="#3fb950"/>
-  <rect x="458.6" y="136" width="356.1" height="8" rx="4" fill="#d29922"/>
-  <rect x="817.7" y="136" width="30.3" height="8" rx="4" fill="#f85149"/>
-  <circle cx="38" cy="168" r="4" fill="#3fb950"/><text x="50" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">简单 182</text><circle cx="188" cy="168" r="4" fill="#d29922"/><text x="200" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">中等 153</text><circle cx="338" cy="168" r="4" fill="#f85149"/><text x="350" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">困难 13</text>
-  
-  <text x="32" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">最近更新 2026-11-13 13:27:06</text>
-  <text x="848" y="192" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">LeetACHub</text>
+  <rect x="0.5" y="0.5" width="879" height="183" rx="16" fill="#0d1117" stroke="#30363d"/>
+  <text x="32" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#e6edf3">98.9%</text>
+  <text x="848" y="64" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#8b949e">348 / 352</text>
+  <rect x="32" y="86" width="816" height="12" rx="6.0" fill="#e0e0e0" fill-opacity="0.12"/>
+  <g clip-path="url(#bar)">
+  <rect x="32.00" y="86" width="421.91" height="12" fill="#00B8A3" fill-opacity="1"/>
+  <rect x="453.91" y="86" width="354.68" height="12" fill="#FFC01E" fill-opacity="1"/>
+  <rect x="808.59" y="86" width="30.14" height="12" fill="#FF375F" fill-opacity="1"/>
+  <rect x="838.73" y="86" width="9.27" height="12" fill="#e0e0e0" fill-opacity="0.3"/>
+  </g>
+  <rect x="32" y="122" width="8" height="8" rx="2" fill="#00B8A3"/>
+  <text x="46" y="131" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">简单 <tspan font-weight="600" fill="#e6edf3">182</tspan></text>
+  <text x="114" y="131" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6e7681">|</text>
+  <rect x="132" y="122" width="8" height="8" rx="2" fill="#FFC01E"/>
+  <text x="146" y="131" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">中等 <tspan font-weight="600" fill="#e6edf3">153</tspan></text>
+  <text x="214" y="131" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6e7681">|</text>
+  <rect x="232" y="122" width="8" height="8" rx="2" fill="#FF375F"/>
+  <text x="246" y="131" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">困难 <tspan font-weight="600" fill="#e6edf3">13</tspan></text>
+  <text x="32" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">最近更新 2026-11-13 13:27:06</text>
+  <text x="848" y="160" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">LeetACHub</text>
 </svg>

@@ -40,13 +40,13 @@ SOLUTIONS_DIR = CFG.solutions_dir
 README_FILE = CFG.readme_file
 INDEX_FILE = CFG.index_file
 TOPIC_FILE = CFG.topic_index_file
+SCRIPT_FILE = Path(__file__).resolve()
 
 TOPICS_START = "<!-- LEETCODE_TOPICS_START -->"
 TOPICS_END = "<!-- LEETCODE_TOPICS_END -->"
 
 ACCEPTED_STATUS = {"Accepted", "通过"}
 DIFFICULTY_CN = {"Easy": "简单", "Medium": "中等", "Hard": "困难"}
-DIFFICULTY_COLORS = {"Easy": "#00B8A3", "Medium": "#FFC01E", "Hard": "#FF375F"}
 UNCATEGORIZED = "未分类"
 
 LANG_EXT = {
@@ -531,71 +531,41 @@ def sorted_items(items: dict) -> list[dict]:
     rows.sort(key=sort_key)
     return rows
 
-def build_stats(items: dict) -> dict:
-    """汇总概览需要的数字：已同步数、题库 AC 上限、各难度数量、更新时间。"""
+def build_overview(items: dict) -> str:
+    """README 顶部那张概览表：只放统计数字和入口链接。"""
     rows = sorted_items(items)
     counts = {"Easy": 0, "Medium": 0, "Hard": 0}
     for item in rows:
         key = item.get("difficulty") or ""
         if key in counts:
             counts[key] += 1
-    return {
-        "total": len(rows),
-        "ac_total": AC_TOTAL or CFG.progress_ac_total,
-        "easy": counts["Easy"],
-        "medium": counts["Medium"],
-        "hard": counts["Hard"],
-        "updated": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
-    }
-
-
-def build_dashboard_html(stats: dict) -> str:
-    """README 顶部概览：纯 HTML + 内联样式，GitHub 可直接渲染。"""
-    total = int(stats.get("total") or 0)
-    ac_total = int(stats.get("ac_total") or 0)
-    counts = {
-        "Easy": int(stats.get("easy") or 0),
-        "Medium": int(stats.get("medium") or 0),
-        "Hard": int(stats.get("hard") or 0),
-    }
-    updated = stats.get("updated") or datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S")
-
-    percent = min(total / ac_total * 100, 100.0) if ac_total else 0.0
-    counted = sum(counts.values()) or 1
-    segments = "".join(
-        f'<div style="width:{counts[key] / counted * 100:.2f}%;height:100%;'
-        f'background-color:{DIFFICULTY_COLORS[key]};"></div>'
-        for key in ("Easy", "Medium", "Hard")
-        if counts[key]
+    other = len(rows) - sum(counts.values())
+    topic_count = len({tag for item in rows for tag in (item.get("tags") or [])})
+    updated = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+    ac_total = AC_TOTAL or CFG.progress_ac_total
+    lines = [
+        "| 项目 | 数量 / 位置 |",
+        "| --- | --- |",
+        f"| LeetCode 已同步题目数 | {len(rows)} |",
+        f"| 题库 AC 总数 | {ac_total} |",
+        f"| 简单 | {counts['Easy']} |",
+        f"| 中等 | {counts['Medium']} |",
+        f"| 困难 | {counts['Hard']} |",
+    ]
+    if other:
+        lines.append(f"| 未标注难度 | {other} |")
+    lines.extend(
+        [
+            f"| 覆盖专题 | {topic_count} |",
+            f"| 数据文件 | [{rel(SYNCED_FILE)}]({rel(SYNCED_FILE)}) |",
+            f"| 按题号索引 | [{rel(INDEX_FILE)}]({rel(INDEX_FILE)}) |",
+            f"| 按专题索引 | [{rel(TOPIC_FILE)}]({rel(TOPIC_FILE)}) |",
+            f"| 代码目录 | [{rel(SOLUTIONS_DIR)}/]({rel(SOLUTIONS_DIR)}/) |",
+            f"| 同步脚本 | [{rel(SCRIPT_FILE)}]({rel(SCRIPT_FILE)}) |",
+            f"| 最近更新 | {updated} |",
+        ]
     )
-    legend = "".join(
-        f'<span style="white-space:nowrap;">'
-        f'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;'
-        f'background-color:{DIFFICULTY_COLORS[key]};margin-right:6px;"></span>'
-        f'{DIFFICULTY_CN[key]} <strong>{counts[key]}</strong></span>'
-        for key in ("Easy", "Medium", "Hard")
-    )
-    return (
-        '<div style="max-width:640px;padding:16px 20px;border:1px solid rgba(140,140,140,0.3);'
-        'border-radius:12px;">'
-        '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px;">'
-        f'<span style="font-size:28px;font-weight:700;line-height:1.1;">{percent:.1f}%</span>'
-        f'<span style="font-size:14px;color:#8b949e;">{total} / {ac_total}</span>'
-        '</div>'
-        '<div style="height:12px;border-radius:6px;background-color:#e0e0e0;overflow:hidden;">'
-        f'<div style="display:flex;height:100%;width:{percent:.2f}%;border-radius:6px;'
-        f'overflow:hidden;">{segments}</div>'
-        '</div>'
-        '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;'
-        'font-size:13px;color:#8b949e;">' + legend + '</div>'
-        f'<div style="margin-top:6px;font-size:12px;color:#8b949e;">最近更新 {updated}</div>'
-        '</div>'
-    )
-
-
-def build_overview(items: dict) -> str:
-    """README 顶部概览面板，替代原来的 Markdown 统计表。"""
-    return build_dashboard_html(build_stats(items))
+    return "\n".join(lines)
 
 def build_problem_index(items: dict) -> str:
     rows = sorted_items(items)
@@ -716,7 +686,10 @@ def target_readme() -> Path:
 
 def update_root_readme(index_md: str) -> None:
     path = target_readme()
-    block = f"{TOPICS_START}\n## 同步概览\n\n{index_md}\n{TOPICS_END}"
+    progress = ""
+    if CFG.progress_enabled:
+        progress = f"![同步进度]({rel(CFG.progress_svg)})\n\n"
+    block = f"{TOPICS_START}\n{progress}## 当前索引\n\n{index_md}\n{TOPICS_END}"
     if path.exists():
         text = path.read_text(encoding="utf-8")
     else:

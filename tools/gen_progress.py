@@ -1,4 +1,4 @@
-"""读取同步台账，生成 README 顶部的 SVG 进度条（纯静态，GitHub 可直接渲染）。"""
+"""读取同步台账，生成 README 顶部的 SVG 概览图（纯静态，GitHub 可直接渲染）。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from config import Config
 
 WIDTH = 880
-HEIGHT = 204
+HEIGHT = 184
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
@@ -19,10 +19,13 @@ COLOR_BORDER = "#30363d"
 COLOR_TITLE = "#e6edf3"
 COLOR_MUTED = "#8b949e"
 COLOR_FAINT = "#6e7681"
-COLOR_TRACK = "#21262d"
-COLOR_EASY = "#3fb950"
-COLOR_MEDIUM = "#d29922"
-COLOR_HARD = "#f85149"
+COLOR_TRACK = "#e0e0e0"
+COLOR_EASY = "#00B8A3"
+COLOR_MEDIUM = "#FFC01E"
+COLOR_HARD = "#FF375F"
+
+BAR_H = 12
+BAR_R = BAR_H / 2
 
 
 def load_stats(cfg: Config, ac_total: int = 0) -> dict:
@@ -70,79 +73,66 @@ def load_stats(cfg: Config, ac_total: int = 0) -> dict:
 def build_svg(stats: dict) -> str:
     total = max(int(stats["total"]), 1)
     synced = int(stats["synced"])
-    ratio = min(synced / total, 1.0)
-    percent = ratio * 100
+    easy, medium, hard = stats["easy"], stats["medium"], stats["hard"]
+    percent = min(synced / total, 1.0) * 100
 
     left = 32
-    width = WIDTH - 64
+    inner_w = WIDTH - left * 2
+    bar_y = 86
 
-    track_y, track_h = 94, 14
-    fill_w = width * ratio
-    knob_x = left + fill_w
-
-    easy, medium, hard = stats["easy"], stats["medium"], stats["hard"]
-    known = easy + medium + hard
-    gap = 3
-    dist_y, dist_h = 136, 8
-    usable = width - gap * 2
-
-    def seg(value: int) -> float:
-        return 0.0 if known == 0 else usable * value / known
-
-    easy_w, medium_w, hard_w = seg(easy), seg(medium), seg(hard)
-    easy_x = left
-    medium_x = easy_x + easy_w + gap
-    hard_x = medium_x + medium_w + gap
-
-    knob = ""
-    if ratio > 0:
-        knob = (
-            f'<circle cx="{knob_x:.1f}" cy="{track_y + track_h / 2:.1f}" r="6" '
-            f'fill="#ffffff" stroke="#58a6ff" stroke-width="2"/>'
-        )
-
-    legend = [
-        (COLOR_EASY, "简单", easy, left),
-        (COLOR_MEDIUM, "中等", medium, left + 150),
-        (COLOR_HARD, "困难", hard, left + 300),
+    # 三段难度按占题库总数的比例从左到右拼接，剩余未同步的部分用浅灰补满
+    bands = [
+        (COLOR_EASY, easy, 1),
+        (COLOR_MEDIUM, medium, 1),
+        (COLOR_HARD, hard, 1),
+        (COLOR_TRACK, max(total - easy - medium - hard, 0), 0.3),
     ]
-    legend_svg = ""
-    for color, label, value, lx in legend:
-        legend_svg += (
-            f'<circle cx="{lx + 6}" cy="168" r="4" fill="{color}"/>'
-            f'<text x="{lx + 18}" y="172" font-family="{FONT}" font-size="12" '
-            f'fill="{COLOR_MUTED}">{label} {value}</text>'
+    x = float(left)
+    bars = ""
+    for color, value, opacity in bands:
+        w = inner_w * value / total
+        if w <= 0:
+            continue
+        bars += (
+            f'  <rect x="{x:.2f}" y="{bar_y}" width="{w:.2f}" height="{BAR_H}" '
+            f'fill="{color}" fill-opacity="{opacity}"/>\n'
         )
+        x += w
 
-    other_svg = ""
-    if stats.get("other"):
-        other_svg = (
-            f'<text x="{left + 450}" y="172" font-family="{FONT}" font-size="12" '
-            f'fill="{COLOR_MUTED}">其他 {stats["other"]}</text>'
+    legend_items = [
+        (COLOR_EASY, "简单", easy, left),
+        (COLOR_MEDIUM, "中等", medium, left + 100),
+        (COLOR_HARD, "困难", hard, left + 200),
+    ]
+    legend = ""
+    for idx, (color, label, value, lx) in enumerate(legend_items):
+        if idx:
+            legend += (
+                f'  <text x="{lx - 18}" y="131" font-family="{FONT}" font-size="13" '
+                f'fill="{COLOR_FAINT}">|</text>\n'
+            )
+        legend += (
+            f'  <rect x="{lx}" y="122" width="8" height="8" rx="2" fill="{color}"/>\n'
+            f'  <text x="{lx + 14}" y="131" font-family="{FONT}" font-size="13" '
+            f'fill="{COLOR_MUTED}">{label} <tspan font-weight="600" '
+            f'fill="{COLOR_TITLE}">{value}</tspan></text>\n'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="LeetCode 同步进度 {synced}/{total}">
+  <title>LeetCode 同步进度 {percent:.1f}%（{synced}/{total}）</title>
   <defs>
-    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="55%" stop-color="#a371f7"/>
-      <stop offset="100%" stop-color="#f778ba"/>
-    </linearGradient>
+    <clipPath id="bar">
+      <rect x="{left}" y="{bar_y}" width="{inner_w}" height="{BAR_H}" rx="{BAR_R}"/>
+    </clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="16" fill="{COLOR_BG}" stroke="{COLOR_BORDER}"/>
-  <text x="{left}" y="46" font-family="{FONT}" font-size="17" font-weight="600" fill="{COLOR_TITLE}">LeetCode 同步进度</text>
-  <text x="{left}" y="72" font-family="{FONT}" font-size="13" fill="{COLOR_MUTED}">{synced} / {total} 道题目已同步</text>
-  <text x="{WIDTH - 32}" y="56" text-anchor="end" font-family="{FONT}" font-size="30" font-weight="700" fill="url(#bar)">{percent:.1f}%</text>
-  <rect x="{left}" y="{track_y}" width="{width}" height="{track_h}" rx="{track_h / 2}" fill="{COLOR_TRACK}"/>
-  <rect x="{left}" y="{track_y}" width="{fill_w:.1f}" height="{track_h}" rx="{track_h / 2}" fill="url(#bar)"/>
-  {knob}
-  <rect x="{easy_x:.1f}" y="{dist_y}" width="{easy_w:.1f}" height="{dist_h}" rx="4" fill="{COLOR_EASY}"/>
-  <rect x="{medium_x:.1f}" y="{dist_y}" width="{medium_w:.1f}" height="{dist_h}" rx="4" fill="{COLOR_MEDIUM}"/>
-  <rect x="{hard_x:.1f}" y="{dist_y}" width="{hard_w:.1f}" height="{dist_h}" rx="4" fill="{COLOR_HARD}"/>
-  {legend_svg}
-  {other_svg}
-  <text x="{left}" y="192" font-family="{FONT}" font-size="11" fill="{COLOR_FAINT}">最近更新 {stats['updated']}</text>
-  <text x="{WIDTH - 32}" y="192" text-anchor="end" font-family="{FONT}" font-size="11" fill="{COLOR_FAINT}">LeetACHub</text>
+  <text x="{left}" y="64" font-family="{FONT}" font-size="40" font-weight="700" fill="{COLOR_TITLE}">{percent:.1f}%</text>
+  <text x="{WIDTH - left}" y="64" text-anchor="end" font-family="{FONT}" font-size="16" fill="{COLOR_MUTED}">{synced} / {total}</text>
+  <rect x="{left}" y="{bar_y}" width="{inner_w}" height="{BAR_H}" rx="{BAR_R}" fill="{COLOR_TRACK}" fill-opacity="0.12"/>
+  <g clip-path="url(#bar)">
+{bars}  </g>
+{legend}  <text x="{left}" y="160" font-family="{FONT}" font-size="11" fill="{COLOR_FAINT}">最近更新 {stats['updated']}</text>
+  <text x="{WIDTH - left}" y="160" text-anchor="end" font-family="{FONT}" font-size="11" fill="{COLOR_FAINT}">LeetACHub</text>
 </svg>
 """
 
