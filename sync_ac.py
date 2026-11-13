@@ -13,6 +13,24 @@ from pathlib import Path
 
 import requests
 
+# ---------------- 路径 ----------------
+def find_repo_root() -> Path:
+    """从脚本所在目录向上找 .git 定位仓库根，脚本放哪个子文件夹都能用。"""
+    here = Path(__file__).resolve().parent
+    for candidate in (here, *here.parents):
+        if (candidate / ".git").exists():
+            return candidate
+    return here
+
+BASE_DIR = find_repo_root()
+
+def rel(path: Path) -> str:
+    """相对仓库根的路径，用于 README 里的链接。"""
+    try:
+        return path.resolve().relative_to(BASE_DIR).as_posix()
+    except ValueError:
+        return path.as_posix()
+
 # ---------------- 配置 ----------------
 GRAPHQL_URL = "https://leetcode.cn/graphql/"
 TIMEOUT = 30
@@ -20,18 +38,21 @@ RETRY_TIMES = 3
 RETRY_DELAY = 1.0
 
 PAGE_SIZE = 20            # 提交记录每页条数
-MAX_PAGES = 500           # 最多翻 300 页（约 6000 条提交），翻到底自动停
+MAX_PAGES = 500           # 提交记录 offset 上限 2000，实际约第 101 页自动停
 PROBLEM_PAGE_SIZE = 100   # 题库每页条数
-MAX_PROBLEM_PAGES = 60    # 全量题库最多 60 页
+MAX_PROBLEM_PAGES = 60    # 最多 60 页 x 100 题
 MAX_NEW_PER_RUN = 60      # 单次最多写入多少道题，与平台配额对齐
 DETAIL_DELAY = 1.5        # 两次取代码之间的间隔（秒）
+LOOKUP_DELAY = 0.3        # 按题补查提交记录的间隔（秒）
 RATE_LIMIT_WAIT = 60      # 被限流后等待多久（秒）
 RATE_LIMIT_RETRIES = 1    # 被限流后最多重试几次
 
-SYNCED_FILE = "synced_ids.json"
-SOLUTIONS_DIR = "solutions"
-README_FILE = "README.md"
-INDEX_FILE = "docs/problems-index.md"
+SYNCED_FILE = BASE_DIR / "synced_ids.json"
+SOLUTIONS_DIR = BASE_DIR / "solutions"
+README_FILE = BASE_DIR / "README.md"
+INDEX_FILE = BASE_DIR / "docs" / "problems-index.md"
+SCRIPT_FILE = Path(__file__).resolve()
+
 TOPICS_START = "<!-- LEETCODE_TOPICS_START -->"
 TOPICS_END = "<!-- LEETCODE_TOPICS_END -->"
 
@@ -71,6 +92,9 @@ UA = (
 )
 CST = timezone(timedelta(hours=8))
 
+# 题库里已 AC 的题目总数（平台「已解答」口径），写进 README 概览表
+AC_TOTAL = 0
+
 # ---------------- GraphQL ----------------
 USER_STATUS_QUERY = """
 query userStatus {
@@ -84,6 +108,20 @@ query userStatus {
 SUBMISSION_LIST_QUERY = """
 query submissionList($offset: Int!, $limit: Int!) {
   submissionList(offset: $offset, limit: $limit) {
+    hasNext
+    submissions {
+      id
+      title
+      statusDisplay
+      lang
+    }
+  }
+}
+"""
+
+QUESTION_SUBMISSION_QUERY = """
+query submissionList($offset: Int!, $limit: Int!, $questionSlug: String) {
+  submissionList(offset: $offset, limit: $limit, questionSlug: $questionSlug) {
     hasNext
     submissions {
       id
@@ -262,12 +300,61 @@ def fetch_recent_submissions(headers: dict) -> list[dict]:
         offset += PAGE_SIZE
     return items
 
-def fetch_question_map(headers: dict, status: str | None) -> dict:
-    """构建 标题 -> 题目信息 的映射。
+def build_problem_info(q: dict) -> dict:
+    title_cn = q.get("titleCn") or ""
+    return {
+        "slug": q.get("titleSlug") or "",
+        "title": title_cn or q.get("title") or "",
+        "frontend_id": str(q.get("frontendQuestionId") or ""),
+        "difficulty": (q.get("difficulty") or "").strip().capitalize(),
+        "tags": [
+            t.get("nameTranslated") or t.get("name")
+            for t in (q.get("topicTags") or [])
+            if t.get("nameTranslated") or t.get("name")
+        ],
+    }
 
-    key 同时包含归一化后的中文标题、英文标题和 slug：
-    提交列表只给中文标题，而题库的 title 是英文，titleCn 才是能对上的字段。
+def fetch_ac_problems(headers: dict) -> tuple[dict[str, dict], list[dict]]:
+    """以题库「已通过」列表为权威题源。
+
+    返回 (标题 -> 题目信息 的映射, 已 AC 题目列表)。
+    提交记录只用来补每道题最新的 submission_id，不再作为题源。
     """
+    mapping: dict[str, dict] = {}
+    problems: dict[str, dict] = {}
+
+    for page in range(MAX_PROBLEM_PAGES):
+        variables = {
+            "categorySlug": "",
+            "skip": page * PROBLEM_PAGE_SIZE,
+            "limit": PROBLEM_PAGE_SIZE,
+            "filters": {"status": "AC"},
+        }
+        data = graphql(PROBLEMSET_QUERY, variables, headers)
+        if not data:
+            break
+        questions = (data.get("problemsetQuestionList") or {}).get("questions") or []
+        if not questions:
+            break
+        for q in questions:
+            info = build_problem_info(q)
+            if not info["slug"]:
+                continue
+            problems.setdefault(info["slug"], info)
+            for key in (
+                normalize_title(q.get("titleCn") or ""),
+                normalize_title(q.get("title") or ""),
+                normalize_title(info["slug"]),
+            ):
+                if key:
+                    mapping.setdefault(key, info)
+        if len(questions) < PROBLEM_PAGE_SIZE:
+            break
+
+    return mapping, list(problems.values())
+
+def fetch_question_map(headers: dict, status: str | None) -> dict:
+    """全量题库映射，仅在提交记录完全匹配不上时兜底使用。"""
     mapping: dict[str, dict] = {}
     filters = {"status": status} if status else None
     for page in range(MAX_PROBLEM_PAGES):
@@ -284,20 +371,9 @@ def fetch_question_map(headers: dict, status: str | None) -> dict:
         if not questions:
             break
         for q in questions:
-            title_cn = q.get("titleCn") or ""
-            info = {
-                "slug": q.get("titleSlug") or "",
-                "title": title_cn or q.get("title") or "",
-                "frontend_id": str(q.get("frontendQuestionId") or ""),
-                "difficulty": (q.get("difficulty") or "").strip().capitalize(),
-                "tags": [
-                    t.get("nameTranslated") or t.get("name")
-                    for t in (q.get("topicTags") or [])
-                    if t.get("nameTranslated") or t.get("name")
-                ],
-            }
+            info = build_problem_info(q)
             for key in (
-                normalize_title(title_cn),
+                normalize_title(q.get("titleCn") or ""),
                 normalize_title(q.get("title") or ""),
                 normalize_title(info["slug"]),
             ):
@@ -306,6 +382,24 @@ def fetch_question_map(headers: dict, status: str | None) -> dict:
         if len(questions) < PROBLEM_PAGE_SIZE:
             break
     return mapping
+
+def fetch_latest_submission(slug: str, headers: dict) -> dict | None:
+    """按题目单独查最新一次 AC 提交（用于提交记录窗口外的题目）。"""
+    if _rate_limited:
+        return None
+    data = graphql(
+        QUESTION_SUBMISSION_QUERY,
+        {"offset": 0, "limit": 20, "questionSlug": slug},
+        headers,
+    )
+    block = (data or {}).get("submissionList") or {}
+    for sub in block.get("submissions") or []:
+        if (sub.get("statusDisplay") or "") in ACCEPTED_STATUS:
+            return {
+                "id": str(sub.get("id") or ""),
+                "lang": (sub.get("lang") or "").lower(),
+            }
+    return None
 
 def normalize_records(submissions: list[dict], question_map: dict) -> tuple[list[dict], list[str]]:
     records: list[dict] = []
@@ -347,11 +441,10 @@ def pick_latest(records: list[dict]) -> dict[str, dict]:
 
 # ---------------- 本地状态 ----------------
 def load_synced() -> dict:
-    path = Path(SYNCED_FILE)
-    if not path.exists():
+    if not SYNCED_FILE.exists():
         return {}
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = json.loads(SYNCED_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     if isinstance(raw, dict) and isinstance(raw.get("items"), dict):
@@ -371,7 +464,7 @@ def save_synced(items: dict) -> None:
         "updated_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
         "items": items,
     }
-    Path(SYNCED_FILE).write_text(
+    SYNCED_FILE.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -461,6 +554,7 @@ def build_overview(items: dict) -> str:
         "| 项目 | 数量 / 位置 |",
         "| --- | --- |",
         f"| LeetCode 已同步题目数 | {len(rows)} |",
+        f"| 题库 AC 总数 | {AC_TOTAL} |",
         f"| 简单 | {counts['Easy']} |",
         f"| 中等 | {counts['Medium']} |",
         f"| 困难 | {counts['Hard']} |",
@@ -469,9 +563,10 @@ def build_overview(items: dict) -> str:
         lines.append(f"| 未标注难度 | {other} |")
     lines.extend(
         [
-            f"| 数据文件 | [{SYNCED_FILE}]({SYNCED_FILE}) |",
-            f"| 按题号索引 | [{INDEX_FILE}]({INDEX_FILE}) |",
-            f"| 代码目录 | [{SOLUTIONS_DIR}/]({SOLUTIONS_DIR}/) |",
+            f"| 数据文件 | [{rel(SYNCED_FILE)}]({rel(SYNCED_FILE)}) |",
+            f"| 按题号索引 | [{rel(INDEX_FILE)}]({rel(INDEX_FILE)}) |",
+            f"| 代码目录 | [{rel(SOLUTIONS_DIR)}/]({rel(SOLUTIONS_DIR)}/) |",
+            f"| 同步脚本 | [{rel(SCRIPT_FILE)}]({rel(SCRIPT_FILE)}) |",
             f"| 最近更新 | {updated} |",
         ]
     )
@@ -479,6 +574,7 @@ def build_overview(items: dict) -> str:
 
 def build_problem_index(items: dict) -> str:
     rows = sorted_items(items)
+    solutions_rel = rel(SOLUTIONS_DIR)
     lines = [
         "# 按题号索引",
         "",
@@ -491,7 +587,7 @@ def build_problem_index(items: dict) -> str:
         diff = DIFFICULTY_CN.get(item.get("difficulty") or "", item.get("difficulty") or "-")
         tags = "、".join(item.get("tags") or []) or "-"
         title = item.get("title") or item["slug"]
-        link = f"../{SOLUTIONS_DIR}/{item['dir']}/"
+        link = f"../{solutions_rel}/{item['dir']}/"
         lines.append(
             f"| {item.get('frontend_id') or '-'} | [{title}]({link}) | {diff} | {tags} | "
             f"{item.get('lang') or '-'} |"
@@ -499,20 +595,18 @@ def build_problem_index(items: dict) -> str:
     return "\n".join(lines) + "\n"
 
 def write_problem_index(items: dict) -> None:
-    path = Path(INDEX_FILE)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(build_problem_index(items), encoding="utf-8")
+    INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
+    INDEX_FILE.write_text(build_problem_index(items), encoding="utf-8")
 
 def target_readme() -> Path:
     """统一使用大写 README.md；仓库里若还是小写 readme.md 就改名。"""
-    upper = Path(README_FILE)
-    if upper.exists():
-        return upper
-    lower = Path("readme.md")
+    if README_FILE.exists():
+        return README_FILE
+    lower = BASE_DIR / "readme.md"
     if lower.exists():
-        lower.replace(upper)
+        lower.replace(README_FILE)
         log("已把 readme.md 重命名为 README.md")
-    return upper
+    return README_FILE
 
 def update_root_readme(index_md: str) -> None:
     path = target_readme()
@@ -531,49 +625,68 @@ def update_root_readme(index_md: str) -> None:
 
 # ---------------- 主流程 ----------------
 def main() -> int:
+    global AC_TOTAL
+
     cfg = load_config()
     headers = build_headers(cfg)
     ensure_signed_in(headers)
+
+    question_map, problems = fetch_ac_problems(headers)
+    if not problems:
+        fail("题库已 AC 列表为空，请检查 Cookie 是否有效")
+    AC_TOTAL = len(problems)
+    log(f"题库已 AC 题目 {AC_TOTAL} 道，标题映射 {len(question_map)} 个键")
 
     submissions = fetch_recent_submissions(headers)
     log(f"共拉取到 {len(submissions)} 条提交记录")
     if not submissions:
         fail("没有拉取到任何提交记录，请检查 Cookie 是否有效")
 
-    question_map = fetch_question_map(headers, "AC")
-    log(f"已 AC 题目映射加载完成，共 {len(question_map)} 个键")
-    cn_count = len(
-        {i["slug"] for i in question_map.values() if re.search(r"[\u4e00-\u9fff]", i.get("title") or "")}
-    )
-    log(f"其中带中文标题的题目: {cn_count} 道")
-    if cn_count == 0:
-        log("[ERROR] 题库返回的 titleCn 为空，请检查 PROBLEMSET_QUERY 是否包含 titleCn")
-
     records, unmatched = normalize_records(submissions, question_map)
-
     if not records and unmatched:
-        log("首轮未匹配到 AC 记录，改用全量题库重新匹配")
-        question_map = fetch_question_map(headers, None)
-        log(f"全量题库映射加载完成，共 {len(question_map)} 个键")
-        records, unmatched = normalize_records(submissions, question_map)
+        log("提交记录未匹配到题目，改用全量题库重新匹配")
+        fallback_map = fetch_question_map(headers, None)
+        log(f"全量题库映射加载完成，共 {len(fallback_map)} 个键")
+        records, unmatched = normalize_records(submissions, fallback_map)
 
-    log(f"共解析到 {len(records)} 条 AC 提交")
-    if not records:
-        log("没有可同步的 AC 记录")
-        return 0
+    latest = pick_latest(records)
+    log(f"共解析到 {len(records)} 条 AC 提交，覆盖 {len(latest)} 道题目")
 
     synced = load_synced()
     synced_ranks = synced_rank_by_slug(synced)
 
-    todo = []
-    for slug, rec in pick_latest(records).items():
+    todo: list[dict] = []
+    missing: list[str] = []
+    looked_up = 0
+
+    for problem in problems:
+        slug = problem["slug"]
+        rec = latest.get(slug)
+        if rec is None:
+            # 该题所有 AC 提交都在 2000 条窗口之外，按题目单独补查
+            looked_up += 1
+            found = fetch_latest_submission(slug, headers)
+            time.sleep(LOOKUP_DELAY)
+            if not found:
+                missing.append(f"{problem['frontend_id']}. {problem['title']}")
+                continue
+            rec = dict(problem)
+            rec["id"] = found["id"]
+            rec["lang"] = found["lang"]
+            rec["rank"] = safe_int(found["id"])
         previous = synced_ranks.get(slug)
         if previous is not None and previous >= rec["rank"]:
             continue
         todo.append(rec)
 
+    if looked_up:
+        log(f"按题补查 {looked_up} 道（提交记录窗口外的题目），其中 {len(missing)} 道没有 AC 提交")
+    if missing:
+        log(f"缺少提交记录的题目: {missing[:10]}")
+
     if not todo:
-        log("没有需要同步的新 AC 记录")
+        log(f"没有需要同步的新 AC 记录（已同步 {len(synced)} / 题库 AC {AC_TOTAL}）")
+        save_synced(synced)
         update_root_readme(build_overview(synced))
         write_problem_index(synced)
         return 0
@@ -594,7 +707,7 @@ def main() -> int:
             continue
 
         directory_name = problem_dir_name(rec)
-        directory = Path(SOLUTIONS_DIR) / directory_name
+        directory = SOLUTIONS_DIR / directory_name
         solution_name = write_solution(directory, rec["lang"], code)
         rec["dir"] = directory_name
         write_problem_readme(directory, rec, solution_name)
@@ -614,13 +727,13 @@ def main() -> int:
             "synced_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
         }
         written += 1
-        log(f"已同步 {rec['frontend_id']}. {rec['title']} ({rec['lang']}) -> {SOLUTIONS_DIR}/{directory_name}")
+        log(f"已同步 {rec['frontend_id']}. {rec['title']} ({rec['lang']}) -> {rel(directory)}")
         time.sleep(DETAIL_DELAY)
 
     save_synced(synced)
     update_root_readme(build_overview(synced))
     write_problem_index(synced)
-    log(f"本次共同步 {written} 道题目，仓库累计 {len(synced)} 道")
+    log(f"本次同步 {written} 道，仓库累计 {len(synced)} / 题库 AC {AC_TOTAL} 道")
     return 0
 
 if __name__ == "__main__":
