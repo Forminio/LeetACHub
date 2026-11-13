@@ -1,5 +1,412 @@
 {
   "items": {
+    "412707004": {
+      "difficulty": "Easy",
+      "dir": "0704-binary-search",
+      "frontend_id": "704",
+      "lang": "java",
+      "slug": "binary-search",
+      "submission_id": "412707004",
+      "synced_at": "2026-11-13 12:24:36",
+      "tags": [
+        "数组",
+        "二分查找"
+      ],
+      "title": "二分查找"
+    },
+    "412858314": {
+      "difficulty": "Medium",
+      "dir": "1806-minimum-number-of-operations-to-reinitialize-a-permutation",
+      "frontend_id": "1806",
+      "lang": "java",
+      "slug": "minimum-number-of-operations-to-reinitialize-a-permutation",
+      "submission_id": "412858314",
+      "synced_at": "2026-11-13 12:24:46",
+      "tags": [
+        "数组",
+        "数学",
+        "模拟"
+      ],
+      "title": "还原排列的最少操作步数"
+    },
+    "413095518": {
+      "difficulty": "Medium",
+      "dir": "0633-sum-of-square-numbers",
+      "frontend_id": "633",
+      "lang": "java",
+      "slug": "sum-of-square-numbers",
+      "submission_id": "413095518",
+      "synced_at": "2026-11-13 12:24:34",
+      "tags": [
+        "数学",
+        "双指针",
+        "二分查找"
+      ],
+      "title": "平方数之和"
+    },
+    "413456511": {
+      "difficulty": "Medium",
+      "dir": "0622-design-circular-queue",
+      "frontend_id": "622",
+      "lang": "java",
+      "slug": "design-circular-queue",
+      "submission_id": "413456511",
+      "synced_at": "2026-11-13 12:24:31",
+      "tags": [
+        "设计",
+        "队列",
+        "数组",
+        "链表"
+      ],
+      "title": "设计循环队列"
+    },
+    "413801404": {
+      "difficulty": "Easy",
+      "dir": "0009-palindrome-number",
+      "frontend_id": "9",
+      "lang": "java",
+      "slug": "palindrome-number",
+      "submission_id": "413801404",
+      "synced_at": "2026-11-13 12:24:12",
+      "tags": [
+        "数学"
+      ],
+      "title": "回文数"
+    },
+    "414055640": {
+      "difficulty": "Easy",
+      "dir": "LCR122-ti-huan-kong-ge-lcof",
+      "frontend_id": "LCR 122",
+      "lang": "java",
+      "slug": "ti-huan-kong-ge-lcof",
+      "submission_id": "414055640",
+      "synced_at": "2026-11-13 12:25:05",
+      "tags": [
+        "字符串"
+      ],
+      "title": "路径加密"
+    },
+    "414069844": {
+      "difficulty": "Easy",
+      "dir": "LCR123-cong-wei-dao-tou-da-yin-lian-biao-lcof",
+      "frontend_id": "LCR 123",
+      "lang": "java",
+      "slug": "cong-wei-dao-tou-da-yin-lian-biao-lcof",
+      "submission_id": "414069844",
+      "synced_at": "2026-11-13 12:25:07",
+      "tags": [
+        "栈",
+        "递归",
+        "链表",
+        "双指针"
+      ],
+      "title": "图书整理 I"
+    },
+    "414096734": {
+      "difficulty": "Easy",
+      "dir": "LCR125-yong-liang-ge-zhan-shi-xian-dui-lie-lcof",
+      "frontend_id": "LCR 125",
+      "lang": "java",
+      "slug": "yong-liang-ge-zhan-shi-xian-dui-lie-lcof",
+      "submission_id": "414096734",
+      "synced_at": "2026-11-13 12:25:10",
+      "tags": [
+        "栈",
+        "设计",
+        "队列"
+      ],
+      "title": "图书整理 II"
+    },
+    "414120636": {
+      "difficulty": "Easy",
+      "dir": "LCR141-fan-zhuan-lian-biao-lcof",
+      "frontend_id": "LCR 141",
+      "lang": "java",
+      "slug": "fan-zhuan-lian-biao-lcof",
+      "submission_id": "414120636",
+      "synced_at": "2026-11-13 12:25:21",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "训练计划 III"
+    },
+    "415800557": {
+      "difficulty": "Easy",
+      "dir": "LCR147-bao-han-minhan-shu-de-zhan-lcof",
+      "frontend_id": "LCR 147",
+      "lang": "java",
+      "slug": "bao-han-minhan-shu-de-zhan-lcof",
+      "submission_id": "415800557",
+      "synced_at": "2026-11-13 12:25:25",
+      "tags": [
+        "栈",
+        "设计"
+      ],
+      "title": "最小栈"
+    },
+    "415802641": {
+      "difficulty": "Medium",
+      "dir": "0155-min-stack",
+      "frontend_id": "155",
+      "lang": "java",
+      "slug": "min-stack",
+      "submission_id": "415802641",
+      "synced_at": "2026-11-13 12:24:23",
+      "tags": [
+        "栈",
+        "设计"
+      ],
+      "title": "最小栈"
+    },
+    "415880996": {
+      "difficulty": "Medium",
+      "dir": "LCR154-fu-za-lian-biao-de-fu-zhi-lcof",
+      "frontend_id": "LCR 154",
+      "lang": "java",
+      "slug": "fu-za-lian-biao-de-fu-zhi-lcof",
+      "submission_id": "415880996",
+      "synced_at": "2026-11-13 12:25:28",
+      "tags": [
+        "哈希表",
+        "链表"
+      ],
+      "title": "复杂链表的复制"
+    },
+    "415885695": {
+      "difficulty": "Medium",
+      "dir": "0138-copy-list-with-random-pointer",
+      "frontend_id": "138",
+      "lang": "java",
+      "slug": "copy-list-with-random-pointer",
+      "submission_id": "415885695",
+      "synced_at": "2026-11-13 12:24:20",
+      "tags": [
+        "哈希表",
+        "链表"
+      ],
+      "title": "随机链表的复制"
+    },
+    "415921150": {
+      "difficulty": "Easy",
+      "dir": "LCR182-zuo-xuan-zhuan-zi-fu-chuan-lcof",
+      "frontend_id": "LCR 182",
+      "lang": "java",
+      "slug": "zuo-xuan-zhuan-zi-fu-chuan-lcof",
+      "submission_id": "415921150",
+      "synced_at": "2026-11-13 12:25:33",
+      "tags": [
+        "数学",
+        "双指针",
+        "字符串"
+      ],
+      "title": "动态口令"
+    },
+    "416053813": {
+      "difficulty": "Hard",
+      "dir": "LCR183-hua-dong-chuang-kou-de-zui-da-zhi-lcof",
+      "frontend_id": "LCR 183",
+      "lang": "java",
+      "slug": "hua-dong-chuang-kou-de-zui-da-zhi-lcof",
+      "submission_id": "416053813",
+      "synced_at": "2026-11-13 12:25:35",
+      "tags": [
+        "队列",
+        "数组",
+        "滑动窗口",
+        "单调队列",
+        "堆（优先队列）"
+      ],
+      "title": "望远镜中最高的海拔"
+    },
+    "416061242": {
+      "difficulty": "Hard",
+      "dir": "0239-sliding-window-maximum",
+      "frontend_id": "239",
+      "lang": "java",
+      "slug": "sliding-window-maximum",
+      "submission_id": "416061242",
+      "synced_at": "2026-11-13 12:24:25",
+      "tags": [
+        "队列",
+        "数组",
+        "滑动窗口",
+        "单调队列",
+        "堆（优先队列）",
+        "区间最值查询"
+      ],
+      "title": "滑动窗口最大值"
+    },
+    "416252588": {
+      "difficulty": "Medium",
+      "dir": "LCR184-dui-lie-de-zui-da-zhi-lcof",
+      "frontend_id": "LCR 184",
+      "lang": "java",
+      "slug": "dui-lie-de-zui-da-zhi-lcof",
+      "submission_id": "416252588",
+      "synced_at": "2026-11-13 12:25:38",
+      "tags": [
+        "设计",
+        "队列",
+        "单调队列"
+      ],
+      "title": "设计自助结算系统"
+    },
+    "416372916": {
+      "difficulty": "Medium",
+      "dir": "LCR192-ba-zi-fu-chuan-zhuan-huan-cheng-zheng-shu-lcof",
+      "frontend_id": "LCR 192",
+      "lang": "java",
+      "slug": "ba-zi-fu-chuan-zhuan-huan-cheng-zheng-shu-lcof",
+      "submission_id": "416372916",
+      "synced_at": "2026-11-13 12:25:40",
+      "tags": [
+        "字符串"
+      ],
+      "title": "把字符串转换成整数 (atoi)"
+    },
+    "416377370": {
+      "difficulty": "Medium",
+      "dir": "0008-string-to-integer-atoi",
+      "frontend_id": "8",
+      "lang": "java",
+      "slug": "string-to-integer-atoi",
+      "submission_id": "416377370",
+      "synced_at": "2026-11-13 12:24:10",
+      "tags": [
+        "字符串"
+      ],
+      "title": "字符串转换整数 (atoi)"
+    },
+    "416378190": {
+      "difficulty": "Medium",
+      "dir": "LCR138-biao-shi-shu-zhi-de-zi-fu-chuan-lcof",
+      "frontend_id": "LCR 138",
+      "lang": "java",
+      "slug": "biao-shi-shu-zhi-de-zi-fu-chuan-lcof",
+      "submission_id": "416378190",
+      "synced_at": "2026-11-13 12:25:18",
+      "tags": [
+        "字符串"
+      ],
+      "title": "有效数字"
+    },
+    "416415966": {
+      "difficulty": "Easy",
+      "dir": "0070-climbing-stairs",
+      "frontend_id": "70",
+      "lang": "java",
+      "slug": "climbing-stairs",
+      "submission_id": "416415966",
+      "synced_at": "2026-11-13 12:24:16",
+      "tags": [
+        "记忆化",
+        "数学",
+        "动态规划"
+      ],
+      "title": "爬楼梯"
+    },
+    "416508263": {
+      "difficulty": "Hard",
+      "dir": "LCR137-zheng-ze-biao-da-shi-pi-pei-lcof",
+      "frontend_id": "LCR 137",
+      "lang": "java",
+      "slug": "zheng-ze-biao-da-shi-pi-pei-lcof",
+      "submission_id": "416508263",
+      "synced_at": "2026-11-13 12:25:15",
+      "tags": [
+        "递归",
+        "字符串",
+        "动态规划"
+      ],
+      "title": "模糊搜索验证"
+    },
+    "416523059": {
+      "difficulty": "Hard",
+      "dir": "0010-regular-expression-matching",
+      "frontend_id": "10",
+      "lang": "java",
+      "slug": "regular-expression-matching",
+      "submission_id": "416523059",
+      "synced_at": "2026-11-13 12:24:14",
+      "tags": [
+        "递归",
+        "字符串",
+        "动态规划"
+      ],
+      "title": "正则表达式匹配"
+    },
+    "416564822": {
+      "difficulty": "Easy",
+      "dir": "0914-x-of-a-kind-in-a-deck-of-cards",
+      "frontend_id": "914",
+      "lang": "java",
+      "slug": "x-of-a-kind-in-a-deck-of-cards",
+      "submission_id": "416564822",
+      "synced_at": "2026-11-13 12:24:42",
+      "tags": [
+        "数组",
+        "哈希表",
+        "数学",
+        "计数",
+        "最大公约数",
+        "数论",
+        "欧几里得算法"
+      ],
+      "title": "卡牌分组"
+    },
+    "416844221": {
+      "difficulty": "Medium",
+      "dir": "1201-ugly-number-iii",
+      "frontend_id": "1201",
+      "lang": "java",
+      "slug": "ugly-number-iii",
+      "submission_id": "416844221",
+      "synced_at": "2026-11-13 12:24:44",
+      "tags": [
+        "数学",
+        "二分查找",
+        "组合数学",
+        "最大公约数",
+        "数论",
+        "容斥原理",
+        "欧几里得算法",
+        "最小公倍数"
+      ],
+      "title": "丑数 III"
+    },
+    "425114614": {
+      "difficulty": "Medium",
+      "dir": "LCR168-chou-shu-lcof",
+      "frontend_id": "LCR 168",
+      "lang": "java",
+      "slug": "chou-shu-lcof",
+      "submission_id": "425114614",
+      "synced_at": "2026-11-13 12:25:30",
+      "tags": [
+        "哈希表",
+        "数学",
+        "动态规划",
+        "堆（优先队列）"
+      ],
+      "title": "丑数"
+    },
+    "425120158": {
+      "difficulty": "Medium",
+      "dir": "0264-ugly-number-ii",
+      "frontend_id": "264",
+      "lang": "java",
+      "slug": "ugly-number-ii",
+      "submission_id": "425120158",
+      "synced_at": "2026-11-13 12:24:29",
+      "tags": [
+        "哈希表",
+        "数学",
+        "动态规划",
+        "堆（优先队列）"
+      ],
+      "title": "丑数 II"
+    },
     "425445557": {
       "difficulty": "Medium",
       "dir": "LCR185-nge-tou-zi-de-dian-shu-lcof",
@@ -96,12 +503,12 @@
     },
     "426984256": {
       "difficulty": "Easy",
-      "dir": "0226-invert-binary-tree",
-      "frontend_id": "226",
+      "dir": "LCR144-er-cha-shu-de-jing-xiang-lcof",
+      "frontend_id": "LCR 144",
       "lang": "java",
-      "slug": "invert-binary-tree",
+      "slug": "er-cha-shu-de-jing-xiang-lcof",
       "submission_id": "426984256",
-      "synced_at": "2026-11-13 05:15:48",
+      "synced_at": "2026-11-13 12:25:23",
       "tags": [
         "树",
         "深度优先搜索",
@@ -493,12 +900,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-11-13 04:15:18",
+      "synced_at": "2026-11-13 12:25:12",
       "tags": [
         "递归",
         "数学"
@@ -880,19 +1287,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-11-13 04:14:17",
+      "synced_at": "2026-11-13 12:24:59",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -1117,6 +1522,26 @@
       ],
       "title": "两个数对之间的最大乘积差"
     },
+    "496363715": {
+      "difficulty": "Medium",
+      "dir": "LCR060-g5c51o",
+      "frontend_id": "LCR 060",
+      "lang": "java",
+      "slug": "g5c51o",
+      "submission_id": "496363715",
+      "synced_at": "2026-11-13 12:24:57",
+      "tags": [
+        "数组",
+        "哈希表",
+        "分治",
+        "桶排序",
+        "计数",
+        "快速选择",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "前 K 个高频元素"
+    },
     "496365913": {
       "difficulty": "Medium",
       "dir": "0347-top-k-frequent-elements",
@@ -1264,6 +1689,21 @@
       ],
       "title": "使数组唯一的最小增量"
     },
+    "508410086": {
+      "difficulty": "Easy",
+      "dir": "LCR032-dKk3P7",
+      "frontend_id": "LCR 032",
+      "lang": "java",
+      "slug": "dKk3P7",
+      "submission_id": "508410086",
+      "synced_at": "2026-11-13 12:24:50",
+      "tags": [
+        "哈希表",
+        "字符串",
+        "排序"
+      ],
+      "title": "有效的字母异位词"
+    },
     "508558121": {
       "difficulty": "Easy",
       "dir": "1356-sort-integers-by-the-number-of-1-bits",
@@ -1363,6 +1803,22 @@
         "排序"
       ],
       "title": "丢失的数字"
+    },
+    "510038893": {
+      "difficulty": "Medium",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
+      "lang": "java",
+      "slug": "569nqc",
+      "submission_id": "510038893",
+      "synced_at": "2026-11-13 12:24:53",
+      "tags": [
+        "数组",
+        "数学",
+        "字符串",
+        "排序"
+      ],
+      "title": "最小时间差"
     },
     "513671358": {
       "difficulty": "Medium",
@@ -1551,6 +2007,23 @@
         "排序"
       ],
       "title": "完成一半题目"
+    },
+    "516746255": {
+      "difficulty": "Medium",
+      "dir": "LCR076-xx4gT2",
+      "frontend_id": "LCR 076",
+      "lang": "java",
+      "slug": "xx4gT2",
+      "submission_id": "516746255",
+      "synced_at": "2026-11-13 12:25:02",
+      "tags": [
+        "数组",
+        "分治",
+        "快速选择",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "数组中的第 K 个最大元素"
     },
     "516747093": {
       "difficulty": "Medium",
@@ -3521,15 +3994,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-11-13 03:34:57",
+      "synced_at": "2026-11-13 12:24:38",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4633,5 +5105,5 @@
       "title": "两数之和"
     }
   },
-  "updated_at": "2026-11-13 11:58:42"
+  "updated_at": "2026-11-13 12:25:42"
 }

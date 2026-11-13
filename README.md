@@ -24,12 +24,14 @@
 
 | 项目 | 数量 / 位置 |
 | --- | --- |
-| LeetCode 已同步题目数 | 317 |
-| 简单 | 171 |
-| 中等 | 137 |
-| 困难 | 9 |
+| LeetCode 已同步题目数 | 348 |
+| 题库 AC 总数 | 352 |
+| 简单 | 182 |
+| 中等 | 153 |
+| 困难 | 13 |
 | 数据文件 | [synced_ids.json](synced_ids.json) |
 | 按题号索引 | [docs/problems-index.md](docs/problems-index.md) |
 | 代码目录 | [solutions/](solutions/) |
-| 最近更新 | 2026-11-13 12:07 |
+| 同步脚本 | [sync_ac.py](sync_ac.py) |
+| 最近更新 | 2026-11-13 12:25 |
 <!-- LEETCODE_TOPICS_END -->

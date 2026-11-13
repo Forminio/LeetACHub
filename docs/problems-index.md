@@ -1,6 +1,6 @@
 # 按题号索引
 
-共 317 道题目，点击题目名进入对应目录。
+共 348 道题目，点击题目名进入对应目录。
 
 | 编号 | 题目 | 难度 | 标签 | 语言 |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,9 @@
 | 2 | [两数相加](../solutions/0002-add-two-numbers/) | 中等 | 递归、链表、数学 | java |
 | 3 | [无重复字符的最长子串](../solutions/0003-longest-substring-without-repeating-characters/) | 中等 | 哈希表、字符串、滑动窗口 | java |
 | 5 | [最长回文子串](../solutions/0005-longest-palindromic-substring/) | 中等 | 双指针、字符串、动态规划、Manacher 算法 | java |
+| 8 | [字符串转换整数 (atoi)](../solutions/0008-string-to-integer-atoi/) | 中等 | 字符串 | java |
+| 9 | [回文数](../solutions/0009-palindrome-number/) | 简单 | 数学 | java |
+| 10 | [正则表达式匹配](../solutions/0010-regular-expression-matching/) | 困难 | 递归、字符串、动态规划 | java |
 | 11 | [盛最多水的容器](../solutions/0011-container-with-most-water/) | 中等 | 贪心、数组、双指针 | java |
 | 15 | [三数之和](../solutions/0015-3sum/) | 中等 | 数组、双指针、排序 | java |
 | 16 | [最接近的三数之和](../solutions/0016-3sum-closest/) | 中等 | 数组、双指针、排序 | java |
@@ -24,18 +27,17 @@
 | 35 | [搜索插入位置](../solutions/0035-search-insert-position/) | 简单 | 数组、二分查找 | java |
 | 41 | [缺失的第一个正数](../solutions/0041-first-missing-positive/) | 困难 | 数组、哈希表 | java |
 | 45 | [跳跃游戏 II](../solutions/0045-jump-game-ii/) | 中等 | 贪心、数组、动态规划 | java |
-| 50 | [Pow(x, n)](../solutions/0050-powx-n/) | 中等 | 递归、数学 | java |
 | 53 | [最大子数组和](../solutions/0053-maximum-subarray/) | 中等 | 数组、分治、动态规划 | java |
 | 55 | [跳跃游戏](../solutions/0055-jump-game/) | 中等 | 贪心、数组、动态规划 | java |
 | 61 | [旋转链表](../solutions/0061-rotate-list/) | 中等 | 链表、双指针 | java |
 | 69 | [x 的平方根 ](../solutions/0069-sqrtx/) | 简单 | 数学、二分查找、牛顿迭代法 | java |
+| 70 | [爬楼梯](../solutions/0070-climbing-stairs/) | 简单 | 记忆化、数学、动态规划 | java |
 | 74 | [搜索二维矩阵](../solutions/0074-search-a-2d-matrix/) | 中等 | 数组、二分查找、矩阵 | java |
 | 75 | [颜色分类](../solutions/0075-sort-colors/) | 中等 | 数组、双指针、冒泡排序、排序、快速排序 | java |
 | 79 | [单词搜索](../solutions/0079-word-search/) | 中等 | 深度优先搜索、数组、字符串、回溯、矩阵 | java |
 | 80 | [删除有序数组中的重复项 II](../solutions/0080-remove-duplicates-from-sorted-array-ii/) | 中等 | 数组、双指针 | java |
 | 82 | [删除排序链表中的重复元素 II](../solutions/0082-remove-duplicates-from-sorted-list-ii/) | 中等 | 链表、双指针 | java |
 | 83 | [删除排序链表中的重复元素](../solutions/0083-remove-duplicates-from-sorted-list/) | 简单 | 链表 | java |
-| 86 | [分隔链表](../solutions/0086-partition-list/) | 中等 | 链表、双指针 | java |
 | 88 | [合并两个有序数组](../solutions/0088-merge-sorted-array/) | 简单 | 数组、双指针、排序 | java |
 | 92 | [反转链表 II](../solutions/0092-reverse-linked-list-ii/) | 中等 | 链表 | java |
 | 94 | [二叉树的中序遍历](../solutions/0094-binary-tree-inorder-traversal/) | 简单 | 栈、树、深度优先搜索、二叉树 | java |
@@ -51,6 +53,7 @@
 | 129 | [求根节点到叶节点数字之和](../solutions/0129-sum-root-to-leaf-numbers/) | 中等 | 树、深度优先搜索、二叉树 | java |
 | 134 | [加油站](../solutions/0134-gas-station/) | 中等 | 贪心、数组 | java |
 | 135 | [分发糖果](../solutions/0135-candy/) | 困难 | 贪心、数组 | java |
+| 138 | [随机链表的复制](../solutions/0138-copy-list-with-random-pointer/) | 中等 | 哈希表、链表 | java |
 | 141 | [环形链表](../solutions/0141-linked-list-cycle/) | 简单 | 哈希表、链表、双指针、Floyd 判圈算法 | java |
 | 142 | [环形链表 II](../solutions/0142-linked-list-cycle-ii/) | 中等 | 哈希表、链表、双指针、Floyd 判圈算法 | java |
 | 143 | [重排链表](../solutions/0143-reorder-list/) | 中等 | 栈、递归、链表、双指针 | java |
@@ -60,6 +63,7 @@
 | 148 | [排序链表](../solutions/0148-sort-list/) | 中等 | 链表、双指针、分治、排序、归并排序 | java |
 | 151 | [反转字符串中的单词](../solutions/0151-reverse-words-in-a-string/) | 中等 | 双指针、字符串 | java |
 | 153 | [寻找旋转排序数组中的最小值](../solutions/0153-find-minimum-in-rotated-sorted-array/) | 中等 | 数组、二分查找 | java |
+| 155 | [最小栈](../solutions/0155-min-stack/) | 中等 | 栈、设计 | java |
 | 160 | [相交链表](../solutions/0160-intersection-of-two-linked-lists/) | 简单 | 哈希表、链表、双指针 | java |
 | 162 | [寻找峰值](../solutions/0162-find-peak-element/) | 中等 | 数组、二分查找 | java |
 | 164 | [最大间距](../solutions/0164-maximum-gap/) | 中等 | 数组、桶排序、基数排序、排序、抽屉原理 | java |
@@ -85,12 +89,13 @@
 | 217 | [存在重复元素](../solutions/0217-contains-duplicate/) | 简单 | 数组、哈希表、排序 | java |
 | 219 | [存在重复元素 II](../solutions/0219-contains-duplicate-ii/) | 简单 | 数组、哈希表、滑动窗口 | java |
 | 222 | [完全二叉树的节点个数](../solutions/0222-count-complete-tree-nodes/) | 中等 | 位运算、树、二分查找、二叉树 | java |
-| 226 | [翻转二叉树](../solutions/0226-invert-binary-tree/) | 简单 | 树、深度优先搜索、广度优先搜索、二叉树 | java |
 | 229 | [多数元素 II](../solutions/0229-majority-element-ii/) | 中等 | 数组、哈希表、计数、排序、摩尔投票算法 | java |
 | 234 | [回文链表](../solutions/0234-palindrome-linked-list/) | 简单 | 栈、递归、链表、双指针 | java |
 | 237 | [删除链表中的节点](../solutions/0237-delete-node-in-a-linked-list/) | 中等 | 链表 | java |
+| 239 | [滑动窗口最大值](../solutions/0239-sliding-window-maximum/) | 困难 | 队列、数组、滑动窗口、单调队列、堆（优先队列）、区间最值查询 | java |
 | 242 | [有效的字母异位词](../solutions/0242-valid-anagram/) | 简单 | 哈希表、字符串、排序 | java |
 | 262 | [行程和用户](../solutions/0262-trips-and-users/) | 困难 | 数据库 | mysql |
+| 264 | [丑数 II](../solutions/0264-ugly-number-ii/) | 中等 | 哈希表、数学、动态规划、堆（优先队列） | java |
 | 268 | [丢失的数字](../solutions/0268-missing-number/) | 简单 | 位运算、数组、哈希表、数学、二分查找、排序 | java |
 | 274 | [H 指数](../solutions/0274-h-index/) | 中等 | 数组、计数排序、排序 | java |
 | 278 | [第一个错误的版本](../solutions/0278-first-bad-version/) | 简单 | 二分查找、交互 | java |
@@ -141,14 +146,18 @@
 | 610 | [判断三角形](../solutions/0610-triangle-judgement/) | 简单 | 数据库 | mysql |
 | 619 | [只出现一次的最大数字](../solutions/0619-biggest-single-number/) | 简单 | 数据库 | mysql |
 | 620 | [有趣的电影](../solutions/0620-not-boring-movies/) | 简单 | 数据库 | mysql |
+| 622 | [设计循环队列](../solutions/0622-design-circular-queue/) | 中等 | 设计、队列、数组、链表 | java |
 | 626 | [换座位](../solutions/0626-exchange-seats/) | 中等 | 数据库 | mysql |
 | 627 | [变更性别](../solutions/0627-swap-sex-of-employees/) | 简单 | 数据库 | mysql |
+| 633 | [平方数之和](../solutions/0633-sum-of-square-numbers/) | 中等 | 数学、双指针、二分查找 | java |
 | 643 | [子数组最大平均数 I](../solutions/0643-maximum-average-subarray-i/) | 简单 | 数组、滑动窗口 | java |
 | 645 | [错误的集合](../solutions/0645-set-mismatch/) | 简单 | 位运算、数组、哈希表、排序 | java |
 | 653 | [两数之和 IV - 输入二叉搜索树](../solutions/0653-two-sum-iv-input-is-a-bst/) | 简单 | 树、深度优先搜索、广度优先搜索、二叉搜索树、哈希表、双指针、二叉树 | java |
 | 671 | [二叉树中第二小的节点](../solutions/0671-second-minimum-node-in-a-binary-tree/) | 简单 | 树、深度优先搜索、二叉树 | java |
 | 692 | [前K个高频单词](../solutions/0692-top-k-frequent-words/) | 中等 | 字典树、数组、哈希表、字符串、桶排序、计数、排序、堆（优先队列） | java |
+| 704 | [二分查找](../solutions/0704-binary-search/) | 简单 | 数组、二分查找 | java |
 | 714 | [买卖股票的最佳时机含手续费](../solutions/0714-best-time-to-buy-and-sell-stock-with-transaction-fee/) | 中等 | 贪心、数组、动态规划 | java |
+| 725 | [分隔链表](../solutions/0725-split-linked-list-in-parts/) | 中等 | 链表 | java |
 | 747 | [至少是其他数字两倍的最大数](../solutions/0747-largest-number-at-least-twice-of-others/) | 简单 | 数组、排序 | java |
 | 771 | [宝石与石头](../solutions/0771-jewels-and-stones/) | 简单 | 哈希表、字符串 | java |
 | 791 | [自定义字符串排序](../solutions/0791-custom-sort-string/) | 中等 | 哈希表、字符串、排序 | java |
@@ -158,6 +167,7 @@
 | 876 | [链表的中间结点](../solutions/0876-middle-of-the-linked-list/) | 简单 | 链表、双指针 | java |
 | 888 | [公平的糖果交换](../solutions/0888-fair-candy-swap/) | 简单 | 数组、哈希表、二分查找、排序 | java |
 | 905 | [按奇偶排序数组](../solutions/0905-sort-array-by-parity/) | 简单 | 数组、双指针、排序 | java |
+| 914 | [卡牌分组](../solutions/0914-x-of-a-kind-in-a-deck-of-cards/) | 简单 | 数组、哈希表、数学、计数、最大公约数、数论、欧几里得算法 | java |
 | 922 | [按奇偶排序数组 II](../solutions/0922-sort-array-by-parity-ii/) | 简单 | 数组、双指针、排序 | java |
 | 945 | [使数组唯一的最小增量](../solutions/0945-minimum-increment-to-make-array-unique/) | 中等 | 贪心、数组、计数、排序 | java |
 | 973 | [最接近原点的 K 个点](../solutions/0973-k-closest-points-to-origin/) | 中等 | 几何、数组、数学、分治、快速选择、排序、堆（优先队列）、K-D Tree | java |
@@ -172,7 +182,6 @@
 | 1070 | [产品销售分析 III](../solutions/1070-product-sales-analysis-iii/) | 中等 | 数据库 | mysql |
 | 1075 | [项目员工 I](../solutions/1075-project-employees-i/) | 简单 | 数据库 | mysql |
 | 1084 | [销售分析 III](../solutions/1084-sales-analysis-iii/) | 简单 | 数据库 | mysql |
-| 1122 | [数组的相对排序](../solutions/1122-relative-sort-array/) | 简单 | 数组、哈希表、冒泡排序、计数排序、排序、快速排序 | java |
 | 1141 | [查询近 30 天活跃用户数 I](../solutions/1141-user-activity-for-the-past-30-days-i/) | 简单 | 数据库 | mysql |
 | 1148 | [文章浏览 I](../solutions/1148-article-views-i/) | 简单 | 数据库 | mysql |
 | 1158 | [市场分析 I](../solutions/1158-market-analysis-i/) | 中等 | 数据库 | mysql |
@@ -181,6 +190,7 @@
 | 1179 | [重新格式化部门表](../solutions/1179-reformat-department-table/) | 简单 | 数据库 | mysql |
 | 1193 | [每月交易 I](../solutions/1193-monthly-transactions-i/) | 中等 | 数据库 | mysql |
 | 1200 | [最小绝对差](../solutions/1200-minimum-absolute-difference/) | 简单 | 数组、排序 | java |
+| 1201 | [丑数 III](../solutions/1201-ugly-number-iii/) | 中等 | 数学、二分查找、组合数学、最大公约数、数论、容斥原理、欧几里得算法、最小公倍数 | java |
 | 1204 | [最后一个能进入巴士的人](../solutions/1204-last-person-to-fit-in-the-bus/) | 中等 | 数据库 | mysql |
 | 1211 | [查询结果的质量和占比](../solutions/1211-queries-quality-and-percentage/) | 简单 | 数据库 | mysql |
 | 1251 | [平均售价](../solutions/1251-average-selling-price/) | 简单 | 数据库 | mysql |
@@ -233,6 +243,7 @@
 | 1757 | [可回收且低脂的产品](../solutions/1757-recyclable-and-low-fat-products/) | 简单 | 数据库 | mysql |
 | 1789 | [员工的直属部门](../solutions/1789-primary-department-for-each-employee/) | 简单 | 数据库 | mysql |
 | 1795 | [每个产品在不同商店的价格](../solutions/1795-rearrange-products-table/) | 简单 | 数据库 | mysql |
+| 1806 | [还原排列的最少操作步数](../solutions/1806-minimum-number-of-operations-to-reinitialize-a-permutation/) | 中等 | 数组、数学、模拟 | java |
 | 1812 | [判断国际象棋棋盘中一个格子的颜色](../solutions/1812-determine-color-of-a-chessboard-square/) | 简单 | 数学、字符串 | java |
 | 1832 | [判断句子是否为全字母句](../solutions/1832-check-if-the-sentence-is-pangram/) | 简单 | 哈希表、字符串 | java |
 | 1846 | [减小和重新排列数组后的最大元素](../solutions/1846-maximum-element-after-decreasing-and-rearranging/) | 中等 | 贪心、数组、排序 | java |
@@ -285,21 +296,36 @@
 | 3793 | [查找高 tokens 使用量的用户](../solutions/3793-find-users-with-high-token-usage/) | 简单 | - | mysql |
 | LCP 44 | [开幕式焰火](../solutions/LCP44-sZ59z6/) | 简单 | 树、深度优先搜索、广度优先搜索、哈希表、二叉树 | java |
 | LCR 029 | [循环有序列表的插入](../solutions/LCR029-4ueAj6/) | 中等 | 链表 | java |
+| LCR 032 | [有效的字母异位词](../solutions/LCR032-dKk3P7/) | 简单 | 哈希表、字符串、排序 | java |
+| LCR 035 | [最小时间差](../solutions/LCR035-569nqc/) | 中等 | 数组、数学、字符串、排序 | java |
+| LCR 060 | [前 K 个高频元素](../solutions/LCR060-g5c51o/) | 中等 | 数组、哈希表、分治、桶排序、计数、快速选择、排序、堆（优先队列） | java |
+| LCR 075 | [数组的相对排序](../solutions/LCR075-0H97ZC/) | 简单 | 数组、哈希表、计数排序、排序 | java |
+| LCR 076 | [数组中的第 K 个最大元素](../solutions/LCR076-xx4gT2/) | 中等 | 数组、分治、快速选择、排序、堆（优先队列） | java |
 | LCR 120 | [寻找文件副本](../solutions/LCR120-shu-zu-zhong-zhong-fu-de-shu-zi-lcof/) | 简单 | 数组、哈希表、排序 | java |
+| LCR 122 | [路径加密](../solutions/LCR122-ti-huan-kong-ge-lcof/) | 简单 | 字符串 | java |
+| LCR 123 | [图书整理 I](../solutions/LCR123-cong-wei-dao-tou-da-yin-lian-biao-lcof/) | 简单 | 栈、递归、链表、双指针 | java |
 | LCR 124 | [推理二叉树](../solutions/LCR124-zhong-jian-er-cha-shu-lcof/) | 中等 | 树、数组、哈希表、分治、二叉树 | java |
+| LCR 125 | [图书整理 II](../solutions/LCR125-yong-liang-ge-zhan-shi-xian-dui-lie-lcof/) | 简单 | 栈、设计、队列 | java |
 | LCR 126 | [斐波那契数](../solutions/LCR126-fei-bo-na-qi-shu-lie-lcof/) | 简单 | 记忆化、数学、动态规划 | java |
 | LCR 127 | [跳跃训练](../solutions/LCR127-qing-wa-tiao-tai-jie-wen-ti-lcof/) | 简单 | 记忆化、数学、动态规划 | java |
 | LCR 129 | [字母迷宫](../solutions/LCR129-ju-zhen-zhong-de-lu-jing-lcof/) | 中等 | 数组、字符串、回溯、矩阵 | java |
 | LCR 130 | [衣橱整理](../solutions/LCR130-ji-qi-ren-de-yun-dong-fan-wei-lcof/) | 中等 | 深度优先搜索、广度优先搜索、动态规划 | java |
+| LCR 134 | [Pow(x, n)](../solutions/LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof/) | 中等 | 递归、数学 | java |
 | LCR 135 | [报数](../solutions/LCR135-da-yin-cong-1dao-zui-da-de-nwei-shu-lcof/) | 简单 | 数组、数学 | java |
+| LCR 137 | [模糊搜索验证](../solutions/LCR137-zheng-ze-biao-da-shi-pi-pei-lcof/) | 困难 | 递归、字符串、动态规划 | java |
+| LCR 138 | [有效数字](../solutions/LCR138-biao-shi-shu-zhi-de-zi-fu-chuan-lcof/) | 中等 | 字符串 | java |
 | LCR 139 | [训练计划 I](../solutions/LCR139-diao-zheng-shu-zu-shun-xu-shi-qi-shu-wei-yu-ou-shu-qian-mian-lcof/) | 简单 | 数组、双指针、排序 | java |
+| LCR 141 | [训练计划 III](../solutions/LCR141-fan-zhuan-lian-biao-lcof/) | 简单 | 递归、链表 | java |
 | LCR 143 | [子结构判断](../solutions/LCR143-shu-de-zi-jie-gou-lcof/) | 中等 | 树、深度优先搜索、二叉树 | java |
+| LCR 144 | [翻转二叉树](../solutions/LCR144-er-cha-shu-de-jing-xiang-lcof/) | 简单 | 树、深度优先搜索、广度优先搜索、二叉树 | java |
 | LCR 145 | [判断对称二叉树](../solutions/LCR145-dui-cheng-de-er-cha-shu-lcof/) | 简单 | 树、深度优先搜索、广度优先搜索、二叉树 | java |
+| LCR 147 | [最小栈](../solutions/LCR147-bao-han-minhan-shu-de-zhan-lcof/) | 简单 | 栈、设计 | java |
 | LCR 149 | [彩灯装饰记录 I](../solutions/LCR149-cong-shang-dao-xia-da-yin-er-cha-shu-lcof/) | 中等 | 树、广度优先搜索、二叉树 | java |
 | LCR 150 | [彩灯装饰记录 II](../solutions/LCR150-cong-shang-dao-xia-da-yin-er-cha-shu-ii-lcof/) | 简单 | 树、广度优先搜索、二叉树 | java |
 | LCR 151 | [彩灯装饰记录 III](../solutions/LCR151-cong-shang-dao-xia-da-yin-er-cha-shu-iii-lcof/) | 中等 | 树、广度优先搜索、二叉树 | java |
 | LCR 152 | [验证二叉搜索树的后序遍历序列](../solutions/LCR152-er-cha-sou-suo-shu-de-hou-xu-bian-li-xu-lie-lcof/) | 中等 | 栈、树、二叉搜索树、递归、数组、二叉树、单调栈 | java |
 | LCR 153 | [二叉树中和为目标值的路径](../solutions/LCR153-er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof/) | 中等 | 树、深度优先搜索、回溯、二叉树 | java |
+| LCR 154 | [复杂链表的复制](../solutions/LCR154-fu-za-lian-biao-de-fu-zhi-lcof/) | 中等 | 哈希表、链表 | java |
 | LCR 155 | [将二叉搜索树转化为排序的双向链表](../solutions/LCR155-er-cha-sou-suo-shu-yu-shuang-xiang-lian-biao-lcof/) | 中等 | 栈、树、深度优先搜索、二叉搜索树、链表、二叉树、双向链表 | java |
 | LCR 157 | [套餐内商品的排列顺序](../solutions/LCR157-zi-fu-chuan-de-pai-lie-lcof/) | 中等 | 字符串、回溯 | java |
 | LCR 158 | [库存管理 II](../solutions/LCR158-shu-zu-zhong-chu-xian-ci-shu-chao-guo-yi-ban-de-shu-zi-lcof/) | 简单 | 数组、哈希表、分治、计数、排序 | java |
@@ -309,13 +335,18 @@
 | LCR 165 | [解密数字](../solutions/LCR165-ba-shu-zi-fan-yi-cheng-zi-fu-chuan-lcof/) | 中等 | 字符串、动态规划 | java |
 | LCR 166 | [珠宝的最高价值](../solutions/LCR166-li-wu-de-zui-da-jie-zhi-lcof/) | 中等 | 数组、动态规划、矩阵 | java |
 | LCR 167 | [招式拆解 I](../solutions/LCR167-zui-chang-bu-han-zhong-fu-zi-fu-de-zi-zi-fu-chuan-lcof/) | 中等 | 哈希表、字符串、滑动窗口 | java |
+| LCR 168 | [丑数](../solutions/LCR168-chou-shu-lcof/) | 中等 | 哈希表、数学、动态规划、堆（优先队列） | java |
 | LCR 169 | [招式拆解 II](../solutions/LCR169-di-yi-ge-zhi-chu-xian-yi-ci-de-zi-fu-lcof/) | 简单 | 队列、哈希表、字符串、计数 | java |
 | LCR 174 | [寻找二叉搜索树中的目标节点](../solutions/LCR174-er-cha-sou-suo-shu-de-di-kda-jie-dian-lcof/) | 简单 | 树、深度优先搜索、二叉搜索树、二叉树 | java |
 | LCR 175 | [计算二叉树的深度](../solutions/LCR175-er-cha-shu-de-shen-du-lcof/) | 简单 | 树、深度优先搜索、广度优先搜索、二叉树 | java |
 | LCR 176 | [判断是否为平衡二叉树](../solutions/LCR176-ping-heng-er-cha-shu-lcof/) | 简单 | 树、深度优先搜索、二叉树 | java |
+| LCR 182 | [动态口令](../solutions/LCR182-zuo-xuan-zhuan-zi-fu-chuan-lcof/) | 简单 | 数学、双指针、字符串 | java |
+| LCR 183 | [望远镜中最高的海拔](../solutions/LCR183-hua-dong-chuang-kou-de-zui-da-zhi-lcof/) | 困难 | 队列、数组、滑动窗口、单调队列、堆（优先队列） | java |
+| LCR 184 | [设计自助结算系统](../solutions/LCR184-dui-lie-de-zui-da-zhi-lcof/) | 中等 | 设计、队列、单调队列 | java |
 | LCR 185 | [统计结果概率](../solutions/LCR185-nge-tou-zi-de-dian-shu-lcof/) | 中等 | 数学、动态规划、概率与统计 | java |
 | LCR 188 | [买卖芯片的最佳时机](../solutions/LCR188-gu-piao-de-zui-da-li-run-lcof/) | 中等 | 数组、动态规划 | java |
 | LCR 189 | [设计机械累加器](../solutions/LCR189-qiu-12n-lcof/) | 中等 | 位运算、递归、脑筋急转弯 | java |
+| LCR 192 | [把字符串转换成整数 (atoi)](../solutions/LCR192-ba-zi-fu-chuan-zhuan-huan-cheng-zheng-shu-lcof/) | 中等 | 字符串 | java |
 | LCR 193 | [二叉搜索树的最近公共祖先](../solutions/LCR193-er-cha-sou-suo-shu-de-zui-jin-gong-gong-zu-xian-lcof/) | 简单 | 树、深度优先搜索、二叉搜索树、二叉树 | java |
 | LCR 194 | [二叉树的最近公共祖先](../solutions/LCR194-er-cha-shu-de-zui-jin-gong-gong-zu-xian-lcof/) | 简单 | 树、深度优先搜索、二叉树 | java |
 | LCS 02 | [完成一半题目](../solutions/LCS02-WqXACV/) | 简单 | 贪心、数组、哈希表、排序 | java |
