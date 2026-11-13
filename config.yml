@@ -1,0 +1,35 @@
+# ============================================================
+# LeetACHub 全局配置
+# 只改这个文件即可，不用动 tools/ 下的 py 代码。
+#
+# 注意：每日运行时间无法在这里配置。
+# GitHub Actions 只认 .github/workflows/leetcode_daily.yml 里
+# on.schedule.cron 的表达式，改时间请去那个文件（文件内有换算说明）。
+# ============================================================
+
+sync:
+  page_size: 20            # 提交记录每页条数
+  max_pages: 500           # 最多翻多少页（接口 offset 上限 2000，实际约 101 页自动停）
+  max_new_per_run: 60      # 单次最多同步多少道题（平台取代码配额约 60 次/窗口）
+  detail_delay: 1.5        # 两次取代码之间的间隔（秒）
+  lookup_delay: 0.3        # 按题补查提交记录的间隔（秒）
+  rate_limit_wait: 60      # 被限流后等待多久（秒）
+  rate_limit_retries: 1    # 被限流后最多重试几次
+
+daily:
+  problem_slug: two-sum    # 保底提交的题目 slug
+  lang: java               # 保底提交使用的语言
+  poll_interval: 3         # 判题结果轮询间隔（秒）
+  poll_max_attempts: 40    # 最多轮询次数
+
+progress:
+  enabled: true            # 是否生成 SVG 进度条
+  ac_total: 352            # 题库 AC 总数兜底值；台账里有真实值时会优先使用
+
+paths:
+  solutions: problems                    # 题解代码目录
+  synced: synced_ids.json                 # 同步台账
+  readme: README.md                       # 根导航（必须大写）
+  index: docs/problems-index.md           # 按题号索引
+  daily_log: docs/submission-log.md       # 每日保底提交日志
+  progress_svg: docs/assets/progress.svg  # 进度条图片

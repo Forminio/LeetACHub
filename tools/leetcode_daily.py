@@ -5,7 +5,7 @@
 通过环境变量 MODE 区分两种运行模式：
 - MODE=remind  （北京时间 19:00）：今日没有 AC 记录时发送提醒邮件，不做提交；
 - MODE=fallback（北京时间 22:00）：今日没有 AC 记录时向 two-sum 提交 Java 代码，
-  提交后发送结果邮件并写入 submission_log.md。
+  提交后发送结果邮件并写入 docs/submission-log.md。
 
 流程：
 1. 读取并校验环境变量（LeetCode 凭据 + SMTP 配置 + MODE）；
@@ -30,20 +30,24 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from config import Config
+
 # ----------------------------- 常量配置 -----------------------------
+
+CFG = Config.load()
 
 BASE_URL = "https://leetcode.cn"
 GRAPHQL_URL = f"{BASE_URL}/graphql/"
 SUBMIT_URL = BASE_URL + "/problems/{slug}/submit/"
 CHECK_URL = BASE_URL + "/submissions/detail/{submission_id}/check/"
 
-PROBLEM_SLUG = "two-sum"      # 保底提交的题目 slug
-LANG = "java"                 # 提交使用的语言
-TIMEOUT = 30                  # 所有 HTTP 请求统一 30 秒超时
-POLL_INTERVAL = 3             # 判题结果轮询间隔（秒）
-POLL_MAX_ATTEMPTS = 40        # 最多轮询次数
+PROBLEM_SLUG = CFG.problem_slug   # 保底提交的题目 slug
+LANG = CFG.lang                   # 提交使用的语言
+TIMEOUT = 30                      # 所有 HTTP 请求统一 30 秒超时
+POLL_INTERVAL = CFG.poll_interval         # 判题结果轮询间隔（秒）
+POLL_MAX_ATTEMPTS = CFG.poll_max_attempts  # 最多轮询次数
 
-LOG_FILE = "submission_log.md"  # 保底提交日志
+LOG_FILE = CFG.daily_log          # 保底提交日志（docs/submission-log.md）
 LOG_HEADER = (
     "# LeetCode 每日自动提交日志\n\n"
     "| 北京时间 | 题目 | 语言 | 结果 | 提交 ID |\n"
@@ -143,18 +147,19 @@ def to_beijing_date(timestamp) -> date | None:
         return None
 
 def write_log(status: str, submission_id: str = "-") -> None:
-    """把保底提交结果追加到 submission_log.md，供工作流提交回仓库。"""
+    """把保底提交结果追加到 docs/submission-log.md，供工作流提交回仓库。"""
     line = (
         f"| {datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} "
         f"| {PROBLEM_SLUG} | {LANG} | {status} | {submission_id or '-'} |\n"
     )
     try:
-        need_header = (not os.path.exists(LOG_FILE)) or os.path.getsize(LOG_FILE) == 0
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+        need_header = (not LOG_FILE.exists()) or LOG_FILE.stat().st_size == 0
         with open(LOG_FILE, "a", encoding="utf-8") as fh:
             if need_header:
                 fh.write(LOG_HEADER)
             fh.write(line)
-        log(f"结果已写入 {LOG_FILE}")
+        log(f"结果已写入 {CFG.rel(LOG_FILE)}")
     except OSError as exc:
         print(f"[ERROR] 写入日志失败: {exc}", file=sys.stderr)
 

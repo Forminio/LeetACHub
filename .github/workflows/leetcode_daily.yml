@@ -1,10 +1,14 @@
 name: LeetCode Daily Sync
 
+# 每日运行时间只能写在这里（GitHub 只读取 workflow 里的 cron），
+# 其余参数（每轮同步多少题、保底题目、路径等）都在仓库根目录的 config.yml 里改。
+#
+# cron 使用 UTC 时间，北京时间 = UTC + 8：
+#   "0 11 * * *" -> 北京时间 19:00，同步 + 提醒
+#   "0 14 * * *" -> 北京时间 22:00，同步 + 保底提交
 on:
   schedule:
-    # UTC 11:00 = 北京时间 19:00，同步 + 提醒
     - cron: "0 11 * * *"
-    # UTC 14:00 = 北京时间 22:00，同步 + 保底提交
     - cron: "0 14 * * *"
   # 手动触发，默认按 remind 模式运行
   workflow_dispatch:
@@ -36,7 +40,7 @@ jobs:
 
       # 安装脚本依赖
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests pyyaml
 
       # 根据 cron 表达式判断运行模式：22:00 那次为 fallback，其余为 remind
       - name: Resolve MODE
@@ -49,13 +53,18 @@ jobs:
           fi
           echo "本次模式: $(cat "$GITHUB_OUTPUT")"
 
-      # 同步 AC 代码、生成标签索引
+      # 同步 AC 代码、刷新 README / docs 索引、生成 SVG 进度条
       - name: Sync AC solutions
         env:
           LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
           LEETCODE_CSRFTOKEN: ${{ secrets.LEETCODE_CSRFTOKEN }}
           LEETCODE_USERNAME: ${{ secrets.LEETCODE_USERNAME }}
-        run: python sync_ac.py
+        run: python tools/sync_ac.py
+
+      # 兜底再生成一次进度条（同步失败时也能保证图片存在）
+      - name: Generate progress bar
+        if: always()
+        run: python tools/gen_progress.py
 
       # 提醒或保底提交，MODE 由上一步决定
       - name: Remind or fallback submit
@@ -70,7 +79,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python leetcode_daily.py
+        run: python tools/leetcode_daily.py
 
       # 无论前面成功与否，都把产物提交回仓库
       - name: Commit changes

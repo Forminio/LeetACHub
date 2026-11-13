@@ -13,44 +13,32 @@ from pathlib import Path
 
 import requests
 
-# ---------------- 路径 ----------------
-def find_repo_root() -> Path:
-    """从脚本所在目录向上找 .git 定位仓库根，脚本放哪个子文件夹都能用。"""
-    here = Path(__file__).resolve().parent
-    for candidate in (here, *here.parents):
-        if (candidate / ".git").exists():
-            return candidate
-    return here
+from config import Config
 
-BASE_DIR = find_repo_root()
+# ---------------- 路径 / 配置 ----------------
+CFG = Config.load()
+BASE_DIR = CFG.root
+rel = CFG.rel
 
-def rel(path: Path) -> str:
-    """相对仓库根的路径，用于 README 里的链接。"""
-    try:
-        return path.resolve().relative_to(BASE_DIR).as_posix()
-    except ValueError:
-        return path.as_posix()
-
-# ---------------- 配置 ----------------
 GRAPHQL_URL = "https://leetcode.cn/graphql/"
 TIMEOUT = 30
 RETRY_TIMES = 3
 RETRY_DELAY = 1.0
 
-PAGE_SIZE = 20            # 提交记录每页条数
-MAX_PAGES = 500           # 提交记录 offset 上限 2000，实际约第 101 页自动停
-PROBLEM_PAGE_SIZE = 100   # 题库每页条数
-MAX_PROBLEM_PAGES = 60    # 最多 60 页 x 100 题
-MAX_NEW_PER_RUN = 60      # 单次最多写入多少道题，与平台配额对齐
-DETAIL_DELAY = 1.5        # 两次取代码之间的间隔（秒）
-LOOKUP_DELAY = 0.3        # 按题补查提交记录的间隔（秒）
-RATE_LIMIT_WAIT = 60      # 被限流后等待多久（秒）
-RATE_LIMIT_RETRIES = 1    # 被限流后最多重试几次
+PAGE_SIZE = CFG.page_size            # 提交记录每页条数
+MAX_PAGES = CFG.max_pages            # 提交记录 offset 上限 2000，实际约第 101 页自动停
+PROBLEM_PAGE_SIZE = 100              # 题库每页条数
+MAX_PROBLEM_PAGES = 60               # 最多 60 页 x 100 题
+MAX_NEW_PER_RUN = CFG.max_new_per_run  # 单次最多写入多少道题
+DETAIL_DELAY = CFG.detail_delay      # 两次取代码之间的间隔（秒）
+LOOKUP_DELAY = CFG.lookup_delay      # 按题补查提交记录的间隔（秒）
+RATE_LIMIT_WAIT = CFG.rate_limit_wait
+RATE_LIMIT_RETRIES = CFG.rate_limit_retries
 
-SYNCED_FILE = BASE_DIR / "synced_ids.json"
-SOLUTIONS_DIR = BASE_DIR / "solutions"
-README_FILE = BASE_DIR / "README.md"
-INDEX_FILE = BASE_DIR / "docs" / "problems-index.md"
+SYNCED_FILE = CFG.synced_file
+SOLUTIONS_DIR = CFG.solutions_dir
+README_FILE = CFG.readme_file
+INDEX_FILE = CFG.index_file
 SCRIPT_FILE = Path(__file__).resolve()
 
 TOPICS_START = "<!-- LEETCODE_TOPICS_START -->"
@@ -459,9 +447,10 @@ def load_synced() -> dict:
         return out
     return {}
 
-def save_synced(items: dict) -> None:
+def save_synced(items: dict, ac_total: int = 0) -> None:
     payload = {
         "updated_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
+        "ac_total": ac_total or AC_TOTAL,
         "items": items,
     }
     SYNCED_FILE.write_text(
@@ -550,11 +539,12 @@ def build_overview(items: dict) -> str:
             counts[key] += 1
     other = len(rows) - sum(counts.values())
     updated = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+    ac_total = AC_TOTAL or CFG.progress_ac_total
     lines = [
         "| 项目 | 数量 / 位置 |",
         "| --- | --- |",
         f"| LeetCode 已同步题目数 | {len(rows)} |",
-        f"| 题库 AC 总数 | {AC_TOTAL} |",
+        f"| 题库 AC 总数 | {ac_total} |",
         f"| 简单 | {counts['Easy']} |",
         f"| 中等 | {counts['Medium']} |",
         f"| 困难 | {counts['Hard']} |",
@@ -610,7 +600,10 @@ def target_readme() -> Path:
 
 def update_root_readme(index_md: str) -> None:
     path = target_readme()
-    block = f"{TOPICS_START}\n## 当前索引\n\n{index_md}\n{TOPICS_END}"
+    progress = ""
+    if CFG.progress_enabled:
+        progress = f"![同步进度]({rel(CFG.progress_svg)})\n\n"
+    block = f"{TOPICS_START}\n{progress}## 当前索引\n\n{index_md}\n{TOPICS_END}"
     if path.exists():
         text = path.read_text(encoding="utf-8")
     else:
@@ -624,6 +617,19 @@ def update_root_readme(index_md: str) -> None:
     path.write_text(new_text, encoding="utf-8")
 
 # ---------------- 主流程 ----------------
+def finalize(synced: dict) -> None:
+    """落盘台账，再刷新进度条、README 概览与按题号索引。"""
+    save_synced(synced, AC_TOTAL)
+    if CFG.progress_enabled:
+        try:
+            from gen_progress import generate
+
+            generate(CFG, AC_TOTAL)
+        except Exception as exc:  # 进度条失败不影响同步结果
+            log(f"[WARN] 生成进度条失败: {exc}")
+    update_root_readme(build_overview(synced))
+    write_problem_index(synced)
+
 def main() -> int:
     global AC_TOTAL
 
@@ -686,9 +692,7 @@ def main() -> int:
 
     if not todo:
         log(f"没有需要同步的新 AC 记录（已同步 {len(synced)} / 题库 AC {AC_TOTAL}）")
-        save_synced(synced)
-        update_root_readme(build_overview(synced))
-        write_problem_index(synced)
+        finalize(synced)
         return 0
 
     if len(todo) > MAX_NEW_PER_RUN:
@@ -730,9 +734,7 @@ def main() -> int:
         log(f"已同步 {rec['frontend_id']}. {rec['title']} ({rec['lang']}) -> {rel(directory)}")
         time.sleep(DETAIL_DELAY)
 
-    save_synced(synced)
-    update_root_readme(build_overview(synced))
-    write_problem_index(synced)
+    finalize(synced)
     log(f"本次同步 {written} 道，仓库累计 {len(synced)} / 题库 AC {AC_TOTAL} 道")
     return 0
 
