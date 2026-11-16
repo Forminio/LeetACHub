@@ -9,9 +9,9 @@
 
 | 项目 | 数量 / 位置 |
 | --- | --- |
-| LeetCode 已同步题目数 | 348 |
+| LeetCode 已同步题目数 | 349 |
 | 题库 AC 总数 | 352 |
-| 简单 | 182 |
+| 简单 | 183 |
 | 中等 | 153 |
 | 困难 | 13 |
 | 覆盖专题 | 70 |
@@ -20,7 +20,7 @@
 | 按专题索引 | [docs/problems-by-topic.md](docs/problems-by-topic.md) |
 | 代码目录 | [problems/](problems/) |
 | 同步脚本 | [tools/sync_ac.py](tools/sync_ac.py) |
-| 最近更新 | 2026-11-15 23:22 |
+| 最近更新 | 2026-11-16 21:26 |
 <!-- LEETCODE_TOPICS_END -->
 
 ## 仓库结构
