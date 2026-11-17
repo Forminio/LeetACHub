@@ -901,12 +901,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
-      "frontend_id": "LCR 134",
+      "dir": "0050-powx-n",
+      "frontend_id": "50",
       "lang": "java",
-      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "slug": "powx-n",
       "submission_id": "429748157",
-      "synced_at": "2026-11-17 22:13:01",
+      "synced_at": "2026-11-18 01:24:27",
       "tags": [
         "递归",
         "数学"
@@ -1288,17 +1288,19 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "LCR075-0H97ZC",
-      "frontend_id": "LCR 075",
+      "dir": "1122-relative-sort-array",
+      "frontend_id": "1122",
       "lang": "java",
-      "slug": "0H97ZC",
+      "slug": "relative-sort-array",
       "submission_id": "481911493",
-      "synced_at": "2026-11-17 22:12:59",
+      "synced_at": "2026-11-18 01:24:43",
       "tags": [
         "数组",
         "哈希表",
+        "冒泡排序",
         "计数排序",
-        "排序"
+        "排序",
+        "快速排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3317,19 +3319,6 @@
       ],
       "title": "最后一个能进入巴士的人"
     },
-    "584476597": {
-      "difficulty": "Easy",
-      "dir": "0577-employee-bonus",
-      "frontend_id": "577",
-      "lang": "mysql",
-      "slug": "employee-bonus",
-      "submission_id": "584476597",
-      "synced_at": "2026-11-13 03:42:49",
-      "tags": [
-        "数据库"
-      ],
-      "title": "员工奖金"
-    },
     "584478807": {
       "difficulty": "Easy",
       "dir": "0610-triangle-judgement",
@@ -3501,32 +3490,6 @@
         "滑动窗口"
       ],
       "title": "存在重复元素 II"
-    },
-    "585833824": {
-      "difficulty": "Easy",
-      "dir": "0584-find-customer-referee",
-      "frontend_id": "584",
-      "lang": "mysql",
-      "slug": "find-customer-referee",
-      "submission_id": "585833824",
-      "synced_at": "2026-11-13 03:36:14",
-      "tags": [
-        "数据库"
-      ],
-      "title": "寻找用户推荐人"
-    },
-    "585838842": {
-      "difficulty": "Easy",
-      "dir": "0586-customer-placing-the-largest-number-of-orders",
-      "frontend_id": "586",
-      "lang": "mysql",
-      "slug": "customer-placing-the-largest-number-of-orders",
-      "submission_id": "585838842",
-      "synced_at": "2026-11-13 03:36:12",
-      "tags": [
-        "数据库"
-      ],
-      "title": "订单最多的客户"
     },
     "585840684": {
       "difficulty": "Easy",
@@ -3969,14 +3932,15 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0725-split-linked-list-in-parts",
-      "frontend_id": "725",
+      "dir": "0086-partition-list",
+      "frontend_id": "86",
       "lang": "java",
-      "slug": "split-linked-list-in-parts",
+      "slug": "partition-list",
       "submission_id": "644598291",
-      "synced_at": "2026-11-17 22:12:55",
+      "synced_at": "2026-11-18 01:24:30",
       "tags": [
-        "链表"
+        "链表",
+        "双指针"
       ],
       "title": "分隔链表"
     },
@@ -4162,20 +4126,6 @@
         "链表"
       ],
       "title": "K 个一组翻转链表"
-    },
-    "645768132": {
-      "difficulty": "Easy",
-      "dir": "0206-reverse-linked-list",
-      "frontend_id": "206",
-      "lang": "java",
-      "slug": "reverse-linked-list",
-      "submission_id": "645768132",
-      "synced_at": "2026-11-13 03:34:22",
-      "tags": [
-        "递归",
-        "链表"
-      ],
-      "title": "反转链表"
     },
     "646470031": {
       "difficulty": "Medium",
@@ -5120,7 +5070,60 @@
         "二叉树"
       ],
       "title": "翻转二叉树"
+    },
+    "760517418": {
+      "difficulty": "Easy",
+      "dir": "0577-employee-bonus",
+      "frontend_id": "577",
+      "lang": "mysql",
+      "slug": "employee-bonus",
+      "submission_id": "760517418",
+      "synced_at": "2026-11-18 01:24:35",
+      "tags": [
+        "数据库"
+      ],
+      "title": "员工奖金"
+    },
+    "760517766": {
+      "difficulty": "Easy",
+      "dir": "0584-find-customer-referee",
+      "frontend_id": "584",
+      "lang": "mysql",
+      "slug": "find-customer-referee",
+      "submission_id": "760517766",
+      "synced_at": "2026-11-18 01:24:37",
+      "tags": [
+        "数据库"
+      ],
+      "title": "寻找用户推荐人"
+    },
+    "760518597": {
+      "difficulty": "Easy",
+      "dir": "0586-customer-placing-the-largest-number-of-orders",
+      "frontend_id": "586",
+      "lang": "mysql",
+      "slug": "customer-placing-the-largest-number-of-orders",
+      "submission_id": "760518597",
+      "synced_at": "2026-11-18 01:24:39",
+      "tags": [
+        "数据库"
+      ],
+      "title": "订单最多的客户"
+    },
+    "760519780": {
+      "difficulty": "Easy",
+      "dir": "0206-reverse-linked-list",
+      "frontend_id": "206",
+      "lang": "java",
+      "slug": "reverse-linked-list",
+      "submission_id": "760519780",
+      "synced_at": "2026-11-18 01:24:33",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "反转链表"
     }
   },
-  "updated_at": "2026-11-17 22:13:03"
+  "updated_at": "2026-11-18 01:24:44"
 }
