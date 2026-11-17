@@ -901,12 +901,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-11-17 01:56:02",
+      "synced_at": "2026-11-17 22:13:01",
       "tags": [
         "递归",
         "数学"
@@ -1288,19 +1288,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-11-17 01:56:08",
+      "synced_at": "2026-11-17 22:12:59",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3971,15 +3969,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-11-17 01:56:05",
+      "synced_at": "2026-11-17 22:12:55",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -5125,5 +5122,5 @@
       "title": "翻转二叉树"
     }
   },
-  "updated_at": "2026-11-17 01:56:09"
+  "updated_at": "2026-11-17 22:13:03"
 }
