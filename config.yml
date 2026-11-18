@@ -9,7 +9,7 @@
 
 sync:
   page_size: 20            # 提交记录每页条数
-  max_pages: 500           # 最多翻多少页（接口 offset 上限 2000，实际约 101 页自动停）
+  max_pages: 200           # 最多翻多少页（接口 offset 上限 2000，实际约 101 页自动停）
   max_new_per_run: 60      # 单次最多同步多少道题（平台取代码配额约 60 次/窗口）
   detail_delay: 1.5        # 两次取代码之间的间隔（秒）
   lookup_delay: 0.3        # 按题补查提交记录的间隔（秒）
@@ -31,7 +31,7 @@ progress:
 paths:
   solutions: problems                    # 题解代码目录
   synced: synced_ids.json                 # 同步台账
-  readme: README.md                       # 根导航（必须大写）
+  readme: README.md                       # 根导航
   index: docs/problems-index.md           # 按题号索引
   topic_index: docs/problems-by-topic.md  # 按专题（标签）索引
   daily_log: docs/submission-log.md       # 每日保底提交日志
