@@ -31,7 +31,7 @@
 | `tools/leetcode_daily.py` | 每日提醒 + 当日无 AC 时保底提交 |
 | `tools/gen_progress.py` | 生成顶部 SVG 进度条 |
 | `tools/config.py` | 统一读取 `config.yml` 的配置类 |
-| `config.yml` | 所有可调参数：每轮同步题数、保底题目、路径等 |
+| `config.yml` | 所有可调参数：每轮同步题数、保底题目、随机抽题开关、路径等 |
 | `docs/` | 自动生成的文档：题号索引、专题索引、提交日志、进度条图片 |
 | `problems/` | 每道题一个目录，内含代码与题目说明 |
 | `synced_ids.json` | 同步台账，记录每道题最新一次 AC |
@@ -40,8 +40,8 @@
 
 | 时间（北京时间） | 动作 |
 | :--- | :--- |
-| 每天 19:00 | 同步 AC 代码 + 晚间提醒 |
-| 每天 22:00 | 同步 + 当日没有 AC 时保底提交 |
+| 每天 09:00 | 同步 AC 代码 + 提醒 |
+| 每天 12:00 | 同步 + 当日没有 AC 时自动提交（可开启随机抽题） |
 
 运行时间只能改 [.github/workflows/leetcode_daily.yml](.github/workflows/leetcode_daily.yml) 里的 `cron`，其余参数都在 [config.yml](config.yml) 里改。
 

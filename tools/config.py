@@ -16,6 +16,17 @@ def find_repo_root() -> Path:
     return here
 
 
+def _flag(value, default: bool = False) -> bool:
+    """把 YAML 里的开关值转成 bool，兼容 true/false 写成字符串的情况。"""
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return default
+    if isinstance(value, str):
+        return value.strip().lower() in {"true", "yes", "on", "1"}
+    return bool(value)
+
+
 class Config:
     """config.yml 的类型化视图，路径统一相对仓库根解析。"""
 
@@ -33,6 +44,7 @@ class Config:
         self.rate_limit_retries = int(sync.get("rate_limit_retries", 1))
 
         daily = self.raw.get("daily") or {}
+        self.random_from_repo = _flag(daily.get("random_from_repo", False))
         self.problem_slug = str(daily.get("problem_slug", "two-sum"))
         self.lang = str(daily.get("lang", "java"))
         self.poll_interval = int(daily.get("poll_interval", 3))

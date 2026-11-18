@@ -4,7 +4,9 @@
 
 通过环境变量 MODE 区分两种运行模式：
 - MODE=remind  （北京时间 19:00）：今日没有 AC 记录时发送提醒邮件，不做提交；
-- MODE=fallback（北京时间 22:00）：今日没有 AC 记录时向 two-sum 提交 Java 代码，
+- MODE=fallback（北京时间 22:00）：今日没有 AC 记录时自动提交一次代码：
+  - daily.random_from_repo=false（默认）：向 daily.problem_slug 提交预设的两数之和代码；
+  - daily.random_from_repo=true：从 problems/ 题库里随机抽一道已 AC 的题，用本地代码提交。
   提交后发送结果邮件并写入 docs/submission-log.md。
 
 流程：
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import smtplib
 import sys
 import time
@@ -85,6 +88,69 @@ PRESET_CODE = '''class Solution {
 }
 '''
 
+# ----------------------------- 随机抽题 -----------------------------
+
+def pick_repo_problem() -> dict | None:
+    """从同步台账里随机挑一道已 AC 且本地存有题解代码的题目。
+
+    返回 {slug, lang, code, title, frontend_id}；台账缺失或无可用题目时返回 None。
+    """
+    try:
+        raw = json.loads(CFG.synced_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        log(f"[WARN] 读取同步台账失败: {exc}")
+        return None
+
+    items = raw.get("items") if isinstance(raw, dict) else None
+    if not isinstance(items, dict):
+        log("[WARN] 同步台账格式异常，缺少 items")
+        return None
+
+    candidates: list[dict] = []
+    for item in items.values():
+        if not isinstance(item, dict):
+            continue
+        slug = (item.get("slug") or "").strip()
+        lang = (item.get("lang") or "").strip()
+        dir_name = (item.get("dir") or "").strip()
+        if not (slug and lang and dir_name):
+            continue
+
+        directory = CFG.solutions_dir / dir_name
+        if not directory.is_dir():
+            continue
+        files = sorted(directory.glob("solution.*"))
+        if not files:
+            continue
+        try:
+            code = files[0].read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+        if not code:
+            continue
+
+        candidates.append(
+            {
+                "slug": slug,
+                "lang": lang,
+                "code": code,
+                "title": item.get("title") or slug,
+                "frontend_id": item.get("frontend_id") or "",
+            }
+        )
+
+    if not candidates:
+        log("[WARN] 本地题库里没有可用的题解代码，无法随机抽题")
+        return None
+
+    picked = random.choice(candidates)
+    log(
+        f"从本地题库 {len(candidates)} 道题中随机抽中: "
+        f"{picked['frontend_id']}. {picked['title']} ({picked['lang']})"
+    )
+    return picked
+
+
 # ----------------------------- GraphQL 语句 -----------------------------
 
 # 中文站没有 recentAcSubmissionList，改用本人提交列表 submissionList
@@ -146,11 +212,11 @@ def to_beijing_date(timestamp) -> date | None:
     except (TypeError, ValueError):
         return None
 
-def write_log(status: str, submission_id: str = "-") -> None:
+def write_log(status: str, slug: str, lang: str, submission_id: str = "-") -> None:
     """把保底提交结果追加到 docs/submission-log.md，供工作流提交回仓库。"""
     line = (
         f"| {datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} "
-        f"| {PROBLEM_SLUG} | {LANG} | {status} | {submission_id or '-'} |\n"
+        f"| {slug} | {lang} | {status} | {submission_id or '-'} |\n"
     )
     try:
         LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -444,24 +510,42 @@ def run_remind(cfg: dict, todays: list[dict]) -> int:
     return 0
 
 def run_fallback(cfg: dict, headers: dict, todays: list[dict]) -> int:
-    """保底模式：今天没有 AC 时提交预设代码并通知结果。"""
+    """保底模式：今天没有 AC 时提交一次代码并通知结果。
+
+    daily.random_from_repo=true 时从本地题库随机抽题，否则提交固定题目的预设代码。
+    """
     if todays:
         log("今日已提交，跳过自动提交")
         return 0
 
-    log(f"今日暂无提交，开始向 {PROBLEM_SLUG} 提交 {LANG} 代码")
-    result = submit_code(headers, PROBLEM_SLUG, LANG, PRESET_CODE)
+    target = pick_repo_problem() if CFG.random_from_repo else None
+    if target is None:
+        if CFG.random_from_repo:
+            log(f"[WARN] 随机抽题失败，退回固定题目 {PROBLEM_SLUG}")
+        target = {
+            "slug": PROBLEM_SLUG,
+            "lang": LANG,
+            "code": PRESET_CODE,
+            "title": PROBLEM_SLUG,
+            "frontend_id": "",
+        }
+
+    slug = target["slug"]
+    lang = target["lang"]
+    log(f"今日暂无提交，开始向 {slug} 提交 {lang} 代码")
+    result = submit_code(headers, slug, lang, target["code"])
 
     status = result.get("status") or "未知状态"
     accepted = bool(result.get("submitted")) and status == "Accepted"
 
-    write_log(status, result.get("submission_id", "-"))
+    write_log(status, slug, lang, result.get("submission_id", "-"))
 
     today = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
+    title = f"{target['frontend_id']}. {target['title']}" if target["frontend_id"] else target["title"]
     lines = [
         f"北京时间：{datetime.now(BEIJING_TZ).strftime('%Y-%m-%d %H:%M:%S')} (Asia/Shanghai)",
-        f"题目：{PROBLEM_SLUG}",
-        f"语言：{LANG}",
+        f"题目：{title} ({slug})",
+        f"语言：{lang}",
         f"提交结果：{status}",
     ]
     if result.get("submission_id"):
