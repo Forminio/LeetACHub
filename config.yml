@@ -17,7 +17,7 @@ sync:
   rate_limit_retries: 1    # 被限流后最多重试几次
 
 daily:
-  random_from_repo: false  # true：每天从 problems/ 题库里随机抽一道已 AC 的题，用本地代码提交一次
+  random_from_repo: true  # true：每天从 problems/ 题库里随机抽一道已 AC 的题，用本地代码提交一次
                            # false：固定提交下面 problem_slug 的预设代码（两数之和）
   problem_slug: two-sum    # random_from_repo=false 时的保底题目 slug
   lang: java               # random_from_repo=false 时的保底语言
