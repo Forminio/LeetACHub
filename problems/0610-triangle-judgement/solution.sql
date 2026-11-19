@@ -1,8 +1,5 @@
-SELECT 
-*,
-    CASE
-        WHEN x + y > z AND x + z > y AND y + z > x THEN 'Yes'
-        ELSE 'No'
-    END AS 'triangle'
-FROM
-    triangle
+select x,y,z,if(
+z-y<x 
+and x-y<z 
+and y-z<x,'Yes','No') triangle
+from Triangle

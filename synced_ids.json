@@ -901,12 +901,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-11-18 01:24:27",
+      "synced_at": "2026-11-19 16:12:24",
       "tags": [
         "递归",
         "数学"
@@ -1288,19 +1288,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-11-18 01:24:43",
+      "synced_at": "2026-11-19 16:12:21",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3319,19 +3317,6 @@
       ],
       "title": "最后一个能进入巴士的人"
     },
-    "584478807": {
-      "difficulty": "Easy",
-      "dir": "0610-triangle-judgement",
-      "frontend_id": "610",
-      "lang": "mysql",
-      "slug": "triangle-judgement",
-      "submission_id": "584478807",
-      "synced_at": "2026-11-13 03:42:47",
-      "tags": [
-        "数据库"
-      ],
-      "title": "判断三角形"
-    },
     "584570330": {
       "difficulty": "Easy",
       "dir": "1661-average-time-of-process-per-machine",
@@ -3504,19 +3489,6 @@
       ],
       "title": "从不订购的客户"
     },
-    "585849538": {
-      "difficulty": "Easy",
-      "dir": "0595-big-countries",
-      "frontend_id": "595",
-      "lang": "mysql",
-      "slug": "big-countries",
-      "submission_id": "585849538",
-      "synced_at": "2026-11-13 03:36:07",
-      "tags": [
-        "数据库"
-      ],
-      "title": "大的国家"
-    },
     "585884952": {
       "difficulty": "Easy",
       "dir": "0643-maximum-average-subarray-i",
@@ -3587,19 +3559,6 @@
       ],
       "title": "判断国际象棋棋盘中一个格子的颜色"
     },
-    "586037966": {
-      "difficulty": "Easy",
-      "dir": "0607-sales-person",
-      "frontend_id": "607",
-      "lang": "mysql",
-      "slug": "sales-person",
-      "submission_id": "586037966",
-      "synced_at": "2026-11-13 03:35:53",
-      "tags": [
-        "数据库"
-      ],
-      "title": "销售员"
-    },
     "586039978": {
       "difficulty": "Medium",
       "dir": "1907-count-salary-categories",
@@ -3652,19 +3611,6 @@
         "数据库"
       ],
       "title": "项目员工 I"
-    },
-    "592983741": {
-      "difficulty": "Medium",
-      "dir": "0608-tree-node",
-      "frontend_id": "608",
-      "lang": "mysql",
-      "slug": "tree-node",
-      "submission_id": "592983741",
-      "synced_at": "2026-11-13 03:35:41",
-      "tags": [
-        "数据库"
-      ],
-      "title": "树节点"
     },
     "620642624": {
       "difficulty": "Easy",
@@ -3932,15 +3878,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-11-18 01:24:30",
+      "synced_at": "2026-11-19 16:12:19",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -5123,7 +5068,59 @@
         "链表"
       ],
       "title": "反转链表"
+    },
+    "760665996": {
+      "difficulty": "Easy",
+      "dir": "0595-big-countries",
+      "frontend_id": "595",
+      "lang": "mysql",
+      "slug": "big-countries",
+      "submission_id": "760665996",
+      "synced_at": "2026-11-19 16:12:04",
+      "tags": [
+        "数据库"
+      ],
+      "title": "大的国家"
+    },
+    "760676282": {
+      "difficulty": "Easy",
+      "dir": "0607-sales-person",
+      "frontend_id": "607",
+      "lang": "mysql",
+      "slug": "sales-person",
+      "submission_id": "760676282",
+      "synced_at": "2026-11-19 16:12:06",
+      "tags": [
+        "数据库"
+      ],
+      "title": "销售员"
+    },
+    "760680998": {
+      "difficulty": "Medium",
+      "dir": "0608-tree-node",
+      "frontend_id": "608",
+      "lang": "mysql",
+      "slug": "tree-node",
+      "submission_id": "760680998",
+      "synced_at": "2026-11-19 16:12:09",
+      "tags": [
+        "数据库"
+      ],
+      "title": "树节点"
+    },
+    "760682237": {
+      "difficulty": "Easy",
+      "dir": "0610-triangle-judgement",
+      "frontend_id": "610",
+      "lang": "mysql",
+      "slug": "triangle-judgement",
+      "submission_id": "760682237",
+      "synced_at": "2026-11-19 16:12:14",
+      "tags": [
+        "数据库"
+      ],
+      "title": "判断三角形"
     }
   },
-  "updated_at": "2026-11-18 01:24:44"
+  "updated_at": "2026-11-19 16:12:25"
 }
