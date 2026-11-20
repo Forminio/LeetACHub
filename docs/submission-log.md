@@ -9,3 +9,4 @@
 | 2026-11-13 05:16:12 | two-sum | java | Accepted | 759880339 |
 | 2026-11-14 04:43:48 | two-sum | java | Accepted | 760006535 |
 | 2026-11-19 20:23:49 | exchange-seats | mysql | Accepted | 760797131 |
+| 2026-11-20 20:23:26 | da-yin-cong-1dao-zui-da-de-nwei-shu-lcof | java | Compile Error | 760925893 |
