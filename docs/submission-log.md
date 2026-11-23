@@ -12,3 +12,4 @@
 | 2026-11-20 20:23:26 | da-yin-cong-1dao-zui-da-de-nwei-shu-lcof | java | Compile Error | 760925893 |
 | 2026-11-21 19:57:55 | second-highest-salary | mysql | Accepted | 761021847 |
 | 2026-11-22 20:12:06 | actors-and-directors-who-cooperated-at-least-three-times | mysql | Accepted | 761138450 |
+| 2026-11-23 21:54:32 | biggest-single-number | mysql | Accepted | 761304283 |
