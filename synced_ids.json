@@ -901,12 +901,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-11-24 22:28:54",
+      "synced_at": "2026-12-06 22:41:39",
       "tags": [
         "递归",
         "数学"
@@ -1288,19 +1288,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-11-24 22:29:03",
+      "synced_at": "2026-12-06 22:41:35",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3854,15 +3852,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-11-24 22:29:00",
+      "synced_at": "2026-12-06 22:41:31",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -5125,5 +5122,5 @@
       "title": "只出现一次的最大数字"
     }
   },
-  "updated_at": "2026-11-24 22:29:04"
+  "updated_at": "2026-12-06 22:41:40"
 }
