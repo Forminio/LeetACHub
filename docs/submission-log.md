@@ -14,3 +14,4 @@
 | 2026-11-22 20:12:06 | actors-and-directors-who-cooperated-at-least-three-times | mysql | Accepted | 761138450 |
 | 2026-11-23 21:54:32 | biggest-single-number | mysql | Accepted | 761304283 |
 | 2026-11-24 22:29:14 | dui-lie-de-zui-da-zhi-lcof | java | Compile Error | 761458266 |
+| 2026-12-07 22:31:14 | zuo-xuan-zhuan-zi-fu-chuan-lcof | java | Compile Error | 763066032 |
