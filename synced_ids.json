@@ -1,5 +1,5 @@
 {
-  "ac_total": 352,
+  "ac_total": 353,
   "items": {
     "412707004": {
       "difficulty": "Easy",
@@ -901,12 +901,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-12-06 22:49:05",
+      "synced_at": "2026-12-07 17:15:30",
       "tags": [
         "递归",
         "数学"
@@ -1288,19 +1288,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-06 22:49:09",
+      "synced_at": "2026-12-07 17:15:28",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3854,15 +3852,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-06 22:49:07",
+      "synced_at": "2026-12-07 17:15:25",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -5085,19 +5082,6 @@
       ],
       "title": "换座位"
     },
-    "761021847": {
-      "difficulty": "Medium",
-      "dir": "0176-second-highest-salary",
-      "frontend_id": "176",
-      "lang": "mysql",
-      "slug": "second-highest-salary",
-      "submission_id": "761021847",
-      "synced_at": "2026-11-22 15:42:00",
-      "tags": [
-        "数据库"
-      ],
-      "title": "第二高的薪水"
-    },
     "761138450": {
       "difficulty": "Easy",
       "dir": "1050-actors-and-directors-who-cooperated-at-least-three-times",
@@ -5123,7 +5107,34 @@
         "数据库"
       ],
       "title": "只出现一次的最大数字"
+    },
+    "762933485": {
+      "difficulty": "Easy",
+      "dir": "0136-single-number",
+      "frontend_id": "136",
+      "lang": "java",
+      "slug": "single-number",
+      "submission_id": "762933485",
+      "synced_at": "2026-12-07 17:15:20",
+      "tags": [
+        "位运算",
+        "数组"
+      ],
+      "title": "只出现一次的数字"
+    },
+    "762936035": {
+      "difficulty": "Medium",
+      "dir": "0176-second-highest-salary",
+      "frontend_id": "176",
+      "lang": "mysql",
+      "slug": "second-highest-salary",
+      "submission_id": "762936035",
+      "synced_at": "2026-12-07 17:15:23",
+      "tags": [
+        "数据库"
+      ],
+      "title": "第二高的薪水"
     }
   },
-  "updated_at": "2026-12-06 22:49:11"
+  "updated_at": "2026-12-07 17:15:32"
 }
