@@ -20,7 +20,7 @@
 | 按专题索引 | [docs/problems-by-topic.md](docs/problems-by-topic.md) |
 | 代码目录 | [problems/](problems/) |
 | 同步脚本 | [tools/sync_ac.py](tools/sync_ac.py) |
-| 最近更新 | 2026-12-07 22:31 |
+| 最近更新 | 2026-12-08 19:31 |
 <!-- LEETCODE_TOPICS_END -->
 
 ## 仓库结构
