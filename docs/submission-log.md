@@ -16,3 +16,4 @@
 | 2026-11-24 22:29:14 | dui-lie-de-zui-da-zhi-lcof | java | Compile Error | 761458266 |
 | 2026-12-07 22:31:14 | zuo-xuan-zhuan-zi-fu-chuan-lcof | java | Compile Error | 763066032 |
 | 2026-12-08 23:05:05 | fu-za-lian-biao-de-fu-zhi-lcof | java | Accepted | 763207721 |
+| 2026-12-10 01:33:06 | shu-zu-zhong-zhong-fu-de-shu-zi-lcof | java | Accepted | 763347586 |
