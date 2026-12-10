@@ -17,3 +17,4 @@
 | 2026-12-07 22:31:14 | zuo-xuan-zhuan-zi-fu-chuan-lcof | java | Compile Error | 763066032 |
 | 2026-12-08 23:05:05 | fu-za-lian-biao-de-fu-zhi-lcof | java | Accepted | 763207721 |
 | 2026-12-10 01:33:06 | shu-zu-zhong-zhong-fu-de-shu-zi-lcof | java | Accepted | 763347586 |
+| 2026-12-11 03:04:52 | 569nqc | java | Accepted | 763469158 |

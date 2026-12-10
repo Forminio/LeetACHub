@@ -887,12 +887,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
-      "frontend_id": "LCR 134",
+      "dir": "0050-powx-n",
+      "frontend_id": "50",
       "lang": "java",
-      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "slug": "powx-n",
       "submission_id": "429748157",
-      "synced_at": "2026-12-10 23:00:09",
+      "synced_at": "2026-12-11 03:04:37",
       "tags": [
         "递归",
         "数学"
@@ -1274,17 +1274,19 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "LCR075-0H97ZC",
-      "frontend_id": "LCR 075",
+      "dir": "1122-relative-sort-array",
+      "frontend_id": "1122",
       "lang": "java",
-      "slug": "0H97ZC",
+      "slug": "relative-sort-array",
       "submission_id": "481911493",
-      "synced_at": "2026-12-10 23:00:00",
+      "synced_at": "2026-12-11 03:04:42",
       "tags": [
         "数组",
         "哈希表",
+        "冒泡排序",
         "计数排序",
-        "排序"
+        "排序",
+        "快速排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3823,14 +3825,15 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0725-split-linked-list-in-parts",
-      "frontend_id": "725",
+      "dir": "0086-partition-list",
+      "frontend_id": "86",
       "lang": "java",
-      "slug": "split-linked-list-in-parts",
+      "slug": "partition-list",
       "submission_id": "644598291",
-      "synced_at": "2026-12-10 22:59:57",
+      "synced_at": "2026-12-11 03:04:39",
       "tags": [
-        "链表"
+        "链表",
+        "双指针"
       ],
       "title": "分隔链表"
     },
@@ -5136,5 +5139,5 @@
       "title": "寻找文件副本"
     }
   },
-  "updated_at": "2026-12-10 23:00:11"
+  "updated_at": "2026-12-11 03:04:43"
 }
