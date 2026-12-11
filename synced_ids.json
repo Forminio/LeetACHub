@@ -887,12 +887,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-12-11 03:04:37",
+      "synced_at": "2026-12-12 00:00:24",
       "tags": [
         "递归",
         "数学"
@@ -1274,19 +1274,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-11 03:04:42",
+      "synced_at": "2026-12-12 00:00:21",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -1778,22 +1776,6 @@
       ],
       "title": "丢失的数字"
     },
-    "510038893": {
-      "difficulty": "Medium",
-      "dir": "LCR035-569nqc",
-      "frontend_id": "LCR 035",
-      "lang": "java",
-      "slug": "569nqc",
-      "submission_id": "510038893",
-      "synced_at": "2026-11-13 12:24:53",
-      "tags": [
-        "数组",
-        "数学",
-        "字符串",
-        "排序"
-      ],
-      "title": "最小时间差"
-    },
     "513671358": {
       "difficulty": "Medium",
       "dir": "0692-top-k-frequent-words",
@@ -1828,22 +1810,6 @@
         "堆（优先队列）"
       ],
       "title": "相对名次"
-    },
-    "514008796": {
-      "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
-      "lang": "java",
-      "slug": "minimum-time-difference",
-      "submission_id": "514008796",
-      "synced_at": "2026-11-13 03:55:13",
-      "tags": [
-        "数组",
-        "数学",
-        "字符串",
-        "排序"
-      ],
-      "title": "最小时间差"
     },
     "514031554": {
       "difficulty": "Easy",
@@ -3825,15 +3791,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-11 03:04:39",
+      "synced_at": "2026-12-12 00:00:13",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -5137,7 +5102,23 @@
         "排序"
       ],
       "title": "寻找文件副本"
+    },
+    "763469158": {
+      "difficulty": "Medium",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
+      "lang": "java",
+      "slug": "569nqc",
+      "submission_id": "763469158",
+      "synced_at": "2026-12-12 00:00:17",
+      "tags": [
+        "数组",
+        "数学",
+        "字符串",
+        "排序"
+      ],
+      "title": "最小时间差"
     }
   },
-  "updated_at": "2026-12-11 03:04:43"
+  "updated_at": "2026-12-12 00:00:26"
 }
