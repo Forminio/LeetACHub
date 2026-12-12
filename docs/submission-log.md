@@ -19,3 +19,4 @@
 | 2026-12-10 01:33:06 | shu-zu-zhong-zhong-fu-de-shu-zi-lcof | java | Accepted | 763347586 |
 | 2026-12-11 03:04:52 | 569nqc | java | Accepted | 763469158 |
 | 2026-12-12 04:19:40 | majority-element | java | Accepted | 763571942 |
+| 2026-12-13 03:07:37 | maximum-average-subarray-i | java | Accepted | 763656465 |
