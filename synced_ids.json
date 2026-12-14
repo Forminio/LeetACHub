@@ -61,19 +61,6 @@
       ],
       "title": "设计循环队列"
     },
-    "413801404": {
-      "difficulty": "Easy",
-      "dir": "0009-palindrome-number",
-      "frontend_id": "9",
-      "lang": "java",
-      "slug": "palindrome-number",
-      "submission_id": "413801404",
-      "synced_at": "2026-11-13 12:24:12",
-      "tags": [
-        "数学"
-      ],
-      "title": "回文数"
-    },
     "414055640": {
       "difficulty": "Easy",
       "dir": "LCR122-ti-huan-kong-ge-lcof",
@@ -887,12 +874,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-12-14 02:40:05",
+      "synced_at": "2026-12-14 23:05:01",
       "tags": [
         "递归",
         "数学"
@@ -1274,19 +1261,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-14 02:40:12",
+      "synced_at": "2026-12-14 23:04:59",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3761,15 +3746,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-14 02:40:07",
+      "synced_at": "2026-12-14 23:04:52",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4789,19 +4773,6 @@
       ],
       "title": "分数排名"
     },
-    "759841681": {
-      "difficulty": "Medium",
-      "dir": "0602-friend-requests-ii-who-has-the-most-friends",
-      "frontend_id": "602",
-      "lang": "mysql",
-      "slug": "friend-requests-ii-who-has-the-most-friends",
-      "submission_id": "759841681",
-      "synced_at": "2026-11-13 03:26:58",
-      "tags": [
-        "数据库"
-      ],
-      "title": "好友申请 II ：谁有最多的好友"
-    },
     "759846836": {
       "difficulty": "Easy",
       "dir": "0234-palindrome-linked-list",
@@ -5076,12 +5047,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
       "lang": "java",
-      "slug": "minimum-time-difference",
+      "slug": "569nqc",
       "submission_id": "763469158",
-      "synced_at": "2026-12-14 02:40:09",
+      "synced_at": "2026-12-14 23:04:55",
       "tags": [
         "数组",
         "数学",
@@ -5089,24 +5060,6 @@
         "排序"
       ],
       "title": "最小时间差"
-    },
-    "763571942": {
-      "difficulty": "Easy",
-      "dir": "0169-majority-element",
-      "frontend_id": "169",
-      "lang": "java",
-      "slug": "majority-element",
-      "submission_id": "763571942",
-      "synced_at": "2026-12-12 23:15:53",
-      "tags": [
-        "数组",
-        "哈希表",
-        "分治",
-        "计数",
-        "排序",
-        "摩尔投票算法"
-      ],
-      "title": "多数元素"
     },
     "763656465": {
       "difficulty": "Easy",
@@ -5121,7 +5074,51 @@
         "滑动窗口"
       ],
       "title": "子数组最大平均数 I"
+    },
+    "763755787": {
+      "difficulty": "Easy",
+      "dir": "0009-palindrome-number",
+      "frontend_id": "9",
+      "lang": "java",
+      "slug": "palindrome-number",
+      "submission_id": "763755787",
+      "synced_at": "2026-12-14 23:04:40",
+      "tags": [
+        "数学"
+      ],
+      "title": "回文数"
+    },
+    "763811306": {
+      "difficulty": "Medium",
+      "dir": "0602-friend-requests-ii-who-has-the-most-friends",
+      "frontend_id": "602",
+      "lang": "mysql",
+      "slug": "friend-requests-ii-who-has-the-most-friends",
+      "submission_id": "763811306",
+      "synced_at": "2026-12-14 23:04:46",
+      "tags": [
+        "数据库"
+      ],
+      "title": "好友申请 II ：谁有最多的好友"
+    },
+    "763818870": {
+      "difficulty": "Easy",
+      "dir": "0169-majority-element",
+      "frontend_id": "169",
+      "lang": "java",
+      "slug": "majority-element",
+      "submission_id": "763818870",
+      "synced_at": "2026-12-14 23:04:43",
+      "tags": [
+        "数组",
+        "哈希表",
+        "分治",
+        "计数",
+        "排序",
+        "摩尔投票算法"
+      ],
+      "title": "多数元素"
     }
   },
-  "updated_at": "2026-12-14 02:40:13"
+  "updated_at": "2026-12-14 23:05:03"
 }
