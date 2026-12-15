@@ -22,3 +22,4 @@
 | 2026-12-13 03:07:37 | maximum-average-subarray-i | java | Accepted | 763656465 |
 | 2026-12-14 02:40:22 | palindrome-number | java | Accepted | 763755787 |
 | 2026-12-15 04:13:56 | 4ueAj6 | java | Accepted | 763876487 |
+| 2026-12-16 07:58:35 | patients-with-a-condition | mysql | Accepted | 763994468 |

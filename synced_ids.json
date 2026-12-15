@@ -874,12 +874,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
-      "frontend_id": "LCR 134",
+      "dir": "0050-powx-n",
+      "frontend_id": "50",
       "lang": "java",
-      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "slug": "powx-n",
       "submission_id": "429748157",
-      "synced_at": "2026-12-16 03:56:56",
+      "synced_at": "2026-12-16 07:58:19",
       "tags": [
         "递归",
         "数学"
@@ -1261,17 +1261,19 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "LCR075-0H97ZC",
-      "frontend_id": "LCR 075",
+      "dir": "1122-relative-sort-array",
+      "frontend_id": "1122",
       "lang": "java",
-      "slug": "0H97ZC",
+      "slug": "relative-sort-array",
       "submission_id": "481911493",
-      "synced_at": "2026-12-16 03:56:54",
+      "synced_at": "2026-12-16 07:58:26",
       "tags": [
         "数组",
         "哈希表",
+        "冒泡排序",
         "计数排序",
-        "排序"
+        "排序",
+        "快速排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3746,14 +3748,15 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0725-split-linked-list-in-parts",
-      "frontend_id": "725",
+      "dir": "0086-partition-list",
+      "frontend_id": "86",
       "lang": "java",
-      "slug": "split-linked-list-in-parts",
+      "slug": "partition-list",
       "submission_id": "644598291",
-      "synced_at": "2026-12-16 03:56:47",
+      "synced_at": "2026-12-16 07:58:21",
       "tags": [
-        "链表"
+        "链表",
+        "双指针"
       ],
       "title": "分隔链表"
     },
@@ -5034,12 +5037,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "LCR035-569nqc",
-      "frontend_id": "LCR 035",
+      "dir": "0539-minimum-time-difference",
+      "frontend_id": "539",
       "lang": "java",
-      "slug": "569nqc",
+      "slug": "minimum-time-difference",
       "submission_id": "763469158",
-      "synced_at": "2026-12-16 03:56:52",
+      "synced_at": "2026-12-16 07:58:23",
       "tags": [
         "数组",
         "数学",
@@ -5120,5 +5123,5 @@
       "title": "循环有序列表的插入"
     }
   },
-  "updated_at": "2026-12-16 03:56:58"
+  "updated_at": "2026-12-16 07:58:27"
 }
