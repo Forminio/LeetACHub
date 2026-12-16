@@ -1,6 +1,3 @@
-select MAX(salary) SecondHighestSalary 
-from(
-select salary,
-dense_rank() over(order by salary desc) dn
-from Employee ) t
-where dn = 2
+select max(salary) SecondHighestSalary 
+from Employee
+where salary != (select max(salary) from Employee)

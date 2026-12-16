@@ -1,7 +1,5 @@
-select Department ,Employee, Salary
-from (
-    select 
-         d.name Department ,e.name Employee, Salary,
-         dense_rank() over(partition by  e.departmentId ORDER BY e.salary DESC) rn
-    from Employee e left join Department d on e.departmentId=d.id
-) t where rn = 1
+select d.name Department,t.name Employee,Salary
+from (select *,
+dense_rank() over(partition by departmentId order by salary desc) dn
+from Employee) t join Department d on t.departmentId=d.id
+where dn=1

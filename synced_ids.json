@@ -874,12 +874,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-12-16 07:58:19",
+      "synced_at": "2026-12-16 20:03:01",
       "tags": [
         "递归",
         "数学"
@@ -1261,19 +1261,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-16 07:58:26",
+      "synced_at": "2026-12-16 20:02:58",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -1935,23 +1933,6 @@
         "堆（优先队列）"
       ],
       "title": "数组中的第 K 个最大元素"
-    },
-    "516747093": {
-      "difficulty": "Medium",
-      "dir": "0215-kth-largest-element-in-an-array",
-      "frontend_id": "215",
-      "lang": "java",
-      "slug": "kth-largest-element-in-an-array",
-      "submission_id": "516747093",
-      "synced_at": "2026-11-13 03:54:46",
-      "tags": [
-        "数组",
-        "分治",
-        "快速选择",
-        "排序",
-        "堆（优先队列）"
-      ],
-      "title": "数组中的第K个最大元素"
     },
     "516753021": {
       "difficulty": "Medium",
@@ -3748,15 +3729,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-16 07:58:21",
+      "synced_at": "2026-12-16 20:02:51",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4269,19 +4249,6 @@
       ],
       "title": "查找拥有有效邮箱的用户"
     },
-    "757800403": {
-      "difficulty": "Easy",
-      "dir": "1527-patients-with-a-condition",
-      "frontend_id": "1527",
-      "lang": "mysql",
-      "slug": "patients-with-a-condition",
-      "submission_id": "757800403",
-      "synced_at": "2026-11-13 03:27:33",
-      "tags": [
-        "数据库"
-      ],
-      "title": "患某种疾病的患者"
-    },
     "757803891": {
       "difficulty": "Easy",
       "dir": "1633-percentage-of-users-attended-a-contest",
@@ -4371,19 +4338,6 @@
       ],
       "title": "上级经理已离职的公司员工"
     },
-    "757848333": {
-      "difficulty": "Medium",
-      "dir": "0180-consecutive-numbers",
-      "frontend_id": "180",
-      "lang": "mysql",
-      "slug": "consecutive-numbers",
-      "submission_id": "757848333",
-      "synced_at": "2026-11-13 03:27:25",
-      "tags": [
-        "数据库"
-      ],
-      "title": "连续出现的数字"
-    },
     "757849697": {
       "difficulty": "Medium",
       "dir": "0177-nth-highest-salary",
@@ -4396,19 +4350,6 @@
         "数据库"
       ],
       "title": "第N高的薪水"
-    },
-    "757853612": {
-      "difficulty": "Medium",
-      "dir": "0184-department-highest-salary",
-      "frontend_id": "184",
-      "lang": "mysql",
-      "slug": "department-highest-salary",
-      "submission_id": "757853612",
-      "synced_at": "2026-11-13 03:27:23",
-      "tags": [
-        "数据库"
-      ],
-      "title": "部门工资最高的员工"
     },
     "757879947": {
       "difficulty": "Medium",
@@ -4750,35 +4691,6 @@
       ],
       "title": "相交链表"
     },
-    "759719612": {
-      "difficulty": "Medium",
-      "dir": "0178-rank-scores",
-      "frontend_id": "178",
-      "lang": "mysql",
-      "slug": "rank-scores",
-      "submission_id": "759719612",
-      "synced_at": "2026-11-13 03:26:59",
-      "tags": [
-        "数据库"
-      ],
-      "title": "分数排名"
-    },
-    "759846836": {
-      "difficulty": "Easy",
-      "dir": "0234-palindrome-linked-list",
-      "frontend_id": "234",
-      "lang": "java",
-      "slug": "palindrome-linked-list",
-      "submission_id": "759846836",
-      "synced_at": "2026-11-13 03:26:58",
-      "tags": [
-        "栈",
-        "递归",
-        "链表",
-        "双指针"
-      ],
-      "title": "回文链表"
-    },
     "760006535": {
       "difficulty": "Easy",
       "dir": "0001-two-sum",
@@ -4993,19 +4905,6 @@
       ],
       "title": "只出现一次的数字"
     },
-    "762936035": {
-      "difficulty": "Medium",
-      "dir": "0176-second-highest-salary",
-      "frontend_id": "176",
-      "lang": "mysql",
-      "slug": "second-highest-salary",
-      "submission_id": "762936035",
-      "synced_at": "2026-12-07 17:15:23",
-      "tags": [
-        "数据库"
-      ],
-      "title": "第二高的薪水"
-    },
     "763207721": {
       "difficulty": "Medium",
       "dir": "LCR154-fu-za-lian-biao-de-fu-zhi-lcof",
@@ -5037,12 +4936,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
       "lang": "java",
-      "slug": "minimum-time-difference",
+      "slug": "569nqc",
       "submission_id": "763469158",
-      "synced_at": "2026-12-16 07:58:23",
+      "synced_at": "2026-12-16 20:02:55",
       "tags": [
         "数组",
         "数学",
@@ -5121,7 +5020,105 @@
         "链表"
       ],
       "title": "循环有序列表的插入"
+    },
+    "763994468": {
+      "difficulty": "Easy",
+      "dir": "1527-patients-with-a-condition",
+      "frontend_id": "1527",
+      "lang": "mysql",
+      "slug": "patients-with-a-condition",
+      "submission_id": "763994468",
+      "synced_at": "2026-12-16 20:02:53",
+      "tags": [
+        "数据库"
+      ],
+      "title": "患某种疾病的患者"
+    },
+    "764021704": {
+      "difficulty": "Medium",
+      "dir": "0176-second-highest-salary",
+      "frontend_id": "176",
+      "lang": "mysql",
+      "slug": "second-highest-salary",
+      "submission_id": "764021704",
+      "synced_at": "2026-12-16 20:02:34",
+      "tags": [
+        "数据库"
+      ],
+      "title": "第二高的薪水"
+    },
+    "764022132": {
+      "difficulty": "Medium",
+      "dir": "0178-rank-scores",
+      "frontend_id": "178",
+      "lang": "mysql",
+      "slug": "rank-scores",
+      "submission_id": "764022132",
+      "synced_at": "2026-12-16 20:02:36",
+      "tags": [
+        "数据库"
+      ],
+      "title": "分数排名"
+    },
+    "764023301": {
+      "difficulty": "Medium",
+      "dir": "0180-consecutive-numbers",
+      "frontend_id": "180",
+      "lang": "mysql",
+      "slug": "consecutive-numbers",
+      "submission_id": "764023301",
+      "synced_at": "2026-12-16 20:02:38",
+      "tags": [
+        "数据库"
+      ],
+      "title": "连续出现的数字"
+    },
+    "764025574": {
+      "difficulty": "Medium",
+      "dir": "0184-department-highest-salary",
+      "frontend_id": "184",
+      "lang": "mysql",
+      "slug": "department-highest-salary",
+      "submission_id": "764025574",
+      "synced_at": "2026-12-16 20:02:41",
+      "tags": [
+        "数据库"
+      ],
+      "title": "部门工资最高的员工"
+    },
+    "764027891": {
+      "difficulty": "Easy",
+      "dir": "0234-palindrome-linked-list",
+      "frontend_id": "234",
+      "lang": "java",
+      "slug": "palindrome-linked-list",
+      "submission_id": "764027891",
+      "synced_at": "2026-12-16 20:02:47",
+      "tags": [
+        "栈",
+        "递归",
+        "链表",
+        "双指针"
+      ],
+      "title": "回文链表"
+    },
+    "764031204": {
+      "difficulty": "Medium",
+      "dir": "0215-kth-largest-element-in-an-array",
+      "frontend_id": "215",
+      "lang": "java",
+      "slug": "kth-largest-element-in-an-array",
+      "submission_id": "764031204",
+      "synced_at": "2026-12-16 20:02:43",
+      "tags": [
+        "数组",
+        "分治",
+        "快速选择",
+        "排序",
+        "堆（优先队列）"
+      ],
+      "title": "数组中的第K个最大元素"
     }
   },
-  "updated_at": "2026-12-16 07:58:27"
+  "updated_at": "2026-12-16 20:03:02"
 }

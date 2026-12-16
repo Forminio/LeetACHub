@@ -1,16 +1,20 @@
 class Solution {
-   public  int findKthLargest(int[] nums, int k) {
-        int[] cnts=new int[20001];
-        int res=0;
-        for(int i: nums){
-            cnts[i+10000]++;
+    public int findKthLargest(int[] nums, int k) {
+        int[] hash = new int[20001];
+        for (int n : nums) {
+            hash[n + 10000]++;
         }
-        for(int i=cnts.length-1;k>0;i--){
-           if(cnts[i]!=0){
-                k-=cnts[i];
-                res=i-10000;
+        int i = hash.length - 1;
+        while (i >= 0) {
+            if (hash[i] != 0) {
+                k--;
+                hash[i]--;
             }
+            if (k == 0)
+                return i - 10000;
+            if (hash[i] == 0)
+                i--;
         }
-        return res;
+        return -1;
     }
 }
