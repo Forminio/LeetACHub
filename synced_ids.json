@@ -874,12 +874,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-12-16 23:02:35",
+      "synced_at": "2026-12-17 14:50:17",
       "tags": [
         "递归",
         "数学"
@@ -1261,19 +1261,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-16 23:02:43",
+      "synced_at": "2026-12-17 14:50:14",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3370,34 +3368,6 @@
       ],
       "title": "拆炸弹"
     },
-    "585920465": {
-      "difficulty": "Medium",
-      "dir": "1456-maximum-number-of-vowels-in-a-substring-of-given-length",
-      "frontend_id": "1456",
-      "lang": "java",
-      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
-      "submission_id": "585920465",
-      "synced_at": "2026-11-13 03:36:00",
-      "tags": [
-        "字符串",
-        "滑动窗口"
-      ],
-      "title": "定长子串中元音的最大数目"
-    },
-    "585923857": {
-      "difficulty": "Medium",
-      "dir": "1343-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
-      "frontend_id": "1343",
-      "lang": "java",
-      "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
-      "submission_id": "585923857",
-      "synced_at": "2026-11-13 03:35:58",
-      "tags": [
-        "数组",
-        "滑动窗口"
-      ],
-      "title": "大小为 K 且平均值大于等于阈值的子数组数目"
-    },
     "585928774": {
       "difficulty": "Easy",
       "dir": "1812-determine-color-of-a-chessboard-square",
@@ -3424,20 +3394,6 @@
         "数据库"
       ],
       "title": "按分类统计薪水"
-    },
-    "586062688": {
-      "difficulty": "Medium",
-      "dir": "2090-k-radius-subarray-averages",
-      "frontend_id": "2090",
-      "lang": "java",
-      "slug": "k-radius-subarray-averages",
-      "submission_id": "586062688",
-      "synced_at": "2026-11-13 03:35:48",
-      "tags": [
-        "数组",
-        "滑动窗口"
-      ],
-      "title": "半径为 k 的子数组平均值"
     },
     "588197323": {
       "difficulty": "Easy",
@@ -3731,15 +3687,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-16 23:02:38",
+      "synced_at": "2026-12-17 14:50:01",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4354,32 +4309,6 @@
       ],
       "title": "第N高的薪水"
     },
-    "757879947": {
-      "difficulty": "Medium",
-      "dir": "0550-game-play-analysis-iv",
-      "frontend_id": "550",
-      "lang": "mysql",
-      "slug": "game-play-analysis-iv",
-      "submission_id": "757879947",
-      "synced_at": "2026-11-13 03:27:23",
-      "tags": [
-        "数据库"
-      ],
-      "title": "游戏玩法分析 IV"
-    },
-    "757881843": {
-      "difficulty": "Medium",
-      "dir": "0570-managers-with-at-least-5-direct-reports",
-      "frontend_id": "570",
-      "lang": "mysql",
-      "slug": "managers-with-at-least-5-direct-reports",
-      "submission_id": "757881843",
-      "synced_at": "2026-11-13 03:27:22",
-      "tags": [
-        "数据库"
-      ],
-      "title": "至少有5名直接下属的经理"
-    },
     "757888719": {
       "difficulty": "Medium",
       "dir": "0585-investments-in-2016",
@@ -4789,20 +4718,6 @@
       ],
       "title": "订单最多的客户"
     },
-    "760519780": {
-      "difficulty": "Easy",
-      "dir": "0206-reverse-linked-list",
-      "frontend_id": "206",
-      "lang": "java",
-      "slug": "reverse-linked-list",
-      "submission_id": "760519780",
-      "synced_at": "2026-11-18 01:24:33",
-      "tags": [
-        "递归",
-        "链表"
-      ],
-      "title": "反转链表"
-    },
     "760665996": {
       "difficulty": "Easy",
       "dir": "0595-big-countries",
@@ -4939,12 +4854,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
       "lang": "java",
-      "slug": "minimum-time-difference",
+      "slug": "569nqc",
       "submission_id": "763469158",
-      "synced_at": "2026-12-16 23:02:41",
+      "synced_at": "2026-12-17 14:50:11",
       "tags": [
         "数组",
         "数学",
@@ -4952,20 +4867,6 @@
         "排序"
       ],
       "title": "最小时间差"
-    },
-    "763656465": {
-      "difficulty": "Easy",
-      "dir": "0643-maximum-average-subarray-i",
-      "frontend_id": "643",
-      "lang": "java",
-      "slug": "maximum-average-subarray-i",
-      "submission_id": "763656465",
-      "synced_at": "2026-12-13 22:03:49",
-      "tags": [
-        "数组",
-        "滑动窗口"
-      ],
-      "title": "子数组最大平均数 I"
     },
     "763755787": {
       "difficulty": "Easy",
@@ -5121,7 +5022,103 @@
         "堆（优先队列）"
       ],
       "title": "数组中的第K个最大元素"
+    },
+    "764112635": {
+      "difficulty": "Medium",
+      "dir": "0550-game-play-analysis-iv",
+      "frontend_id": "550",
+      "lang": "mysql",
+      "slug": "game-play-analysis-iv",
+      "submission_id": "764112635",
+      "synced_at": "2026-12-17 14:49:54",
+      "tags": [
+        "数据库"
+      ],
+      "title": "游戏玩法分析 IV"
+    },
+    "764113945": {
+      "difficulty": "Medium",
+      "dir": "0570-managers-with-at-least-5-direct-reports",
+      "frontend_id": "570",
+      "lang": "mysql",
+      "slug": "managers-with-at-least-5-direct-reports",
+      "submission_id": "764113945",
+      "synced_at": "2026-12-17 14:49:56",
+      "tags": [
+        "数据库"
+      ],
+      "title": "至少有5名直接下属的经理"
+    },
+    "764114325": {
+      "difficulty": "Easy",
+      "dir": "0206-reverse-linked-list",
+      "frontend_id": "206",
+      "lang": "java",
+      "slug": "reverse-linked-list",
+      "submission_id": "764114325",
+      "synced_at": "2026-12-17 14:49:49",
+      "tags": [
+        "递归",
+        "链表"
+      ],
+      "title": "反转链表"
+    },
+    "764123405": {
+      "difficulty": "Medium",
+      "dir": "1456-maximum-number-of-vowels-in-a-substring-of-given-length",
+      "frontend_id": "1456",
+      "lang": "java",
+      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+      "submission_id": "764123405",
+      "synced_at": "2026-12-17 14:50:06",
+      "tags": [
+        "字符串",
+        "滑动窗口"
+      ],
+      "title": "定长子串中元音的最大数目"
+    },
+    "764125042": {
+      "difficulty": "Easy",
+      "dir": "0643-maximum-average-subarray-i",
+      "frontend_id": "643",
+      "lang": "java",
+      "slug": "maximum-average-subarray-i",
+      "submission_id": "764125042",
+      "synced_at": "2026-12-17 14:49:59",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "子数组最大平均数 I"
+    },
+    "764134088": {
+      "difficulty": "Medium",
+      "dir": "1343-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+      "frontend_id": "1343",
+      "lang": "java",
+      "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+      "submission_id": "764134088",
+      "synced_at": "2026-12-17 14:50:04",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "大小为 K 且平均值大于等于阈值的子数组数目"
+    },
+    "764139163": {
+      "difficulty": "Medium",
+      "dir": "2090-k-radius-subarray-averages",
+      "frontend_id": "2090",
+      "lang": "java",
+      "slug": "k-radius-subarray-averages",
+      "submission_id": "764139163",
+      "synced_at": "2026-12-17 14:50:09",
+      "tags": [
+        "数组",
+        "滑动窗口"
+      ],
+      "title": "半径为 k 的子数组平均值"
     }
   },
-  "updated_at": "2026-12-16 23:02:45"
+  "updated_at": "2026-12-17 14:50:19"
 }

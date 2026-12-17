@@ -9,4 +9,4 @@ FROM (
 ) AS a
 LEFT JOIN Activity AS b
     ON a.player_id = b.player_id
-    AND DATEDIFF(b.event_date, a.first_login) = 1
+    AND DATEDIFF(b.event_date, a.first_login) = 1;

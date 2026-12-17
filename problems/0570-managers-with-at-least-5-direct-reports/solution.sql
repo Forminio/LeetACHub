@@ -1,5 +1,7 @@
-select t.name
-from Employee t
-join Employee e on e.managerId=t.id
-group by t.id
-having count(t.id)>4
+select name
+from Employee
+where id in (
+select managerId
+from Employee
+group by managerId 
+having count(*)>4)
