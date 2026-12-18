@@ -1,5 +1,5 @@
 {
-  "ac_total": 353,
+  "ac_total": 355,
   "items": {
     "412707004": {
       "difficulty": "Easy",
@@ -874,12 +874,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "0050-powx-n",
-      "frontend_id": "50",
+      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "frontend_id": "LCR 134",
       "lang": "java",
-      "slug": "powx-n",
+      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
       "submission_id": "429748157",
-      "synced_at": "2026-12-17 18:45:31",
+      "synced_at": "2026-12-18 14:05:17",
       "tags": [
         "递归",
         "数学"
@@ -1261,19 +1261,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-17 18:45:39",
+      "synced_at": "2026-12-18 14:05:15",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3689,15 +3687,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-17 18:45:34",
+      "synced_at": "2026-12-18 14:05:04",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4312,19 +4309,6 @@
       ],
       "title": "第N高的薪水"
     },
-    "757888719": {
-      "difficulty": "Medium",
-      "dir": "0585-investments-in-2016",
-      "frontend_id": "585",
-      "lang": "mysql",
-      "slug": "investments-in-2016",
-      "submission_id": "757888719",
-      "synced_at": "2026-11-13 03:27:21",
-      "tags": [
-        "数据库"
-      ],
-      "title": "2016年的投资"
-    },
     "757895113": {
       "difficulty": "Medium",
       "dir": "1045-customers-who-bought-all-products",
@@ -4747,19 +4731,6 @@
       ],
       "title": "销售员"
     },
-    "760680998": {
-      "difficulty": "Medium",
-      "dir": "0608-tree-node",
-      "frontend_id": "608",
-      "lang": "mysql",
-      "slug": "tree-node",
-      "submission_id": "760680998",
-      "synced_at": "2026-11-19 16:12:09",
-      "tags": [
-        "数据库"
-      ],
-      "title": "树节点"
-    },
     "760682237": {
       "difficulty": "Easy",
       "dir": "0610-triangle-judgement",
@@ -4857,12 +4828,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
       "lang": "java",
-      "slug": "minimum-time-difference",
+      "slug": "569nqc",
       "submission_id": "763469158",
-      "synced_at": "2026-12-17 18:45:36",
+      "synced_at": "2026-12-18 14:05:12",
       "tags": [
         "数组",
         "数学",
@@ -5121,7 +5092,62 @@
         "滑动窗口"
       ],
       "title": "半径为 k 的子数组平均值"
+    },
+    "764219245": {
+      "difficulty": "Medium",
+      "dir": "0585-investments-in-2016",
+      "frontend_id": "585",
+      "lang": "mysql",
+      "slug": "investments-in-2016",
+      "submission_id": "764219245",
+      "synced_at": "2026-12-18 14:04:59",
+      "tags": [
+        "数据库"
+      ],
+      "title": "2016年的投资"
+    },
+    "764220599": {
+      "difficulty": "Medium",
+      "dir": "0608-tree-node",
+      "frontend_id": "608",
+      "lang": "mysql",
+      "slug": "tree-node",
+      "submission_id": "764220599",
+      "synced_at": "2026-12-18 14:05:01",
+      "tags": [
+        "数据库"
+      ],
+      "title": "树节点"
+    },
+    "764222104": {
+      "difficulty": "Easy",
+      "dir": "2379-minimum-recolors-to-get-k-consecutive-black-blocks",
+      "frontend_id": "2379",
+      "lang": "java",
+      "slug": "minimum-recolors-to-get-k-consecutive-black-blocks",
+      "submission_id": "764222104",
+      "synced_at": "2026-12-18 14:05:07",
+      "tags": [
+        "字符串",
+        "滑动窗口"
+      ],
+      "title": "得到 K 个黑块的最少涂色次数"
+    },
+    "764233091": {
+      "difficulty": "Medium",
+      "dir": "2841-maximum-sum-of-almost-unique-subarray",
+      "frontend_id": "2841",
+      "lang": "java",
+      "slug": "maximum-sum-of-almost-unique-subarray",
+      "submission_id": "764233091",
+      "synced_at": "2026-12-18 14:05:10",
+      "tags": [
+        "数组",
+        "哈希表",
+        "滑动窗口"
+      ],
+      "title": "几乎唯一子数组的最大和"
     }
   },
-  "updated_at": "2026-12-17 18:45:43"
+  "updated_at": "2026-12-18 14:05:19"
 }
