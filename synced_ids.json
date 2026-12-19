@@ -1,5 +1,5 @@
 {
-  "ac_total": 355,
+  "ac_total": 357,
   "items": {
     "412707004": {
       "difficulty": "Easy",
@@ -874,12 +874,12 @@
     },
     "429748157": {
       "difficulty": "Medium",
-      "dir": "LCR134-shu-zhi-de-zheng-shu-ci-fang-lcof",
-      "frontend_id": "LCR 134",
+      "dir": "0050-powx-n",
+      "frontend_id": "50",
       "lang": "java",
-      "slug": "shu-zhi-de-zheng-shu-ci-fang-lcof",
+      "slug": "powx-n",
       "submission_id": "429748157",
-      "synced_at": "2026-12-19 13:53:28",
+      "synced_at": "2026-12-19 17:48:20",
       "tags": [
         "递归",
         "数学"
@@ -1261,17 +1261,19 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "LCR075-0H97ZC",
-      "frontend_id": "LCR 075",
+      "dir": "1122-relative-sort-array",
+      "frontend_id": "1122",
       "lang": "java",
-      "slug": "0H97ZC",
+      "slug": "relative-sort-array",
       "submission_id": "481911493",
-      "synced_at": "2026-12-19 13:53:26",
+      "synced_at": "2026-12-19 17:48:33",
       "tags": [
         "数组",
         "哈希表",
+        "冒泡排序",
         "计数排序",
-        "排序"
+        "排序",
+        "快速排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3687,14 +3689,15 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0725-split-linked-list-in-parts",
-      "frontend_id": "725",
+      "dir": "0086-partition-list",
+      "frontend_id": "86",
       "lang": "java",
-      "slug": "split-linked-list-in-parts",
+      "slug": "partition-list",
       "submission_id": "644598291",
-      "synced_at": "2026-12-19 13:53:20",
+      "synced_at": "2026-12-19 17:48:23",
       "tags": [
-        "链表"
+        "链表",
+        "双指针"
       ],
       "title": "分隔链表"
     },
@@ -4309,19 +4312,6 @@
       ],
       "title": "第N高的薪水"
     },
-    "757895113": {
-      "difficulty": "Medium",
-      "dir": "1045-customers-who-bought-all-products",
-      "frontend_id": "1045",
-      "lang": "mysql",
-      "slug": "customers-who-bought-all-products",
-      "submission_id": "757895113",
-      "synced_at": "2026-11-13 03:27:20",
-      "tags": [
-        "数据库"
-      ],
-      "title": "买下所有产品的客户"
-    },
     "757900756": {
       "difficulty": "Medium",
       "dir": "1070-product-sales-analysis-iii",
@@ -4744,19 +4734,6 @@
       ],
       "title": "判断三角形"
     },
-    "760797131": {
-      "difficulty": "Medium",
-      "dir": "0626-exchange-seats",
-      "frontend_id": "626",
-      "lang": "mysql",
-      "slug": "exchange-seats",
-      "submission_id": "760797131",
-      "synced_at": "2026-11-20 15:55:23",
-      "tags": [
-        "数据库"
-      ],
-      "title": "换座位"
-    },
     "761138450": {
       "difficulty": "Easy",
       "dir": "1050-actors-and-directors-who-cooperated-at-least-three-times",
@@ -4828,12 +4805,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "LCR035-569nqc",
-      "frontend_id": "LCR 035",
+      "dir": "0539-minimum-time-difference",
+      "frontend_id": "539",
       "lang": "java",
-      "slug": "569nqc",
+      "slug": "minimum-time-difference",
       "submission_id": "763469158",
-      "synced_at": "2026-12-19 13:53:23",
+      "synced_at": "2026-12-19 17:48:26",
       "tags": [
         "数组",
         "数学",
@@ -5147,7 +5124,63 @@
         "滑动窗口"
       ],
       "title": "几乎唯一子数组的最大和"
+    },
+    "764341867": {
+      "difficulty": "Medium",
+      "dir": "0626-exchange-seats",
+      "frontend_id": "626",
+      "lang": "mysql",
+      "slug": "exchange-seats",
+      "submission_id": "764341867",
+      "synced_at": "2026-12-19 17:48:28",
+      "tags": [
+        "数据库"
+      ],
+      "title": "换座位"
+    },
+    "764343546": {
+      "difficulty": "Medium",
+      "dir": "1045-customers-who-bought-all-products",
+      "frontend_id": "1045",
+      "lang": "mysql",
+      "slug": "customers-who-bought-all-products",
+      "submission_id": "764343546",
+      "synced_at": "2026-12-19 17:48:31",
+      "tags": [
+        "数据库"
+      ],
+      "title": "买下所有产品的客户"
+    },
+    "764346583": {
+      "difficulty": "Medium",
+      "dir": "2461-maximum-sum-of-distinct-subarrays-with-length-k",
+      "frontend_id": "2461",
+      "lang": "java",
+      "slug": "maximum-sum-of-distinct-subarrays-with-length-k",
+      "submission_id": "764346583",
+      "synced_at": "2026-12-19 17:48:38",
+      "tags": [
+        "数组",
+        "哈希表",
+        "滑动窗口"
+      ],
+      "title": "长度为 K 子数组中的最大和"
+    },
+    "764349725": {
+      "difficulty": "Medium",
+      "dir": "1423-maximum-points-you-can-obtain-from-cards",
+      "frontend_id": "1423",
+      "lang": "java",
+      "slug": "maximum-points-you-can-obtain-from-cards",
+      "submission_id": "764349725",
+      "synced_at": "2026-12-19 17:48:36",
+      "tags": [
+        "数组",
+        "前缀和",
+        "滑动窗口"
+      ],
+      "title": "可获得的最大点数"
     }
   },
-  "updated_at": "2026-12-19 13:53:29"
+  "updated_at": "2026-12-19 17:48:40"
 }
