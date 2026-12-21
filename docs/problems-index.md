@@ -1,6 +1,6 @@
 # 按题号索引
 
-共 354 道题目，点击题目名进入对应目录。
+共 357 道题目，点击题目名进入对应目录。
 
 按专题查看：[problems-by-topic.md](problems-by-topic.md)
 
@@ -41,7 +41,6 @@
 | 80 | [删除有序数组中的重复项 II](../problems/0080-remove-duplicates-from-sorted-array-ii/) | 中等 | 数组、双指针 | java |
 | 82 | [删除排序链表中的重复元素 II](../problems/0082-remove-duplicates-from-sorted-list-ii/) | 中等 | 链表、双指针 | java |
 | 83 | [删除排序链表中的重复元素](../problems/0083-remove-duplicates-from-sorted-list/) | 简单 | 链表 | java |
-| 86 | [分隔链表](../problems/0086-partition-list/) | 中等 | 链表、双指针 | java |
 | 88 | [合并两个有序数组](../problems/0088-merge-sorted-array/) | 简单 | 数组、双指针、排序 | java |
 | 92 | [反转链表 II](../problems/0092-reverse-linked-list-ii/) | 中等 | 链表 | java |
 | 94 | [二叉树的中序遍历](../problems/0094-binary-tree-inorder-traversal/) | 简单 | 栈、树、深度优先搜索、二叉树 | java |
@@ -132,7 +131,6 @@
 | 496 | [下一个更大元素 I](../problems/0496-next-greater-element-i/) | 简单 | 栈、数组、哈希表、单调栈 | java |
 | 506 | [相对名次](../problems/0506-relative-ranks/) | 简单 | 数组、排序、堆（优先队列） | java |
 | 511 | [游戏玩法分析 I](../problems/0511-game-play-analysis-i/) | 简单 | 数据库 | mysql |
-| 539 | [最小时间差](../problems/0539-minimum-time-difference/) | 中等 | 数组、数学、字符串、排序 | java |
 | 541 | [反转字符串 II](../problems/0541-reverse-string-ii/) | 简单 | 双指针、字符串 | java |
 | 550 | [游戏玩法分析 IV](../problems/0550-game-play-analysis-iv/) | 中等 | 数据库 | mysql |
 | 557 | [反转字符串中的单词 III](../problems/0557-reverse-words-in-a-string-iii/) | 简单 | 双指针、字符串 | java |
@@ -163,6 +161,7 @@
 | 692 | [前K个高频单词](../problems/0692-top-k-frequent-words/) | 中等 | 字典树、数组、哈希表、字符串、桶排序、计数、排序、堆（优先队列） | java |
 | 704 | [二分查找](../problems/0704-binary-search/) | 简单 | 数组、二分查找 | java |
 | 714 | [买卖股票的最佳时机含手续费](../problems/0714-best-time-to-buy-and-sell-stock-with-transaction-fee/) | 中等 | 贪心、数组、动态规划 | java |
+| 725 | [分隔链表](../problems/0725-split-linked-list-in-parts/) | 中等 | 链表 | java |
 | 747 | [至少是其他数字两倍的最大数](../problems/0747-largest-number-at-least-twice-of-others/) | 简单 | 数组、排序 | java |
 | 771 | [宝石与石头](../problems/0771-jewels-and-stones/) | 简单 | 哈希表、字符串 | java |
 | 791 | [自定义字符串排序](../problems/0791-custom-sort-string/) | 中等 | 哈希表、字符串、排序 | java |
@@ -187,7 +186,6 @@
 | 1070 | [产品销售分析 III](../problems/1070-product-sales-analysis-iii/) | 中等 | 数据库 | mysql |
 | 1075 | [项目员工 I](../problems/1075-project-employees-i/) | 简单 | 数据库 | mysql |
 | 1084 | [销售分析 III](../problems/1084-sales-analysis-iii/) | 简单 | 数据库 | mysql |
-| 1122 | [数组的相对排序](../problems/1122-relative-sort-array/) | 简单 | 数组、哈希表、冒泡排序、计数排序、排序、快速排序 | java |
 | 1141 | [查询近 30 天活跃用户数 I](../problems/1141-user-activity-for-the-past-30-days-i/) | 简单 | 数据库 | mysql |
 | 1148 | [文章浏览 I](../problems/1148-article-views-i/) | 简单 | 数据库 | mysql |
 | 1158 | [市场分析 I](../problems/1158-market-analysis-i/) | 中等 | 数据库 | mysql |
@@ -222,6 +220,7 @@
 | 1460 | [通过翻转子数组使两个数组相等](../problems/1460-make-two-arrays-equal-by-reversing-subarrays/) | 简单 | 数组、哈希表、排序 | java |
 | 1484 | [按日期分组销售产品](../problems/1484-group-sold-products-by-the-date/) | 简单 | 数据库 | mysql |
 | 1491 | [去掉最低工资和最高工资后的工资平均值](../problems/1491-average-salary-excluding-the-minimum-and-maximum-salary/) | 简单 | 数组、排序 | java |
+| 1493 | [删掉一个元素以后全为 1 的最长子数组](../problems/1493-longest-subarray-of-1s-after-deleting-one-element/) | 中等 | 数组、动态规划、滑动窗口 | java |
 | 1502 | [判断能否形成等差数列](../problems/1502-can-make-arithmetic-progression-from-sequence/) | 简单 | 数组、排序 | java |
 | 1512 | [好数对的数目](../problems/1512-number-of-good-pairs/) | 简单 | 数组、哈希表、数学、计数 | java |
 | 1517 | [查找拥有有效邮箱的用户](../problems/1517-find-users-with-valid-e-mails/) | 简单 | 数据库 | mysql |
@@ -280,6 +279,7 @@
 | 2807 | [在链表中插入最大公约数](../problems/2807-insert-greatest-common-divisors-in-linked-list/) | 中等 | 链表、数学、数论 | java |
 | 2816 | [翻倍以链表形式表示的数字](../problems/2816-double-a-number-represented-as-a-linked-list/) | 中等 | 栈、链表、数学 | java |
 | 2841 | [几乎唯一子数组的最大和](../problems/2841-maximum-sum-of-almost-unique-subarray/) | 中等 | 数组、哈希表、滑动窗口 | java |
+| 3090 | [每个字符最多出现两次的最长子字符串](../problems/3090-maximum-length-substring-with-two-occurrences/) | 简单 | 哈希表、字符串、滑动窗口 | java |
 | 3095 | [或值至少为 K 的最短子数组 I](../problems/3095-shortest-subarray-with-or-at-least-k-i/) | 简单 | 位运算、数组、滑动窗口 | java |
 | 3096 | [得到更多分数的最少关卡数目](../problems/3096-minimum-levels-to-gain-more-points/) | 中等 | 数组、前缀和 | java |
 | 3158 | [求出出现两次数字的 XOR 值](../problems/3158-find-the-xor-of-numbers-which-appear-twice/) | 简单 | 位运算、数组、哈希表 | java |
@@ -303,11 +303,14 @@
 | 3586 | [寻找 COVID 康复患者](../problems/3586-find-covid-recovery-patients/) | 中等 | 数据库 | mysql |
 | 3601 | [寻找燃油效率提升的驾驶员](../problems/3601-find-drivers-with-improved-fuel-efficiency/) | 中等 | 数据库 | mysql |
 | 3611 | [查找超预订员工](../problems/3611-find-overbooked-employees/) | 中等 | 数据库 | mysql |
+| 3634 | [使数组平衡的最少移除数目](../problems/3634-minimum-removals-to-balance-array/) | 中等 | 数组、二分查找、排序、滑动窗口 | java |
 | 3793 | [查找高 tokens 使用量的用户](../problems/3793-find-users-with-high-token-usage/) | 简单 | - | mysql |
 | LCP 44 | [开幕式焰火](../problems/LCP44-sZ59z6/) | 简单 | 树、深度优先搜索、广度优先搜索、哈希表、二叉树 | java |
 | LCR 029 | [循环有序列表的插入](../problems/LCR029-4ueAj6/) | 中等 | 链表 | java |
 | LCR 032 | [有效的字母异位词](../problems/LCR032-dKk3P7/) | 简单 | 哈希表、字符串、排序 | java |
+| LCR 035 | [最小时间差](../problems/LCR035-569nqc/) | 中等 | 数组、数学、字符串、排序 | java |
 | LCR 060 | [前 K 个高频元素](../problems/LCR060-g5c51o/) | 中等 | 数组、哈希表、分治、桶排序、计数、快速选择、排序、堆（优先队列） | java |
+| LCR 075 | [数组的相对排序](../problems/LCR075-0H97ZC/) | 简单 | 数组、哈希表、计数排序、排序 | java |
 | LCR 076 | [数组中的第 K 个最大元素](../problems/LCR076-xx4gT2/) | 中等 | 数组、分治、快速选择、排序、堆（优先队列） | java |
 | LCR 120 | [寻找文件副本](../problems/LCR120-shu-zu-zhong-zhong-fu-de-shu-zi-lcof/) | 简单 | 数组、哈希表、排序 | java |
 | LCR 122 | [路径加密](../problems/LCR122-ti-huan-kong-ge-lcof/) | 简单 | 字符串 | java |
