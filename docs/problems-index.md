@@ -41,6 +41,7 @@
 | 80 | [删除有序数组中的重复项 II](../problems/0080-remove-duplicates-from-sorted-array-ii/) | 中等 | 数组、双指针 | java |
 | 82 | [删除排序链表中的重复元素 II](../problems/0082-remove-duplicates-from-sorted-list-ii/) | 中等 | 链表、双指针 | java |
 | 83 | [删除排序链表中的重复元素](../problems/0083-remove-duplicates-from-sorted-list/) | 简单 | 链表 | java |
+| 86 | [分隔链表](../problems/0086-partition-list/) | 中等 | 链表、双指针 | java |
 | 88 | [合并两个有序数组](../problems/0088-merge-sorted-array/) | 简单 | 数组、双指针、排序 | java |
 | 92 | [反转链表 II](../problems/0092-reverse-linked-list-ii/) | 中等 | 链表 | java |
 | 94 | [二叉树的中序遍历](../problems/0094-binary-tree-inorder-traversal/) | 简单 | 栈、树、深度优先搜索、二叉树 | java |
@@ -131,6 +132,7 @@
 | 496 | [下一个更大元素 I](../problems/0496-next-greater-element-i/) | 简单 | 栈、数组、哈希表、单调栈 | java |
 | 506 | [相对名次](../problems/0506-relative-ranks/) | 简单 | 数组、排序、堆（优先队列） | java |
 | 511 | [游戏玩法分析 I](../problems/0511-game-play-analysis-i/) | 简单 | 数据库 | mysql |
+| 539 | [最小时间差](../problems/0539-minimum-time-difference/) | 中等 | 数组、数学、字符串、排序 | java |
 | 541 | [反转字符串 II](../problems/0541-reverse-string-ii/) | 简单 | 双指针、字符串 | java |
 | 550 | [游戏玩法分析 IV](../problems/0550-game-play-analysis-iv/) | 中等 | 数据库 | mysql |
 | 557 | [反转字符串中的单词 III](../problems/0557-reverse-words-in-a-string-iii/) | 简单 | 双指针、字符串 | java |
@@ -161,7 +163,6 @@
 | 692 | [前K个高频单词](../problems/0692-top-k-frequent-words/) | 中等 | 字典树、数组、哈希表、字符串、桶排序、计数、排序、堆（优先队列） | java |
 | 704 | [二分查找](../problems/0704-binary-search/) | 简单 | 数组、二分查找 | java |
 | 714 | [买卖股票的最佳时机含手续费](../problems/0714-best-time-to-buy-and-sell-stock-with-transaction-fee/) | 中等 | 贪心、数组、动态规划 | java |
-| 725 | [分隔链表](../problems/0725-split-linked-list-in-parts/) | 中等 | 链表 | java |
 | 747 | [至少是其他数字两倍的最大数](../problems/0747-largest-number-at-least-twice-of-others/) | 简单 | 数组、排序 | java |
 | 771 | [宝石与石头](../problems/0771-jewels-and-stones/) | 简单 | 哈希表、字符串 | java |
 | 791 | [自定义字符串排序](../problems/0791-custom-sort-string/) | 中等 | 哈希表、字符串、排序 | java |
@@ -187,6 +188,7 @@
 | 1070 | [产品销售分析 III](../problems/1070-product-sales-analysis-iii/) | 中等 | 数据库 | mysql |
 | 1075 | [项目员工 I](../problems/1075-project-employees-i/) | 简单 | 数据库 | mysql |
 | 1084 | [销售分析 III](../problems/1084-sales-analysis-iii/) | 简单 | 数据库 | mysql |
+| 1122 | [数组的相对排序](../problems/1122-relative-sort-array/) | 简单 | 数组、哈希表、冒泡排序、计数排序、排序、快速排序 | java |
 | 1141 | [查询近 30 天活跃用户数 I](../problems/1141-user-activity-for-the-past-30-days-i/) | 简单 | 数据库 | mysql |
 | 1148 | [文章浏览 I](../problems/1148-article-views-i/) | 简单 | 数据库 | mysql |
 | 1158 | [市场分析 I](../problems/1158-market-analysis-i/) | 中等 | 数据库 | mysql |
@@ -312,9 +314,7 @@
 | LCP 44 | [开幕式焰火](../problems/LCP44-sZ59z6/) | 简单 | 树、深度优先搜索、广度优先搜索、哈希表、二叉树 | java |
 | LCR 029 | [循环有序列表的插入](../problems/LCR029-4ueAj6/) | 中等 | 链表 | java |
 | LCR 032 | [有效的字母异位词](../problems/LCR032-dKk3P7/) | 简单 | 哈希表、字符串、排序 | java |
-| LCR 035 | [最小时间差](../problems/LCR035-569nqc/) | 中等 | 数组、数学、字符串、排序 | java |
 | LCR 060 | [前 K 个高频元素](../problems/LCR060-g5c51o/) | 中等 | 数组、哈希表、分治、桶排序、计数、快速选择、排序、堆（优先队列） | java |
-| LCR 075 | [数组的相对排序](../problems/LCR075-0H97ZC/) | 简单 | 数组、哈希表、计数排序、排序 | java |
 | LCR 076 | [数组中的第 K 个最大元素](../problems/LCR076-xx4gT2/) | 中等 | 数组、分治、快速选择、排序、堆（优先队列） | java |
 | LCR 120 | [寻找文件副本](../problems/LCR120-shu-zu-zhong-zhong-fu-de-shu-zi-lcof/) | 简单 | 数组、哈希表、排序 | java |
 | LCR 122 | [路径加密](../problems/LCR122-ti-huan-kong-ge-lcof/) | 简单 | 字符串 | java |
