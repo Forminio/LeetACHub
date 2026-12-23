@@ -1,5 +1,5 @@
 {
-  "ac_total": 362,
+  "ac_total": 364,
   "items": {
     "412707004": {
       "difficulty": "Easy",
@@ -1260,19 +1260,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-22 18:58:00",
+      "synced_at": "2026-12-23 14:49:22",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3688,15 +3686,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-22 18:57:54",
+      "synced_at": "2026-12-23 14:49:09",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4778,12 +4775,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
       "lang": "java",
-      "slug": "minimum-time-difference",
+      "slug": "569nqc",
       "submission_id": "763469158",
-      "synced_at": "2026-12-22 18:57:57",
+      "synced_at": "2026-12-23 14:49:18",
       "tags": [
         "数组",
         "数学",
@@ -5271,7 +5268,37 @@
         "滑动窗口"
       ],
       "title": "水果成篮"
+    },
+    "764706115": {
+      "difficulty": "Medium",
+      "dir": "1695-maximum-erasure-value",
+      "frontend_id": "1695",
+      "lang": "java",
+      "slug": "maximum-erasure-value",
+      "submission_id": "764706115",
+      "synced_at": "2026-12-23 14:49:13",
+      "tags": [
+        "数组",
+        "哈希表",
+        "滑动窗口"
+      ],
+      "title": "删除子数组的最大得分"
+    },
+    "764707732": {
+      "difficulty": "Medium",
+      "dir": "2958-length-of-longest-subarray-with-at-most-k-frequency",
+      "frontend_id": "2958",
+      "lang": "java",
+      "slug": "length-of-longest-subarray-with-at-most-k-frequency",
+      "submission_id": "764707732",
+      "synced_at": "2026-12-23 14:49:15",
+      "tags": [
+        "数组",
+        "哈希表",
+        "滑动窗口"
+      ],
+      "title": "最多 K 个重复元素的最长子数组"
     }
   },
-  "updated_at": "2026-12-22 18:58:02"
+  "updated_at": "2026-12-23 14:49:24"
 }
