@@ -24,3 +24,4 @@
 | 2026-12-15 04:13:56 | 4ueAj6 | java | Accepted | 763876487 |
 | 2026-12-16 07:58:35 | patients-with-a-condition | mysql | Accepted | 763994468 |
 | 2026-12-29 19:54:52 | first-bad-version | java | Accepted | 765401228 |
+| 2026-12-30 19:30:16 | reverse-words-in-a-string | java | Accepted | 765503132 |
