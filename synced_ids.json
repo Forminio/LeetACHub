@@ -1260,19 +1260,17 @@
     },
     "481911493": {
       "difficulty": "Easy",
-      "dir": "1122-relative-sort-array",
-      "frontend_id": "1122",
+      "dir": "LCR075-0H97ZC",
+      "frontend_id": "LCR 075",
       "lang": "java",
-      "slug": "relative-sort-array",
+      "slug": "0H97ZC",
       "submission_id": "481911493",
-      "synced_at": "2026-12-31 15:37:14",
+      "synced_at": "2026-12-31 19:49:08",
       "tags": [
         "数组",
         "哈希表",
-        "冒泡排序",
         "计数排序",
-        "排序",
-        "快速排序"
+        "排序"
       ],
       "title": "数组的相对排序"
     },
@@ -3660,15 +3658,14 @@
     },
     "644598291": {
       "difficulty": "Medium",
-      "dir": "0086-partition-list",
-      "frontend_id": "86",
+      "dir": "0725-split-linked-list-in-parts",
+      "frontend_id": "725",
       "lang": "java",
-      "slug": "partition-list",
+      "slug": "split-linked-list-in-parts",
       "submission_id": "644598291",
-      "synced_at": "2026-12-31 15:37:05",
+      "synced_at": "2026-12-31 19:49:03",
       "tags": [
-        "链表",
-        "双指针"
+        "链表"
       ],
       "title": "分隔链表"
     },
@@ -4750,12 +4747,12 @@
     },
     "763469158": {
       "difficulty": "Medium",
-      "dir": "0539-minimum-time-difference",
-      "frontend_id": "539",
+      "dir": "LCR035-569nqc",
+      "frontend_id": "LCR 035",
       "lang": "java",
-      "slug": "minimum-time-difference",
+      "slug": "569nqc",
       "submission_id": "763469158",
-      "synced_at": "2026-12-31 15:37:12",
+      "synced_at": "2026-12-31 19:49:05",
       "tags": [
         "数组",
         "数学",
@@ -5497,5 +5494,5 @@
       "title": "统计好子数组的数目"
     }
   },
-  "updated_at": "2026-12-31 15:37:21"
+  "updated_at": "2026-12-31 19:49:09"
 }
