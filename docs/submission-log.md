@@ -27,3 +27,4 @@
 | 2026-12-30 19:30:16 | reverse-words-in-a-string | java | Accepted | 765503132 |
 | 2026-12-31 19:49:20 | sum-of-left-leaves | java | Accepted | 765589553 |
 | 2027-01-01 20:02:29 | count-subarrays-where-max-element-appears-at-least-k-times | java | Accepted | 765645815 |
+| 2027-01-02 19:02:12 | minimum-increment-to-make-array-unique | java | Accepted | 765712489 |
